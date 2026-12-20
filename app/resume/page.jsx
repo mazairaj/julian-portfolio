@@ -90,8 +90,8 @@ export default function Resume() {
   return (
     <div className="container mx-auto pb-16 xl:pb-24">
       {/* intro */}
-      <header className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center pt-4 pb-10 xl:pt-6 xl:pb-14">
-        <div className="order-2 md:order-1 md:col-span-8 flex flex-col gap-4">
+      <header className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center pt-6 pb-12 md:pt-10 md:pb-16 xl:pt-12 xl:pb-20">
+        <div className="order-2 md:order-1 md:col-span-7 flex flex-col items-center md:items-start gap-4 text-center md:text-left">
           <p className="eyebrow">Resume</p>
           <h1 className="text-[28px] leading-[1.2] xl:text-[44px] xl:leading-[1.12] font-semibold max-w-[24ch]">
             From mechanical engineering to <span className="text-accent">interactive software</span>.
@@ -100,7 +100,7 @@ export default function Resume() {
             Eight-plus years on the frontend of complex products: a seven-module security platform at SmarterD, then
             real-time collaborative canvases and AI-assisted image editing at VibeIQ.
           </p>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-2">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-3 mt-2">
             <a
             href="/assets/resume/JulianBuilds_Resume.pdf"
             download="Resume_Julian_Mazaira.pdf"
@@ -116,7 +116,7 @@ export default function Resume() {
           </a>
           </div>
         </div>
-        <div className="order-1 md:order-2 md:col-span-4 md:justify-self-end ml-1 md:m-0">
+        <div className="order-1 md:order-2 md:col-span-5 justify-self-center md:justify-self-end">
           <ResumeCartoon />
         </div>
       </header>

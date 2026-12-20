@@ -11,17 +11,17 @@ import { getImage } from "@/content/images";
 const photo = getImage("hero-1");
 const illustration = getImage("hero-2");
 
-const SIZES = "(min-width: 1280px) 300px, (min-width: 768px) 240px, 148px";
+const SIZES = "(min-width: 1280px) 400px, (min-width: 1024px) 340px, (min-width: 768px) 280px, 230px";
 
 const HeroPortrait = () => (
-  <figure className="relative w-[136px] sm:w-[148px] md:w-[240px] xl:w-[300px] shrink-0 mb-1.5 md:mb-8 xl:mb-10">
+  <figure className="relative w-[210px] sm:w-[230px] md:w-[280px] lg:w-[340px] xl:w-[400px] shrink-0 mb-4 md:mb-6">
     {/* mint accent: offset hairline frame + travelling glow, both behind the photo */}
-    <div aria-hidden="true" className="absolute inset-0 translate-x-1.5 translate-y-1.5 md:translate-x-3 md:translate-y-3 xl:translate-x-4 xl:translate-y-4 rounded-[10px] xl:rounded-xl border border-accent/45" />
-    <div aria-hidden="true" className="portrait-line hidden md:block absolute inset-x-0 -bottom-7 h-20 xl:-bottom-8 xl:h-24 pointer-events-none">
-      <div className="absolute left-0 bottom-0 h-full w-16 xl:w-28 -translate-x-1/2 rounded-full bg-accent/30 blur-2xl" />
+    <div aria-hidden="true" className="absolute inset-0 translate-x-2.5 translate-y-2.5 md:translate-x-3.5 md:translate-y-3.5 xl:translate-x-5 xl:translate-y-5 rounded-xl xl:rounded-2xl border border-accent/45" />
+    <div aria-hidden="true" className="portrait-line absolute inset-x-0 -bottom-6 h-16 md:-bottom-8 md:h-24 pointer-events-none">
+      <div className="absolute left-0 bottom-0 h-full w-20 md:w-28 xl:w-32 -translate-x-1/2 rounded-full bg-accent/25 blur-2xl" />
     </div>
 
-    <div className="relative aspect-[4/5] overflow-hidden rounded-[10px] xl:rounded-xl bg-[#232329] border border-white/10">
+    <div className="relative aspect-[4/5] overflow-hidden rounded-xl xl:rounded-2xl bg-[#232329] border border-white/10">
       <Image
         src={photo.src}
         alt="Julian Mazaira. A scan line passes over the photo and turns it into an illustrated portrait."
@@ -39,8 +39,8 @@ const HeroPortrait = () => (
       </div>
     </div>
 
-    {/* signature: beside the photo on phones, on its lower-left edge from tablet up */}
-    <div className="absolute bottom-0 left-[calc(100%+20px)] w-[124px] sm:w-[140px] h-[30px] sm:h-[34px] md:left-auto md:right-[calc(100%-48px)] md:-bottom-4 md:w-[170px] md:h-[42px] md:bg-primary md:px-3 xl:right-[calc(100%-56px)] xl:w-[190px] xl:h-[46px]">
+    {/* signature on the photo's lower-right corner, away from the text column */}
+    <div className="absolute -right-3 -bottom-4 w-[140px] h-[34px] md:-right-4 md:-bottom-5 md:w-[170px] md:h-[42px] xl:w-[200px] xl:h-[48px] bg-primary px-3">
       <Image src="/assets/white-signature.png" alt="" fill sizes="190px" className="object-contain" />
     </div>
   </figure>

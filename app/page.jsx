@@ -33,15 +33,15 @@ const CardMeta = ({ cs }) => (
 
 const Home = () => {
   return (
-    <section className="h-full">
+    <section className="h-full overflow-x-clip">
       <div className="container mx-auto h-full">
         {/* hero */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-10 xl:gap-12 items-center pt-3 pb-7 md:pt-6 xl:pb-10">
-          <div className="order-1 md:order-none md:col-span-5 md:col-start-8 md:justify-self-end mt-2 ml-1 md:m-0">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-10 xl:gap-12 items-center pt-6 pb-12 md:pt-10 md:pb-16 xl:pt-12 xl:pb-20">
+          <div className="order-1 md:order-none md:col-span-5 md:col-start-8 justify-self-center md:justify-self-end">
             <HeroPortrait />
           </div>
 
-          <div className="order-2 md:order-first md:col-span-7 md:row-start-1">
+          <div className="order-2 md:order-first md:col-span-7 md:row-start-1 text-center md:text-left">
             <p className="text-xs uppercase tracking-[0.08em] text-white/60">
               Julian Mazaira <span aria-hidden="true">·</span>{" "}
               <span className="text-accent">
@@ -54,15 +54,15 @@ const Home = () => {
                 />
               </span>
             </p>
-            <h1 className="text-[25px] leading-[1.25] md:text-[28px] lg:text-[34px] xl:text-[40px] xl:leading-[1.15] font-semibold mt-2.5 mb-3 xl:mt-4 xl:mb-5 xl:max-w-[22ch]">
+            <h1 className="text-[25px] leading-[1.25] md:text-[28px] lg:text-[34px] xl:text-[40px] xl:leading-[1.15] font-semibold mt-2.5 mb-3 xl:mt-4 xl:mb-6 max-w-[24ch] mx-auto md:mx-0 xl:max-w-[22ch]">
               I design and build complex, interactive software, from real-time{" "}
               <span className="text-accent">collaborative canvases</span> to AI-powered creative tools.
             </h1>
-            <p className="max-w-[60ch] mb-5 xl:mb-7 text-[13px] xl:text-sm text-white/60 leading-relaxed">
+            <p className="max-w-[60ch] mx-auto md:mx-0 mb-6 xl:mb-8 text-[13px] xl:text-sm text-white/60 leading-relaxed">
               <span className="text-accent">Now:</span> Senior Software Engineer at VibeIQ,
               tech lead on a new designer-tools team building AI-assisted image editing.
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-3">
               <Button asChild className="flex items-center gap-2 text-sm uppercase tracking-[0.06em]">
                 <Link href="/work">
                   <span>View work</span>
