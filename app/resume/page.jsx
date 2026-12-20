@@ -211,7 +211,7 @@ export default function Resume() {
           </div>
           <div className="flex flex-col gap-1">
             <dt className="eyebrow">Location</dt>
-            <dd className="text-lg">Miami, FL</dd>
+            <dd className="text-lg">New York &amp; Miami</dd>
           </div>
           <div className="flex flex-col gap-1">
             <dt className="eyebrow">Email</dt>

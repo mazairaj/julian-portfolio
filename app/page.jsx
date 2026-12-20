@@ -6,6 +6,7 @@ import HeroPortrait from "../components/Photo/HeroPortrait";
 import Typewriter from "@/components/Typewriter/Typewriter";
 import { BsArrowUpRight } from "react-icons/bs";
 import { caseStudies } from "@/content/work";
+import ImageSlot from "@/components/ImageSlot";
 
 // Home, layout A "Editorial split" (DECISIONS.md D-10): pitch as the H1, name + typewriter as the eyebrow,
 // 4:5 portrait with corner arc and signature, then one flagship case study and two secondary ones.
@@ -96,6 +97,7 @@ const Home = () => {
               href={`/work/${flagship.slug}`}
               className="group xl:col-span-8 flex flex-col gap-3 bg-[#232329] rounded-xl p-6 xl:p-8 border border-white/10 hover:border-accent/40 transition-colors"
             >
+              <ImageSlot id={`work-${Number(flagship.num)}`} caption={false} className="mb-2" sizes="(min-width: 1280px) 760px, 100vw" />
               <CardMeta cs={flagship} />
               <h3 className="text-xl xl:text-[26px] font-bold leading-snug group-hover:text-accent transition-colors">
                 {flagship.title}
@@ -117,6 +119,7 @@ const Home = () => {
                   href={`/work/${cs.slug}`}
                   className="group flex flex-col gap-3 bg-[#232329] rounded-xl p-6 border border-white/10 hover:border-accent/40 transition-colors"
                 >
+                  <ImageSlot id={`work-${Number(cs.num)}`} compact caption={false} sizes="(min-width: 1280px) 360px, 100vw" />
                   <CardMeta cs={cs} />
                   <h3 className="text-lg font-bold leading-snug group-hover:text-accent transition-colors">{cs.title}</h3>
                   <span className="mt-auto flex items-center gap-2 text-sm text-white/60 group-hover:text-accent transition-colors">

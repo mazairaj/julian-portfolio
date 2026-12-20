@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { BsArrowLeft, BsArrowRight } from "react-icons/bs";
 
 import { caseStudies, getCaseStudy } from "@/content/work";
+import { figuresFor } from "@/content/images";
+import ImageSlot from "@/components/ImageSlot";
 
 export const dynamicParams = false;
 
@@ -24,7 +26,7 @@ const slugify = (text) =>
   text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 // One chapter of the story: outlined chapter number + heading on the left, prose on the right.
-const Section = ({ section, n }) => (
+const Section = ({ section, n, figures = [] }) => (
   <section
     id={slugify(section.heading)}
     aria-labelledby={`${slugify(section.heading)}-h`}
@@ -48,6 +50,9 @@ const Section = ({ section, n }) => (
           </ul>
         )}
       </div>
+      {figures.map((f) => (
+        <ImageSlot key={f.id} id={f.id} className="mt-4" />
+      ))}
     </div>
   </section>
 );
@@ -59,6 +64,7 @@ export default function CaseStudy({ params }) {
   if (!cs) notFound();
   const index = caseStudies.indexOf(cs);
   const next = caseStudies[(index + 1) % caseStudies.length];
+  const figures = figuresFor(cs.slug);
 
   return (
     <article className="pb-16 xl:pb-24">
@@ -80,6 +86,8 @@ export default function CaseStudy({ params }) {
             {cs.num}
           </span>
         </header>
+
+        <ImageSlot id={`work-${Number(cs.num)}`} className="mb-10" sizes="(min-width: 1280px) 1200px, 100vw" />
 
         {/* facts strip */}
         <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 py-6 border-y border-white/10 text-sm">
@@ -116,8 +124,6 @@ export default function CaseStudy({ params }) {
           </ol>
         </section>
 
-        {/* Visual slots from PLAN.md §6 (cs.visuals) render here once the assets exist. */}
-
         {/* story with a sticky chapter index on wide screens */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-10">
           <nav aria-label="Chapters" className="hidden xl:block xl:col-span-3">
@@ -137,7 +143,12 @@ export default function CaseStudy({ params }) {
           </nav>
           <div className="xl:col-span-9 flex flex-col">
             {cs.sections.map((section, i) => (
-              <Section key={section.heading} section={section} n={i + 1} />
+              <Section
+                key={section.heading}
+                section={section}
+                n={i + 1}
+                figures={figures.filter((f) => f.section === section.heading)}
+              />
             ))}
           </div>
         </div>

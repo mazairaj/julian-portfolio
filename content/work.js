@@ -2,7 +2,7 @@
 // Every claim maps to an approved evidence ID (see portfolio-audit PLAN.md §7). Keep beta work (01) in general
 // wording: no product or customer names, dates or results. No metrics exist for any VibeIQ item, so describe
 // mechanisms, not results.
-// `visuals` lists planned image slots (PLAN.md §6). They are not rendered until the asset exists.
+// Images for each case study live in content/images.js (IDs work-N and work-N-x).
 
 export const caseStudies = [
   {
@@ -70,12 +70,6 @@ export const caseStudies = [
         ],
       },
     ],
-    visuals: [
-      { id: "IMG-10", purpose: "Card and hero visual" },
-      { id: "IMG-30", purpose: "Editing flow diagram (code)" },
-      { id: "IMG-31", purpose: "Before/after edit demo with fictional product image" },
-      { id: "IMG-32", purpose: "Model-choice matrix: criteria only, no scores" },
-    ],
   },
   {
     slug: "canvas-sync",
@@ -130,12 +124,6 @@ export const caseStudies = [
           "Configurable layout presets, owned end to end: technical design, REST API, UI, end-to-end tests and the data migration.",
         ],
       },
-    ],
-    visuals: [
-      { id: "IMG-11", purpose: "Card and hero visual" },
-      { id: "IMG-33", purpose: "Interactive demo: two clients, order drift vs server-serialised order (fictional data)" },
-      { id: "IMG-34", purpose: "Sequence diagram of an order change" },
-      { id: "IMG-35", purpose: "Presenter / follower state diagram" },
     ],
   },
   {
@@ -213,12 +201,6 @@ export const caseStudies = [
         ],
       },
     ],
-    visuals: [
-      { id: "IMG-12", purpose: "Card visual" },
-      { id: "IMG-42", purpose: "Interactive demo: pan a fictional 100k-element board with section, dirty-region and culling overlays" },
-      { id: "IMG-36", purpose: "Interactive 9-slice explainer: resize a box and watch the slices stretch" },
-      { id: "IMG-43", purpose: "Diagram: zoom levels vs level of detail (element, image, text)" },
-    ],
   },
   {
     // Sources: SMART-002/003, SMART-004/005/006 (candidate-confirmed 2026-12-20). No customer names, screenshots or metrics.
@@ -280,11 +262,6 @@ export const caseStudies = [
         ],
       },
     ],
-    visuals: [
-      { id: "IMG-14", purpose: "Card visual" },
-      { id: "IMG-40", purpose: "Manual vs automated program flow: template \u2192 tasks \u2192 assign \u2192 remind (diagram, fictional)" },
-      { id: "IMG-41", purpose: "Fictional document-to-form review demo (suggest \u2192 review \u2192 confirm), labeled illustrative" },
-    ],
   },
   {
     slug: "security-platform",
@@ -325,11 +302,6 @@ export const caseStudies = [
           "The platform belongs to SmarterD, so I don't show its screens here. Any visuals on this page will be illustrative, with fictional data.",
         ],
       },
-    ],
-    visuals: [
-      { id: "IMG-13", purpose: "Card visual" },
-      { id: "IMG-38", purpose: "Abstract module-map diagram" },
-      { id: "IMG-39", purpose: "Fictional dashboard recreation, labeled illustrative" },
     ],
   },
 ];

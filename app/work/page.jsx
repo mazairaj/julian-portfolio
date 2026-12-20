@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BsArrowUpRight } from "react-icons/bs";
 
 import { caseStudies, moreEngineering } from "@/content/work";
+import ImageSlot from "@/components/ImageSlot";
 
 // Work index as a story in two chapters: VibeIQ (now) and SmarterD (where I led the frontend).
 // The first VibeIQ case study is the flagship. Cover images slot into the cards once they exist.
@@ -38,6 +39,13 @@ const Card = ({ cs, flagship = false }) => (
       flagship ? "p-6 xl:p-10 xl:grid-cols-[1fr_260px] xl:gap-12" : "p-6 xl:p-8"
     }`}
   >
+    <ImageSlot
+      id={`work-${Number(cs.num)}`}
+      compact={!flagship}
+      caption={false}
+      className={flagship ? "xl:col-span-2" : ""}
+      sizes={flagship ? "(min-width: 1280px) 1100px, 100vw" : "(min-width: 1280px) 540px, 100vw"}
+    />
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-3">
         <span className="eyebrow">

@@ -23,7 +23,7 @@ const ContactPage = () => {
           </a>
           <dl className="flex flex-col gap-1 pt-2">
             <dt className="eyebrow">Based in</dt>
-            <dd className="text-white/80">Miami, FL</dd>
+            <dd className="text-white/80">New York &amp; Miami</dd>
           </dl>
           <Socials
             containerStyles="flex gap-2 -ml-2"
