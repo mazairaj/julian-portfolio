@@ -36,12 +36,12 @@ const Home = () => {
     <section className="h-full">
       <div className="container mx-auto h-full">
         {/* hero */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 xl:gap-12 items-center pt-3 pb-7 xl:pt-6 xl:pb-10">
-          <div className="order-1 xl:order-none xl:col-span-5 xl:col-start-8 xl:justify-self-end mt-2 ml-1 xl:m-0">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-10 xl:gap-12 items-center pt-3 pb-7 md:pt-6 xl:pb-10">
+          <div className="order-1 md:order-none md:col-span-5 md:col-start-8 md:justify-self-end mt-2 ml-1 md:m-0">
             <HeroPortrait />
           </div>
 
-          <div className="order-2 xl:order-first xl:col-span-7 xl:row-start-1">
+          <div className="order-2 md:order-first md:col-span-7 md:row-start-1">
             <p className="text-xs uppercase tracking-[0.08em] text-white/60">
               Julian Mazaira <span aria-hidden="true">·</span>{" "}
               <span className="text-accent">
@@ -54,7 +54,7 @@ const Home = () => {
                 />
               </span>
             </p>
-            <h1 className="text-[25px] leading-[1.25] xl:text-[40px] xl:leading-[1.15] font-semibold mt-2.5 mb-3 xl:mt-4 xl:mb-5 xl:max-w-[22ch]">
+            <h1 className="text-[25px] leading-[1.25] md:text-[28px] lg:text-[34px] xl:text-[40px] xl:leading-[1.15] font-semibold mt-2.5 mb-3 xl:mt-4 xl:mb-5 xl:max-w-[22ch]">
               I design and build complex, interactive software, from real-time{" "}
               <span className="text-accent">collaborative canvases</span> to AI-powered creative tools.
             </h1>

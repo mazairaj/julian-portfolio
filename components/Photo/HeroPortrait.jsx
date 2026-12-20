@@ -11,13 +11,13 @@ import { getImage } from "@/content/images";
 const photo = getImage("hero-1");
 const illustration = getImage("hero-2");
 
-const SIZES = "(min-width: 1280px) 300px, (min-width: 640px) 160px, 128px";
+const SIZES = "(min-width: 1280px) 300px, (min-width: 768px) 240px, 148px";
 
 const HeroPortrait = () => (
-  <figure className="relative w-[128px] sm:w-[160px] xl:w-[300px] shrink-0 xl:mb-10">
+  <figure className="relative w-[136px] sm:w-[148px] md:w-[240px] xl:w-[300px] shrink-0 mb-1.5 md:mb-8 xl:mb-10">
     {/* mint accent: offset hairline frame + travelling glow, both behind the photo */}
-    <div aria-hidden="true" className="absolute inset-0 translate-x-2 translate-y-2 xl:translate-x-4 xl:translate-y-4 rounded-[10px] xl:rounded-xl border border-accent/45" />
-    <div aria-hidden="true" className="portrait-line absolute inset-x-0 -bottom-5 h-16 xl:-bottom-8 xl:h-24 pointer-events-none">
+    <div aria-hidden="true" className="absolute inset-0 translate-x-1.5 translate-y-1.5 md:translate-x-3 md:translate-y-3 xl:translate-x-4 xl:translate-y-4 rounded-[10px] xl:rounded-xl border border-accent/45" />
+    <div aria-hidden="true" className="portrait-line hidden md:block absolute inset-x-0 -bottom-7 h-20 xl:-bottom-8 xl:h-24 pointer-events-none">
       <div className="absolute left-0 bottom-0 h-full w-16 xl:w-28 -translate-x-1/2 rounded-full bg-accent/30 blur-2xl" />
     </div>
 
@@ -39,8 +39,8 @@ const HeroPortrait = () => (
       </div>
     </div>
 
-    {/* signature: beside the photo on phones, on its lower-left edge on desktop */}
-    <div className="absolute bottom-2 left-[calc(100%+28px)] w-[150px] h-[36px] xl:left-auto xl:right-[calc(100%-56px)] xl:-bottom-4 xl:w-[190px] xl:h-[46px] xl:bg-primary xl:px-3">
+    {/* signature: beside the photo on phones, on its lower-left edge from tablet up */}
+    <div className="absolute bottom-0 left-[calc(100%+20px)] w-[124px] sm:w-[140px] h-[30px] sm:h-[34px] md:left-auto md:right-[calc(100%-48px)] md:-bottom-4 md:w-[170px] md:h-[42px] md:bg-primary md:px-3 xl:right-[calc(100%-56px)] xl:w-[190px] xl:h-[46px]">
       <Image src="/assets/white-signature.png" alt="" fill sizes="190px" className="object-contain" />
     </div>
   </figure>

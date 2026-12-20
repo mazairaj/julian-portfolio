@@ -90,8 +90,8 @@ export default function Resume() {
   return (
     <div className="container mx-auto pb-16 xl:pb-24">
       {/* intro */}
-      <header className="grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-10 pt-4 pb-10 xl:pt-6 xl:pb-14">
-        <div className="xl:col-span-8 flex flex-col gap-4">
+      <header className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center pt-4 pb-10 xl:pt-6 xl:pb-14">
+        <div className="order-2 md:order-1 md:col-span-8 flex flex-col gap-4">
           <p className="eyebrow">Resume</p>
           <h1 className="text-[28px] leading-[1.2] xl:text-[44px] xl:leading-[1.12] font-semibold max-w-[24ch]">
             From mechanical engineering to <span className="text-accent">interactive software</span>.
@@ -100,11 +100,8 @@ export default function Resume() {
             Eight-plus years on the frontend of complex products: a seven-module security platform at SmarterD, then
             real-time collaborative canvases and AI-assisted image editing at VibeIQ.
           </p>
-        </div>
-        <div className="xl:col-span-4 xl:justify-self-end xl:self-end flex flex-col items-start gap-8 xl:gap-10">
-          <ResumeCartoon className="hidden sm:block" />
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <a
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 mt-2">
+            <a
             href="/assets/resume/JulianBuilds_Resume.pdf"
             download="Resume_Julian_Mazaira.pdf"
             className="inline-flex items-center gap-2 h-[44px] px-6 rounded-full bg-accent text-primary text-sm font-semibold uppercase tracking-[0.06em] hover:bg-accent-hover transition-colors"
@@ -118,6 +115,9 @@ export default function Resume() {
             julian.mazaira@gmail.com
           </a>
           </div>
+        </div>
+        <div className="order-1 md:order-2 md:col-span-4 md:justify-self-end ml-1 md:m-0">
+          <ResumeCartoon />
         </div>
       </header>
 
