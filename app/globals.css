@@ -102,3 +102,14 @@
     outline-offset: 2px;
   }
 }
+
+/* Editorial story primitives (DESIGN.md §3) */
+@layer components {
+  .eyebrow {
+    @apply text-xs uppercase tracking-[0.08em] text-white/60;
+  }
+  .chapter-num {
+    @apply font-extrabold leading-none text-transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
+  }
+}
