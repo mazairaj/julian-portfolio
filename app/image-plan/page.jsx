@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { images, SHOW_IMAGE_SLOTS } from "@/content/images";
 import { SlotPlaceholder } from "@/components/ImageSlot";
+import { VISUALS } from "@/components/Visuals";
 
 // Image plan board: every planned image with its ID, spec and where it goes.
 // Exists in development and on Vercel preview builds only; julianbuilds.com returns 404.
@@ -65,7 +66,12 @@ export default function ImagePlan() {
             <ul className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {items.map((img) => (
                 <li key={img.id} className="flex flex-col gap-4 bg-[#232329] rounded-xl p-5 border border-white/10">
-                  {img.src ? (
+                  {VISUALS[img.id] && img.status === "done" ? (
+                    <div className="relative">
+                      {(() => { const V = VISUALS[img.id]; return <V alt={img.alt ?? img.title} compact />; })()}
+                      <span className="absolute left-2 top-2 text-[11px] font-semibold bg-primary/90 text-accent px-2 py-0.5 rounded">{img.id}</span>
+                    </div>
+                  ) : img.src ? (
                     <div className="relative w-full overflow-hidden rounded-lg bg-[#1c1c22]" style={{ aspectRatio: img.ratio }}>
                       <Image src={img.src} alt={img.title} fill sizes="400px" className="object-cover" />
                       <span className="absolute left-2 top-2 text-[11px] font-semibold bg-primary/90 text-accent px-2 py-0.5 rounded">{img.id}</span>

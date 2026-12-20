@@ -258,7 +258,7 @@ export const caseStudies = [
       {
         heading: "About the visuals",
         body: [
-          "The platform belongs to SmarterD, so I don't show its screens here. Any visuals on this page will be illustrative, with fictional data.",
+          "The platform belongs to SmarterD, so I don't show its screens here. The visuals on this page are illustrative, rebuilt in code with fictional data.",
         ],
       },
     ],
@@ -299,7 +299,7 @@ export const caseStudies = [
       {
         heading: "About the visuals",
         body: [
-          "The platform belongs to SmarterD, so I don't show its screens here. Any visuals on this page will be illustrative, with fictional data.",
+          "The platform belongs to SmarterD, so I don't show its screens here. The visuals on this page are illustrative, rebuilt in code with fictional data.",
         ],
       },
     ],

@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { getImage, SHOW_IMAGE_SLOTS } from "@/content/images";
+import { VISUALS } from "@/components/Visuals";
 
 const ROUTE_LABEL = {
   photo: "Real photo",
@@ -38,6 +39,16 @@ export const SlotPlaceholder = ({ img, compact = false, className = "" }) => (
 const ImageSlot = ({ id, compact = false, className = "", sizes = "(min-width: 1280px) 900px, 100vw", caption = true }) => {
   const img = getImage(id);
   if (!img) return null;
+
+  const Visual = VISUALS[id];
+  if (Visual && img.status === "done") {
+    return (
+      <figure className={className}>
+        <Visual alt={img.alt ?? img.title} compact={compact} />
+        {caption && img.label && <figcaption className="mt-2 text-xs text-white/60">{img.label}</figcaption>}
+      </figure>
+    );
+  }
 
   if (img.src && img.status === "done") {
     return (
