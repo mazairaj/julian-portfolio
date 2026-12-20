@@ -3,6 +3,7 @@ import { FiDownload } from "react-icons/fi";
 import { BsArrowUpRight } from "react-icons/bs";
 
 import CareerArc from "@/components/Story/CareerArc";
+import ResumeCartoon from "@/components/Photo/ResumeCartoon";
 import { getCaseStudy } from "@/content/work";
 
 // Resume as one story in chapters (2026-12 redesign). Facts are unchanged from the approved resume data;
@@ -100,7 +101,9 @@ export default function Resume() {
             real-time collaborative canvases and AI-assisted image editing at VibeIQ.
           </p>
         </div>
-        <div className="xl:col-span-4 xl:justify-self-end xl:self-end flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div className="xl:col-span-4 xl:justify-self-end xl:self-end flex flex-col items-start gap-8 xl:gap-10">
+          <ResumeCartoon className="hidden sm:block" />
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <a
             href="/assets/resume/JulianBuilds_Resume.pdf"
             download="Resume_Julian_Mazaira.pdf"
@@ -114,6 +117,7 @@ export default function Resume() {
           >
             julian.mazaira@gmail.com
           </a>
+          </div>
         </div>
       </header>
 

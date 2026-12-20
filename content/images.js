@@ -43,7 +43,7 @@ export const images = [
     id: "hero-2",
     title: "Illustrated portrait (scan-line counterpart)",
     page: "/",
-    slot: "Same frame as hero-1, revealed by the sweeping scan line",
+    slot: "Same frame as hero-1, revealed by the sweeping scan line; also the resume header illustration",
     ratio: "4/5",
     master: "1600 × 2000",
     display: "128–300 px wide",
