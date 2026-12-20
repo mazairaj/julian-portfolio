@@ -1,10 +1,9 @@
 import Image from "next/image";
 
-import { getImage } from "@/content/images";
-
 // Illustrated portrait (hero-2) for the resume header. A plain framed image: it balances the headline on wider
 // screens and leads the page on phones, matching where the photo sits on the home page.
-const illustration = getImage("hero-2");
+// The earlier desk illustration; the front-facing illustrated portrait (hero-2) is used on the home page.
+const illustration = { src: "/assets/images/hero-2-interim.png" };
 
 const ResumeCartoon = () => (
   <figure className="relative w-[210px] sm:w-[230px] md:w-[260px] lg:w-[300px] xl:w-[340px] aspect-square overflow-hidden rounded-xl xl:rounded-2xl bg-[#232329] border border-white/10">
