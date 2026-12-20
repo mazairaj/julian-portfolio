@@ -94,3 +94,11 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Visible keyboard focus in the accent colour (DESIGN.md §5, WCAG 2.4.7) */
+@layer base {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #00ff99;
+    outline-offset: 2px;
+  }
+}
