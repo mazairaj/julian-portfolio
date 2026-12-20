@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import emailjs from 'emailjs-com';
 import { Button } from "../../components/ui/button";
@@ -46,6 +46,14 @@ const FormContent = () => {
     }
   }, [service]);
 
+  // idle | sending | success | error
+  const [status, setStatus] = useState('idle');
+  const statusRef = useRef(null);
+
+  useEffect(() => {
+    if (status === 'success' || status === 'error') statusRef.current?.focus();
+  }, [status]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({
@@ -63,13 +71,14 @@ const FormContent = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (status === 'sending') return;
+    setStatus('sending');
     emailjs.send(
       process.env.NEXT_PUBLIC_SERVICE_ID,
       process.env.NEXT_PUBLIC_TEMPLATE_ID,
       formData,
       process.env.NEXT_PUBLIC_USER_ID,
     ).then((response) => {
-      console.log('SUCCESS!', response.status, response.text);
       setFormData({
         firstname: '',
         lastname: '',
@@ -78,28 +87,40 @@ const FormContent = () => {
         service: '',
         message: ''
       });
-      alert('Email sent successfully!');
+      setStatus('success');
     })
     .catch((err) => {
-      console.error('FAILED...', err);
-      alert('Failed to send email.');
+      console.error('Contact form failed to send', err);
+      setStatus('error');
     });
   };
 
   return (
     <form className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl" onSubmit={handleSubmit}>
-      <h3 className="text-4xl text-accent">{`Let's work together`}</h3>
+      <h1 className="text-4xl text-accent">{`Let's work together`}</h1>
       <p className="text-white/60">
         Whether you have a project in mind, need some expert advice, or just want to chat about the latest in tech and UI/UX design, I'm here to help. Feel free to reach out, and I'll get back to you as soon as possible!
       </p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Input type="text" name="firstname" placeholder="Firstname" value={formData.firstname} onChange={handleChange} />
-        <Input type="text" name="lastname" placeholder="Lastname" value={formData.lastname} onChange={handleChange} />
-        <Input type="email" name="email" placeholder="Email address" value={formData.email} onChange={handleChange} />
-        <Input type="text" name="phone" placeholder="Phone number" value={formData.phone} onChange={handleChange} />
+        <label className="flex flex-col gap-2">
+          <span className="text-sm text-white/60">First name</span>
+          <Input type="text" name="firstname" autoComplete="given-name" value={formData.firstname} onChange={handleChange} />
+        </label>
+        <label className="flex flex-col gap-2">
+          <span className="text-sm text-white/60">Last name</span>
+          <Input type="text" name="lastname" autoComplete="family-name" value={formData.lastname} onChange={handleChange} />
+        </label>
+        <label className="flex flex-col gap-2">
+          <span className="text-sm text-white/60">Email</span>
+          <Input type="email" name="email" required autoComplete="email" value={formData.email} onChange={handleChange} />
+        </label>
+        <label className="flex flex-col gap-2">
+          <span className="text-sm text-white/60">Phone (optional)</span>
+          <Input type="tel" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange} />
+        </label>
       </div>
       <Select value={formData.service} onValueChange={handleSelectChange}>
-        <SelectTrigger className="w-full">
+        <SelectTrigger className="w-full" aria-label="Topic">
           <SelectValue placeholder="Select a service" />
         </SelectTrigger>
         <SelectContent>
@@ -112,14 +133,31 @@ const FormContent = () => {
           </SelectGroup>
         </SelectContent>
       </Select>
-      <Textarea
-        className="h-[200px]"
-        placeholder="Type your message here"
-        name="message"
-        value={formData.message}
-        onChange={handleChange}
-      />
-      <Button size="md" className="max-w-40" type="submit" aria-label="send-message">Send message</Button>
+      <label className="flex flex-col gap-2">
+        <span className="text-sm text-white/60">Message</span>
+        <Textarea
+          className="h-[200px]"
+          name="message"
+          required
+          value={formData.message}
+          onChange={handleChange}
+        />
+      </label>
+      <div className="flex flex-col xl:flex-row xl:items-center gap-4">
+        <Button size="md" className="max-w-40" type="submit" disabled={status === 'sending'}>
+          {status === 'sending' ? 'Sending…' : 'Send message'}
+        </Button>
+        <p
+          ref={statusRef}
+          tabIndex={-1}
+          role="status"
+          aria-live="polite"
+          className={status === 'error' ? 'text-red-400' : 'text-accent'}
+        >
+          {status === 'success' && 'Thanks, your message is on its way. I\'ll reply by email.'}
+          {status === 'error' && 'Something went wrong. Please email me directly at julian.mazaira@gmail.com.'}
+        </p>
+      </div>
     </form>
   );
 };

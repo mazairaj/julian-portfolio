@@ -86,17 +86,18 @@ const Services = () => {
       initial={{ opacity: 0 }}
       animate={{
         opacity: 1,
-        transition: { delay: 2.4, duration: 0.4, ease: "easeIn" },
+        transition: { delay: 0.6, duration: 0.3, ease: "easeIn" },
       }}
       className="min-h-[80px] flex items-center justify-center py-12 xl:pt-0"
     >
       <section className="min-h-[80vh] flex flex-col justify-center py-12 xl:oy-0">
         <div className="container mx-auto">
+          <h1 className="sr-only">Services</h1>
           <motion.div
             initial={{ opacity: 0 }}
             animate={{
               opacity: 1, 
-              transiation: { delay: 2.4, duration: 0.4, ease: "easeIn" },
+              transition: { delay: 0.6, duration: 0.3, ease: "easeIn" },
             }}
             className="grid grid-cols-1 md:grid-cols-2 gap-[60px]"
           >

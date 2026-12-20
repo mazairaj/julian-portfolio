@@ -1,15 +1,5 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '**',
-      },
-    ],
-  },
   darkMode: ["class"],
   content: [
     './pages/**/*.{js,jsx}',
@@ -31,7 +21,7 @@ module.exports = {
       xl: "1200px",
     },
     fontFamily: {
-      primary: "var"
+      primary: "var(--font-jetbrainsMono)"
     },
     extend: {
       colors: {
