@@ -113,3 +113,22 @@
     -webkit-text-stroke: 1px rgba(255, 255, 255, 0.6);
   }
 }
+
+/* Hero portrait: a scan line sweeps right, holds, sweeps back. Left of the line shows the illustration.
+   .portrait-line moves by translateX (% of its own width = the frame's width); .portrait-reveal clips in step. */
+@keyframes portrait-line {
+  0%, 18% { transform: translateX(0%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  46%, 60% { transform: translateX(100%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  88%, 100% { transform: translateX(0%); }
+}
+@keyframes portrait-reveal {
+  0%, 18% { clip-path: inset(0 100% 0 0); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  46%, 60% { clip-path: inset(0 0% 0 0); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  88%, 100% { clip-path: inset(0 100% 0 0); }
+}
+.portrait-line { animation: portrait-line 11s 1.2s infinite both; }
+.portrait-reveal { animation: portrait-reveal 11s 1.2s infinite both; }
+@media (prefers-reduced-motion: reduce) {
+  .portrait-line { animation: none; opacity: 0; }
+  .portrait-reveal { animation: none; clip-path: inset(0 100% 0 0); }
+}

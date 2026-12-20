@@ -41,9 +41,9 @@ export const images = [
   },
   {
     id: "hero-2",
-    title: "Illustrated portrait (toggle counterpart)",
+    title: "Illustrated portrait (scan-line counterpart)",
     page: "/",
-    slot: "Same frame as hero-1, shown by the Photo / Illustrated toggle",
+    slot: "Same frame as hero-1, revealed by the sweeping scan line",
     ratio: "4/5",
     master: "1600 × 2000",
     display: "128–300 px wide",
