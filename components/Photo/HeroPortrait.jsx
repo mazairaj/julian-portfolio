@@ -7,7 +7,7 @@ import { getImage } from "@/content/images";
 
 // Editorial portrait (home, layout A): 4:5 rounded rectangle, mint corner arc, signature on the photo edge,
 // and a Photo / Illustrated toggle that cross-fades to the illustrated portrait (hero-2).
-// Sources come from the image manifest: hero-1 (photo) and hero-2 (illustration). Both are interim for now.
+// Sources come from the image manifest: hero-1 (photo, final) and hero-2 (illustration, interim).
 const photo = getImage("hero-1");
 const illustration = getImage("hero-2");
 
@@ -25,7 +25,7 @@ const HeroPortrait = () => {
           fill
           priority
           sizes="(min-width: 1280px) 300px, (min-width: 640px) 160px, 128px"
-          className={`object-cover scale-[1.3] transition-opacity duration-500 motion-reduce:transition-none ${illustrated ? "opacity-0" : "opacity-100"}`}
+          className={`object-cover object-top transition-opacity duration-500 motion-reduce:transition-none ${illustrated ? "opacity-0" : "opacity-100"}`}
         />
         <Image
           src={illustration.src}
