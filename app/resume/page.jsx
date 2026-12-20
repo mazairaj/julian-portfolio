@@ -1,73 +1,36 @@
 "use client"
 import Image from "next/image";
 import { 
-  FaHtml5, 
-  FaCss3, 
-  FaJs, 
-  FaPython,
-  FaReact,
-  FaAngular,
-  FaFigma,
-  FaNodeJs,
-  FaAws
-} from "react-icons/fa";
-
-import {
-  SiTailwindcss,
-  SiNextdotjs,
-  SiFlutter,
-} from "react-icons/si"
-
-import { 
   Tabs, 
   TabsContent, 
   TabsList, 
   TabsTrigger 
 } from "../../components/ui/tabs"
 
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-  TooltipProvider
-} from "../../components/ui/tooltip"
-
-import { ScrollArea } from "../../components/ui/scroll-area";
 import { motion } from "framer-motion"
 
 const about = {
   title: "About me",
   description: 
-  "I’m a creative problem-solver who thrives in collaborative environments. My passion is building impactful products across a wide range of industries. With a blend of technical and leadership skills, I deliver solutions that exceed expectations, driven by a strong interest in shaping user experience.",
+  "I'm a software engineer who cares how things feel to use. I've spent eight-plus years on the frontend of complex products, most recently real-time collaborative canvases and AI-assisted image editing at VibeIQ. I like owning a feature from the first design conversation to production, and I use AI coding agents to move faster on delivery, refactoring and investigation.",
   info: [
     {
       fieldName: "Name",
       fieldValue: "Julian Mazaira"
     },
     {
-      fieldName: "Phone",
-      fieldValue: "+1 (305) 733 2688"
-    },
-    {
       fieldName: "Experience",
-      fieldValue: "8 Years"
+      fieldValue: "8+ years"
     },
     {
       fieldName: "Email",
-      fieldValue: "julian.mazaira@gmail.com"
+      fieldValue: "julian.mazaira@gmail.com",
+      href: "mailto:julian.mazaira@gmail.com"
     },
     {
       fieldName: "Location",
       fieldValue: "Miami, FL"
     },
-    {
-      fieldName: "Employment",
-      fieldValue: "Open to work"
-    },
-    // {
-    //   fieldName: "Interests",
-    //   fieldValue: ['UI/UX', "WEB 3", "AI", "Guitar", "Pickleball"]
-    // },
   ],
 }
 
@@ -75,83 +38,48 @@ const experience = {
   icon: '/assets/resume/badge.svg',
   title: "My experience",
   description:
-  "I have led development teams in creating enterprise cybersecurity and SaaS solutions, integrating ITSM and GRC with advanced AI technologies. With a focus on front-end development and product leadership, I deliver user-centric, scalable products that meet complex business needs and ensure client success.",
+  "At VibeIQ I've owned features on a real-time collaborative canvas and now lead engineering on a new designer-tools team building AI-assisted image editing. Before that, I led frontend architecture and a team of about ten engineers at SmarterD, on a seven-module B2B cybersecurity platform.",
   items: [
+    {
+      company: "VibeIQ",
+      position: "Senior Software Engineer",
+      duration: "2024 — Present",
+      summary: "Feature owner on a real-time collaborative canvas: layout presets from technical design to data migration, ordering correctness between collaborators, presentation mode and live viewport sharing. Now first engineer and tech lead on a new designer-tools team building AI-assisted image editing.",
+      tags: ["TypeScript", "Angular", "RxJS / NgRx", "Canvas", "WebSockets", "Node.js", "Serverless", "LLM integration"]
+    },
     {
       company: "SmarterD",
       position: "Lead Frontend Engineer",
-      duration: "2020 - present"
+      duration: "2020 — 2024",
+      summary: "Led frontend architecture for a seven-module B2B cybersecurity platform and managed a frontend team of about ten. Worked directly with customers to turn manual security work into product features and reusable design systems.",
+      tags: ["Angular", "TypeScript", "Design systems", "Enterprise SaaS"]
     },
     {
       company: "SmarterD",
-      position: "JR Frontend Engineer",
-      duration: "2017 - 2020"
-    },    
-    {
-      company: "Travel Startup",
-      position: "Lead React Native Engineer",
-      duration: "2017"
-    },
-    {
-      company: "Mobile App Development",
-      position: "Fullstack Engineer",
-      duration: "2016-2017"
+      position: "JR Frontend Developer",
+      duration: "2017 — 2020",
+      summary: "Built dashboards, task management and data-heavy interfaces with the backend and design teams.",
+      tags: ["Angular", "TypeScript", "Dashboards"]
     }
   ]
 }
 
 const skills = {
   title: "My skills",
-  description: 
-  "I specialize in front-end development with JavaScript, React, and Next.js, alongside strong UI/UX design and product leadership. My skills extend to SQL/NoSQL databases and integrating AI APIs, making me a versatile professional in product development and customer engagement.",
-  skillList: [
+  description:
+  "I work mostly in TypeScript and Angular in production, with React and Next.js alongside (this site is built with them). I also build backend services in Node.js, integrate LLMs into products, and design in Figma.",
+  groups: [
     {
-      icon: <FaHtml5 />,
-      name: "html 5"
+      name: "In production",
+      items: ["TypeScript", "Angular (signals, NgRx / RxJS)", "Canvas & image processing", "WebSockets & real-time collaboration", "Node.js & serverless", "REST APIs", "NoSQL", "Cypress & end-to-end testing"]
     },
     {
-      icon: <FaCss3 />,
-      name: "css 3"
+      name: "AI engineering",
+      items: ["LLM integration", "Prompt & tool-schema design", "Model evaluation", "Agent-assisted development (Claude Code, Codex, Git worktrees)"]
     },
     {
-      icon: <FaJs />,
-      name: "javascript"
-    },
-    {
-      icon: <FaPython />,
-      name: "python"
-    },
-    {
-      icon: <FaReact />,
-      name: "react.js"
-    },
-    {
-      icon: <FaAngular />,
-      name: "Angular"
-    },
-    {
-      icon: <SiNextdotjs />,
-      name: "next.js"
-    },
-    {
-      icon: <SiTailwindcss />,
-      name: "Tailwind CSS"
-    },
-    {
-      icon: <FaNodeJs />,
-      name: "node.js"
-    },
-    {
-      icon: <FaFigma />,
-      name: "figma"
-    },
-    {
-      icon: <SiFlutter />,
-      name: "flutter"
-    },
-    {
-      icon: <FaAws />,
-      name: "AWS"
+      name: "Also work with",
+      items: ["React", "Next.js", "Tailwind CSS", "Python", "AWS", "Figma", "Design systems"]
     },
   ]
 }
@@ -159,41 +87,55 @@ const education = {
   icon: '/assets/resume/cap.svg',
   title: "My education",
   description: 
-  "I hold a Bachelor of Science in Engineering from the University of Pennsylvania. My education, paired with continuous learning, has equipped me with a strong foundation in software engineering, front-end technologies, and full-stack development, keeping me current with advancements in AI and web3.",
+  "I studied Mechanical Engineering & Applied Mechanics at the University of Pennsylvania, where I also rowed varsity. Since then I've kept learning on the job, most recently in AI-assisted product engineering.",
   items: [
     {
       institution: "University of Pennsylvania",
-      degree: "B.S. in Engineering",
-      duration: "2012 - 2016"
-    },
-    {
-      institution: "Fullstack Development Bootcamp",
-      degree: "Fullstack Development",
-      duration: "2016 - 2017"
-    },    
-    {
-      institution: "ZeroToMastery Online Courses",
-      degree: "Web Development",
-      duration: "2023 - 2024"
-    },
-    {
-      institution: "University of Pennsylvania",
-      degree: "Varsity Rowing",
-      duration: "2012 - 2016"
+      degree: "B.S. Mechanical Engineering & Applied Mechanics",
+      duration: "2012 — 2016",
+      summary: "Varsity Rowing."
     }
   ]
 }
+const Rows = ({ items }) => (
+  <ol className="flex flex-col w-full max-w-[760px]">
+    {items.map((item, index) => (
+      <li
+        key={index}
+        className="grid grid-cols-1 md:grid-cols-[150px_1fr] gap-2 md:gap-6 py-6 border-t border-white/10 first:border-t-0 first:pt-0 text-left"
+      >
+        <span className="text-accent text-sm pt-1 whitespace-nowrap">{item.duration}</span>
+        <div className="flex flex-col gap-3">
+          <h3 className="text-xl leading-snug">
+            {item.position || item.degree}
+            <span className="text-white/60"> · {item.company || item.institution}</span>
+          </h3>
+          {item.summary && <p className="text-white/60 leading-relaxed">{item.summary}</p>}
+          {item.tags && (
+            <ul className="flex flex-wrap gap-2" aria-label="Technologies">
+              {item.tags.map((tag) => (
+                <li key={tag} className="text-xs text-accent bg-accent/10 rounded-full px-3 py-1">{tag}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+);
+
 const Resume = () => {
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{
         opacity: 1,
-        transition: { delay: 2.4, duration: 0.4, ease: "easeIn" },
+        transition: { delay: 0.6, duration: 0.3, ease: "easeIn" },
       }}
       className="min-h-[80px] flex items-center justify-center py-12 xl:pt-0"
     >
       <div className="container mx-auto">
+        <h1 className="sr-only">Resume</h1>
         <Tabs
           defaultValue="experience"
           className="flex flex-col xl:flex-row gap-[60px]"
@@ -201,7 +143,7 @@ const Resume = () => {
           <TabsList className="flex flex-col w-full max-w-[380px] mx-auto xl:mx-0 gap-6 relative">
             <Image 
               src="/assets/logos/jb_transparent_green.png"
-              alt="JB"
+              alt=""
               height="250"
               width="250"
               className="self-center xl:order-last" // Tailwind classes for align-self center and order
@@ -213,76 +155,31 @@ const Resume = () => {
             <TabsTrigger value="about">About me</TabsTrigger>
             {/* Download Button */}
             <a 
+              aria-label="Download resume (PDF)"
               href="/assets/resume/JulianBuilds_Resume.pdf"
               download="Resume_Julian_Mazaira.pdf"
               className="mt-6 xl:w-full flex justify-center inline-flex items-center w-full bg-[#27272c] justify-center whitespace-nowrap text-accent border border-accent rounded-lg p-3 text-base font-medium ring-offset-white transition-all disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-accent data-[state=active]:text-primary data-[state=active]:font-bold data-[state=active]:shadow-sm"
             >
-              <button aria-label="Download Resume" className="w-full">Download Resume</button>
+              <span className="w-full text-center">Download Resume</span>
             </a>
           </TabsList>
           <div className="min-h-[70px] w-full">
             <TabsContent value="experience" className="w-full">
-              <div className="flex flex-col gap-[30px] text-center items-center xl:text-left">
+              <div className="flex flex-col gap-[30px] text-center items-center xl:items-start xl:text-left">
                 <h3 className="text-4xl font-bold">{experience.title}</h3>
                 <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
                   {experience.description}
                 </p>
-                <ScrollArea className="h-[400px]">
-                  <ul className="grid grid-cols-1 lg:grid-cols-2 gap-[30px]">
-                    {experience.items.map((item, index) => {
-                      return (
-                        <li
-                          key={index}
-                          className="bg-[#232329] h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
-                        >
-                          <span className="text-accent">{item.duration}</span>
-                          <h3
-                            className="text-xl max-w-[260px] min-h-[60px]
-                          text-center lg:text-left"
-                          >
-                            {item.position}
-                          </h3>
-                          <div className="flex items-center gap-3">
-                            <span className="w-[6px] h-[6px] rounded-full bg-accent"></span>
-                            <p className="text-white/60">{item.company}</p>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </ScrollArea>
+                <Rows items={experience.items} />
               </div>
             </TabsContent>
             <TabsContent value="education" className="w-full">
-              <div className="flex flex-col gap-[30px] text-center items-center xl:text-left">
+              <div className="flex flex-col gap-[30px] text-center items-center xl:items-start xl:text-left">
                 <h3 className="text-4xl font-bold">{education.title}</h3>
                 <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
                   {education.description}
                 </p>
-                <ScrollArea className="h-[400px]">
-                  <ul className="grid grid-cols-1 lg:grid-cols-2 gap-[30px]">
-                    {education.items.map((item, index) => {
-                      return (
-                        <li
-                          key={index}
-                          className="bg-[#232329] h-[184px] py-6 px-10 rounded-xl flex flex-col justify-center items-center lg:items-start gap-1"
-                        >
-                          <span className="text-accent">{item.duration}</span>
-                          <h3
-                            className="text-xl max-w-[260px] min-h-[60px]
-                          text-center lg:text-left"
-                          >
-                            {item.degree}
-                          </h3>
-                          <div className="flex items-center gap-3">
-                            <span className="w-[6px] h-[6px] rounded-full bg-accent"></span>
-                            <p className="text-white/60">{item.institution}</p>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </ScrollArea>
+                <Rows items={education.items} />
               </div>
             </TabsContent>
             <TabsContent value="skills" className="w-full h-full">
@@ -293,32 +190,18 @@ const Resume = () => {
                     {skills.description}
                   </p>
                 </div>
-                <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 xl:gap-[30px]">
-                  {skills.skillList.map((skill, index) => {
-                    return (
-                      <li key={index}>
-                        <TooltipProvider delayDuration={100}>
-                          <Tooltip>
-                            <TooltipTrigger
-                              className="w-full h-[150px] bg-[#232329] rounded-xl flex 
-                            justify-center items-center group"
-                            >
-                              <div
-                                className="text-6xl group-hover:text-accent transition-all 
-                                duration-300"
-                              >
-                                {skill.icon}
-                              </div>
-                            </TooltipTrigger>
-                            <TooltipContent>
-                              <p className="capitalize">{skill.name}</p>
-                            </TooltipContent>
-                          </Tooltip>
-                        </TooltipProvider>
-                      </li>
-                    );
-                  })}
-                </ul>
+                <div className="flex flex-col gap-8 text-left max-w-[760px]">
+                  {skills.groups.map((group) => (
+                    <div key={group.name} className="flex flex-col gap-3">
+                      <h4 className="text-sm uppercase tracking-widest text-white/60">{group.name}</h4>
+                      <ul className="flex flex-wrap gap-2">
+                        {group.items.map((item) => (
+                          <li key={item} className="bg-[#232329] rounded-lg px-4 py-2 hover:text-accent transition-colors">{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
               </div>
             </TabsContent>
             <TabsContent value="about" className="w-full text-center xl:text-left">
@@ -327,15 +210,19 @@ const Resume = () => {
                 <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
                   {about.description}
                 </p>
-                <ul className="grid grid-cols-1 xl:grid-cols-2 gap-y-6 max-w-[620px]">
+                <ul className="grid grid-cols-1 xl:grid-cols-2 gap-x-10 gap-y-6 max-w-[760px]">
                   {about.info.map((item, index) => {
                     return (
                       <li
                         key={index}
-                        className="flex items-center justify-center xl:justify-start gap-4"
+                        className="flex flex-col items-center xl:items-start gap-1"
                       >
-                        <span className="text-white/60">{item.fieldName}</span>
-                        <span className="text-xl">{item.fieldValue}</span>
+                        <span className="text-sm text-white/60">{item.fieldName}</span>
+                        {item.href ? (
+                          <a href={item.href} className="text-xl hover:text-accent transition-colors underline-offset-4 hover:underline">{item.fieldValue}</a>
+                        ) : (
+                          <span className="text-xl">{item.fieldValue}</span>
+                        )}
                       </li>
                     );
                   })}

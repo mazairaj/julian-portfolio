@@ -28,24 +28,24 @@ export default function Header() {
                     />
                 </div>
                 </Link> */}
-                <Link href="/" className="flex gap-6">
+                <Link href="/" className="flex gap-6" aria-label="Julian Builds, home">
                     <Image 
                         src="/assets/logos/julianbuilds_120x120px.png"
-                        alt="JB"
+                        alt=""
                         height="40"
                         width="40"
                         // objectFit="contain" // Removed this as it's being applied in the style prop
                         style={{ objectFit: 'contain' }} // Use the appropriate objectFit value
                     />
-                    <h1 className="text-4xl font-semibold">
+                    <span className="text-4xl font-semibold">
                         Julian <span className="text-accent">.</span>
-                    </h1>
+                    </span>
                 </Link>
                 <div className="hidden xl:flex items-center gap-8">
                     <Nav />
-                    <Link href="/contact">
-                        <Button>Hire me</Button>
-                    </Link>
+                    <Button asChild>
+                        <Link href="/contact">Hire me</Link>
+                    </Button>
                 </div>
                 {/* Mobile Nav */}
                 <div className="xl:hidden">

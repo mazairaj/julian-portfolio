@@ -1,185 +1,85 @@
 "use client";
 
-import { motion } from "framer-motion";
-import React, { useState } from "react";
-
-import { Swiper, SwiperSlide } from "swiper/react"
-import "swiper/css"
-
-import { BsArrowUpRight, BsGithub } from "react-icons/bs";
-
-import { 
-  Tooltip, 
-  TooltipContent, 
-  TooltipProvider, 
-  TooltipTrigger 
-} from "../../components/ui/tooltip"
-
 import Link from "next/link";
-import Image from "next/image";
-import WorkSliderBtns from "@/components/ui/WorkSliderBtns";
+import { motion } from "framer-motion";
+import { BsArrowUpRight } from "react-icons/bs";
 
-const projects = [
-  {
-    num: "01",
-    category: "Cybersecurity",
-    title: "SmarterD: IT & Security Management Made Easy",
-    description: "At SmarterD, I spearheaded the development of a B2B SaaS platform, seamlessly integrating ITSM and GRC for SMBs. My leadership ensured the delivery of advanced features like dashboards, risk assessments, and AI-driven automation, empowering clients to manage IT security with unprecedented efficiency.",
-    stack: [
-      {name: "Angular"}, {name: "Java Spring"}, {name: "SQL"}, {name: "AI/ML APIs"}
-    ],
-    image: "/assets/slide1.webp",
-    live: '',
-    github: ''
-  },
-  {
-    num: "02",
-    category: "Frontend",
-    title: "Crafting Seamless UX Across Platforms",
-    description: "My passion for front-end engineering has driven me to create intuitive, responsive interfaces that prioritize user experience. From enterprise-level applications to consumer-facing platforms, my work ensures that products are not only functional but also delightful to use.",
-    stack: [
-      {name: "React"}, {name: "Next.js"}, {name: "Tailwind CSS"}, {name: "Node.js"}
-    ],
-    image: "/assets/slide2.webp",
-    live: '',
-    github: ''
-  },
-  {
-    num: "03",
-    category: "AI/ML",
-    title: "Transforming Data with AI-Driven Automation",
-    description: "I am committed to leveraging AI and ML technologies to revolutionize data processing and decision-making. My work at SmarterD involved integrating cutting-edge AI/ML APIs, automating complex tasks, and enabling clients to harness vast datasets for smarter, faster decisions.",
-    stack: [
-      {name: "Python"}, {name: "Oracle Heatwave"}, {name: "AI/ML APIs"}
-    ],
-    image: "/assets/slide3.webp",
-    live: '',
-    github: ''
-  },
-  // {
-  //   num: "04",
-  //   category: "Music Tech",
-  //   title: "Bridging Creativity and Innovation",
-  //   description: "With a deep-seated passion for music and technology, I aim to build tools that empower artists and creators. By combining my technical skills with a love for music, I strive to innovate within the creative industries, ensuring that technology enhances rather than hinders the artistic process.",
-  //   stack: [
-  //     {name: "JavaScript"}, {name: "React"}, {name: "Node.js"}
-  //   ],
-  //   image: "/assets/progressdash_sd.png",
-  //   live: '',
-  //   github: ''
-  // }
-];
+import { caseStudies, moreEngineering } from "@/content/work";
 
 const Work = () => {
-  const [project, setProject] = useState(projects[0]);
-
-  const handleSlideChange = (swiper) => {
-    const currentIndex = swiper.activeIndex;
-
-    setProject(projects[currentIndex])
-  }
   return (
     <motion.section
-      initial={{opacity: 0}}
-      animate={{opacity: 1, transition: {delay: 2.4, duration: 0.4, ease: "easeIn"}}}
-      className="min-h-[80vh] flex flex-col justify-center py-12 xl:px-0"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1, transition: { delay: 0.6, duration: 0.3, ease: "easeIn" } }}
+      className="min-h-[80vh] py-12 xl:pt-0"
     >
-      <div className="container mx-auto">
-        <div className="flex flex-col xl:flex-row xl:gap-[30px]">
-          <div className="w-full xl:w-[50%] xl:h-[460px][ flex flex-col xl:justify-between order-2 xl:order-none">
-            <div className="flex flex-col gap-[30px] h-[50%]">
-              <div className="text-8xl leading-none font-extrabold text-transparent text-outline">
-                {project.num}
-              </div>
-              <h2 className="text-[42px] font-bold leading-[1.2] text-white group-hover:text-accent transition-all duration-500 capitalize">
-                {project.title}
-              </h2>
-              <p className="text-white/60">
-                {project.description}
-              </p>
-              <ul className="flex gap-4">
-                {project.stack.map((item, index) => {
-                  return (
-                    <li
-                      key={index}
-                      className="text-xl text-accent"
-                    >
-                      {item.name}
-                      {index !== project.stack.length - 1 && ","}
-                    </li>
-                  )
-                })}
-              </ul>
-              <div className="border border-white/20"></div>
-              <div className="flex items-center gap-4">
-                <Link href={project.live}>
-                  <TooltipProvider delayDuration={100}>
-                    <Tooltip>
-                      <TooltipTrigger className="w-[70px] h-[70px] rounded-full
-                      bg-white/5 flex justify-center items-center group">
-                        <BsArrowUpRight className="text-white text-3xl group-hover:text-accent" />
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>Live project</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </Link>
-                <Link href={project.github}>
-                  <TooltipProvider delayDuration={100}>
-                    <Tooltip>
-                      <TooltipTrigger className="w-[70px] h-[70px] rounded-full
-                      bg-white/5 flex justify-center items-center group">
-                        <BsGithub className="text-white text-3xl group-hover:text-accent" />
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        <p>Github repository</p>
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </Link>
-              </div>
-            </div>
-          </div>
-          <div className="w-full xl:w-[50%]">
-            <Swiper 
-              spaceBetween={30}
-              slidesPerView={1}
-              className="xl:h-[520px] mb-12"
-              onSlideChange={handleSlideChange}
-            >
-              {projects.map((project, index) => {
-                return <SwiperSlide 
-                  key={index}
-                  className="w-full"
-                >
-                  <div className="h-[460px] relative group flex justify-center items-center bg-pink-50/20">
-                    <div className="absolute top-0 bottom-0 w-full h-full bg-black/10 z-10"></div>
-                    <div className="relative w-full h-full">
-                      <Image
-                        layout="fill" 
-                        objectFit="contain"
-                        src={project.image} 
-                        className="object.cover"
-                        alt="" 
-                      />
-                    </div>
-                  </div>
-                </SwiperSlide>
-              })}
-              <WorkSliderBtns 
-                containerStyles="flex gap-2 absolute right-0 
-                bottom-[calc(50%_-_22px)] xl:bottom-0 z-20 w-full 
-                justify-between xl:w-max xl:justify-none" 
-                btnStyles="bg-accent hover:bg-accent-hover text-primary text-[22px] w-[44px] h-[44px] flex 
-                justify-center items-center transition-all"
-              />
-            </Swiper>
-          </div>
-        </div>
+      <div className="container mx-auto flex flex-col gap-16">
+        <header className="flex flex-col gap-4 max-w-[720px]">
+          <h1 className="text-4xl xl:text-5xl font-bold">Selected work</h1>
+          <p className="text-white/60">
+            Projects where I owned the design decisions and the engineering behind them.
+            VibeIQ work first, then the platform I led at SmarterD.
+          </p>
+        </header>
+
+        <ul className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+          {caseStudies.map((cs, i) => (
+            <li key={cs.slug} className={caseStudies.length % 2 === 1 && i === caseStudies.length - 1 ? "xl:col-span-2" : undefined}>
+              <Link
+                href={`/work/${cs.slug}`}
+                className="group h-full flex flex-col gap-5 bg-[#232329] rounded-xl p-8 xl:p-10 border border-transparent hover:border-accent/40 focus-visible:border-accent transition-colors"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <span aria-hidden="true" className="text-6xl xl:text-7xl leading-none font-extrabold text-transparent text-outline group-hover:text-outline-hover transition-all">
+                    {cs.num}
+                  </span>
+                  <span className="text-xs uppercase tracking-widest text-accent bg-accent/10 rounded-full px-3 py-1">
+                    {cs.stage}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs uppercase tracking-widest text-white/60">
+                    {cs.category} · {cs.company}
+                    {cs.years ? ` · ${cs.years}` : ""}
+                  </span>
+                  <h2 className="text-2xl xl:text-[28px] font-bold leading-tight group-hover:text-accent transition-colors">
+                    {cs.title}
+                  </h2>
+                </div>
+                <p className="text-white/60 leading-relaxed">{cs.oneLine}</p>
+                <ul className="flex flex-wrap gap-2 mt-auto" aria-label="Technologies">
+                  {cs.stack.slice(0, 4).map((s) => (
+                    <li key={s} className="text-xs text-accent bg-accent/10 rounded-full px-3 py-1">{s}</li>
+                  ))}
+                </ul>
+                <span className="flex items-center gap-2 text-sm text-white group-hover:text-accent transition-colors">
+                  Read case study <BsArrowUpRight aria-hidden="true" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+
+        <section aria-labelledby="more-engineering" className="flex flex-col gap-6">
+          <h2 id="more-engineering" className="text-2xl font-bold">More engineering</h2>
+          <ul className="flex flex-col">
+            {moreEngineering.map((item) => (
+              <li
+                key={item.title}
+                className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-2 md:gap-8 py-5 border-t border-white/10"
+              >
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-lg">{item.title}</h3>
+                  <span className="text-xs uppercase tracking-widest text-white/60">{item.meta}</span>
+                </div>
+                <p className="text-white/60 leading-relaxed">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </motion.section>
-  )
-}
+  );
+};
 
-export default Work
+export default Work;

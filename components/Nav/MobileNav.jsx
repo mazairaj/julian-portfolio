@@ -1,6 +1,6 @@
 "use client"
 
-import { Sheet, SheetContent, SheetTrigger, SheetClose } from '../ui/sheet'
+import { Sheet, SheetContent, SheetTrigger, SheetClose, SheetTitle } from '../ui/sheet'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
 import { CiMenuFries } from 'react-icons/ci'
@@ -34,20 +34,22 @@ const MobileNav = () => {
     
     return (
         <Sheet>
-            <SheetTrigger className="flex justify-center items-center">
-                <CiMenuFries className="text-[32px] text-accent"/>
+            <SheetTrigger className="flex justify-center items-center" aria-label="Open menu">
+                <CiMenuFries aria-hidden="true" className="text-[32px] text-accent"/>
             </SheetTrigger>
             <SheetContent className="flex flex-col">
+                <SheetTitle className="sr-only">Menu</SheetTitle>
                 <div className="mt-32 mb-40 text-center text-2xl">
                     <Link href="/">
-                        <h1 className="text-4xl font-semibold">Julian<span className="text-accent">.</span></h1>
+                        <span className="text-4xl font-semibold">Julian<span className="text-accent">.</span></span>
                     </Link>
                 </div>
-                <nav className="flex flex-col justify-center items-center gap-8">
+                <nav aria-label="Main" className="flex flex-col justify-center items-center gap-8">
                     {links.map((link, index) => (
                         <SheetClose asChild key={index}>
                             <Link 
                                 href={link.path} 
+                                aria-current={link.path === pathname ? "page" : undefined}
                                 className={`${
                                     link.path === pathname &&
                                     "text-accent border-b-2 border-accent"
