@@ -13,7 +13,7 @@ const CareerArc = ({ stages }) => {
       <div aria-hidden="true" className="hidden md:block relative h-[148px]">
         <div className="absolute left-0 right-0 top-[52px] h-px bg-white/15" />
         {ticks.map((y) => (
-          <span key={y} className="absolute top-[64px] -translate-x-1/2 text-[11px] text-white/40" style={{ left: pct(y) }}>
+          <span key={y} className="absolute top-[64px] -translate-x-1/2 text-[11px] text-white/55" style={{ left: pct(y) }}>
             {y}
           </span>
         ))}

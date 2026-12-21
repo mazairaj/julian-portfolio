@@ -48,10 +48,15 @@ const PageTransitions = ({ children }) => {
     swapping.current = false;
     window.scrollTo(0, 0);
     lastY.current = 0;
+    // Start keyboard and screen reader users at the new page's content, not on the link they left.
+    // The new page mounts just after this callback, so wait a frame for its <main>.
+    requestAnimationFrame(() => document.getElementById("main")?.focus({ preventScroll: true }));
   };
 
   return (
-    <AnimatePresence mode="wait" onExitComplete={onSwap}>
+    // initial={false}: the first page load paints its content straight away (the stairs start off screen),
+    // instead of waiting under a full-screen cover for JavaScript to drop it. Route changes still play the stairs.
+    <AnimatePresence mode="wait" initial={false} onExitComplete={onSwap}>
       {/* plain wrapper: no transform or opacity, so the fixed stairs stay viewport-fixed */}
       <motion.div key={pathname}>
         {!reduceMotion && (

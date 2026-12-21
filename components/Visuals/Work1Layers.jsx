@@ -102,7 +102,7 @@ export default function Work1Layers({ alt }) {
         {/* top bar */}
         <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">
           <span className="text-sm text-white/90 truncate">Campaign photo</span>
-          <span className="text-xs text-white/40">4 layers</span>
+          <span className="text-xs text-white/55">4 layers</span>
           <span className="ml-auto flex items-center gap-1">
             <button
               type="button"
@@ -124,7 +124,7 @@ export default function Work1Layers({ alt }) {
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_230px]">
           {/* layers panel */}
           <div className="order-2 md:order-none md:col-start-2 md:row-start-1 border-t md:border-t-0 md:border-l border-white/10 p-3 flex flex-col gap-2">
-            <span className="px-1.5 text-xs text-white/45">Layers</span>
+            <span className="px-1.5 text-xs text-white/55">Layers</span>
             <ul className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-1 gap-1">
               {LAYERS.map((l) => {
                 const isBag = l.key === "bag";
@@ -137,7 +137,7 @@ export default function Work1Layers({ alt }) {
                       </span>
                       <span className="min-w-0">
                         <span className={`block truncate ${on ? "text-white" : "text-white/80"}`}>{l.name}</span>
-                        {l.note && <span className="block text-[11px] text-white/45">{l.note}</span>}
+                        {l.note && <span className="block text-[11px] text-white/55">{l.note}</span>}
                       </span>
                     </button>
                     {isBag && (
@@ -204,7 +204,7 @@ export default function Work1Layers({ alt }) {
                 )}
               </button>
             </div>
-            <p className={`text-xs text-white/45 transition-opacity duration-300 motion-reduce:transition-none ${moved ? "opacity-0" : "opacity-100"}`}>
+            <p className={`text-xs text-white/55 transition-opacity duration-300 motion-reduce:transition-none ${moved ? "opacity-0" : "opacity-100"}`}>
               Drag the bag to move it.
             </p>
           </div>
@@ -215,7 +215,7 @@ export default function Work1Layers({ alt }) {
               <>
                 <div className="flex items-baseline justify-between">
                   <span className="font-semibold">Duffel bag</span>
-                  <span className={`tabular-nums text-[12px] text-white/45 ${moved ? "" : "invisible"}`} aria-label={`Moved ${bag.x}% across, ${bag.y}% down`}>
+                  <span className={`tabular-nums text-[12px] text-white/55 ${moved ? "" : "invisible"}`} aria-label={`Moved ${bag.x}% across, ${bag.y}% down`}>
                     {bag.x > 0 ? `+${bag.x}` : bag.x}, {bag.y > 0 ? `+${bag.y}` : bag.y}
                   </span>
                 </div>

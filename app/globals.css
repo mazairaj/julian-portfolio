@@ -60,6 +60,11 @@
 }
 
 @layer base {
+  /* The page behind the body (overscroll, first paint) stays dark too */
+  html {
+    background-color: #1c1c22;
+    color-scheme: dark;
+  }
   body {
     @apply font-primary bg-primary text-white leading-loose;
   }
@@ -133,6 +138,8 @@
 }
 .portrait-line { animation: portrait-line 9s 1.2s infinite both; }
 .portrait-reveal { animation: portrait-reveal 9s 1.2s infinite both; }
+/* Hold at the start (photo only) until the illustration has loaded: see PortraitIllustration.jsx */
+.hero-portrait:not([data-ready]) :is(.portrait-line, .portrait-reveal) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .portrait-line { animation: none; opacity: 0; }
   .portrait-reveal { animation: none; clip-path: inset(0 100% 0 0); }

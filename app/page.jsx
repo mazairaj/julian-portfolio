@@ -16,7 +16,7 @@ const HOME_COVER = { "01": "work-1-home" };
 
 const Badge = ({ stage }) => (
   <span
-    className={`shrink-0 text-[10px] uppercase tracking-[0.08em] px-2 py-px rounded-full border ${
+    className={`shrink-0 text-[11px] uppercase tracking-[0.08em] px-2 py-px rounded-full border ${
       stage === "Production" ? "border-accent/50 text-accent" : "border-white/35 text-white/80"
     }`}
   >
