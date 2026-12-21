@@ -14,9 +14,9 @@ const SIZES = "(min-width: 1024px) 400px, 90vw";
 
 // Object boxes in % of the frame, measured from the masks.
 const BOX = {
-  bag: { x: 56, y: 71.2, w: 24.4, h: 18.4 },
-  dog: { x: 15.2, y: 64, w: 31.2, h: 33.4 },
-  person: { x: 30.8, y: 12.8, w: 34.2, h: 80.5 },
+  bag: { x: 60, y: 72.1, w: 27.8, h: 22.9 },
+  dog: { x: 6, y: 58.6, w: 34.1, h: 32.5 },
+  person: { x: 42.5, y: 17.4, w: 34.9, h: 73 },
   bg: { x: 0, y: 0, w: 100, h: 100 },
 };
 

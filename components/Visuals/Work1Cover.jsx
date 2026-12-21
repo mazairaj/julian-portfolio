@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { FictionBadge } from "./Work1Kit";
+
 // work-1 cover. One idea, on a loop: the image analysis finds each object in a photo, the designer picks
 // the bag, asks for a change, and only the bag changes. Pure CSS animation (globals.css, "w1c-"), no client JS.
 // The photo and its edit are generated, fictional and registered pixel-for-pixel, so the cross-fade only moves the bag.
@@ -8,9 +10,9 @@ const SIZES = "(min-width: 1280px) 520px, 45vw";
 
 // Object boxes in % of the photo frame, measured from the masks.
 const OBJECTS = [
-  { key: "person", label: "Person", box: { x: 30.8, y: 12.8 } },
-  { key: "dog", label: "Dog", box: { x: 15.2, y: 64 } },
-  { key: "bag", label: "Bag", box: { x: 56, y: 71.2 } },
+  { key: "person", label: "Person", box: { x: 42.5, y: 17.4 } },
+  { key: "dog", label: "Dog", box: { x: 6, y: 58.6 } },
+  { key: "bag", label: "Bag", box: { x: 60, y: 72.1 } },
 ];
 
 export default function Work1Cover({ alt }) {
@@ -44,6 +46,7 @@ export default function Work1Cover({ alt }) {
             <path d="M1 1 L1 31 L9 24 L15 37 L21 34 L15 22 L25 22 Z" fill="#00ff99" stroke="#1c1c22" strokeWidth="2" strokeLinejoin="round" />
           </svg>
         </div>
+        <FictionBadge className="left-[3cqw] bottom-[3cqw] px-[2.4cqw] py-[1.2cqw] text-[3cqw] sm:left-[1.2cqw] sm:bottom-auto sm:top-[1.2cqw] sm:px-[1cqw] sm:py-[0.5cqw] sm:text-[1.25cqw]" />
       </div>
 
       {/* panel */}
