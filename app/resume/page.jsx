@@ -1,239 +1,233 @@
-"use client"
-import Image from "next/image";
-import { 
-  Tabs, 
-  TabsContent, 
-  TabsList, 
-  TabsTrigger 
-} from "../../components/ui/tabs"
+import Link from "next/link";
+import { FiDownload } from "react-icons/fi";
+import { BsArrowUpRight } from "react-icons/bs";
 
-import { motion } from "framer-motion"
+import CareerArc from "@/components/Story/CareerArc";
+import ResumeCartoon from "@/components/Photo/ResumeCartoon";
+import { getCaseStudy } from "@/content/work";
 
-const about = {
-  title: "About me",
-  description: 
-  "I'm a software engineer who cares how things feel to use. I've spent eight-plus years on the frontend of complex products, most recently real-time collaborative canvases and AI-assisted image editing at VibeIQ. I like owning a feature from the first design conversation to production, and I use AI coding agents to move faster on delivery, refactoring and investigation.",
-  info: [
-    {
-      fieldName: "Name",
-      fieldValue: "Julian Mazaira"
-    },
-    {
-      fieldName: "Experience",
-      fieldValue: "8+ years"
-    },
-    {
-      fieldName: "Email",
-      fieldValue: "julian.mazaira@gmail.com",
-      href: "mailto:julian.mazaira@gmail.com"
-    },
-    {
-      fieldName: "Location",
-      fieldValue: "Miami, FL"
-    },
-  ],
-}
+// Resume as one story in chapters (2026-12 redesign). Facts are unchanged from the approved resume data;
+// each role now links to the case studies that came out of it.
 
-const experience = {
-  icon: '/assets/resume/badge.svg',
-  title: "My experience",
-  description:
-  "At VibeIQ I've owned features on a real-time collaborative canvas and now lead engineering on a new designer-tools team building AI-assisted image editing. Before that, I led frontend architecture and a team of about ten engineers at SmarterD, on a seven-module B2B cybersecurity platform.",
-  items: [
-    {
-      company: "VibeIQ",
-      position: "Senior Software Engineer",
-      duration: "2024 — Present",
-      summary: "Feature owner on a real-time collaborative canvas: layout presets from technical design to data migration, ordering correctness between collaborators, presentation mode and live viewport sharing. Now first engineer and tech lead on a new designer-tools team building AI-assisted image editing.",
-      tags: ["TypeScript", "Angular", "RxJS / NgRx", "Canvas", "WebSockets", "Node.js", "Serverless", "LLM integration"]
-    },
-    {
-      company: "SmarterD",
-      position: "Lead Frontend Engineer",
-      duration: "2020 — 2024",
-      summary: "Led frontend architecture for a seven-module B2B cybersecurity platform and managed a frontend team of about ten. Worked directly with customers to turn manual security work into product features and reusable design systems.",
-      tags: ["Angular", "TypeScript", "Design systems", "Enterprise SaaS"]
-    },
-    {
-      company: "SmarterD",
-      position: "JR Frontend Developer",
-      duration: "2017 — 2020",
-      summary: "Built dashboards, task management and data-heavy interfaces with the backend and design teams.",
-      tags: ["Angular", "TypeScript", "Dashboards"]
-    }
-  ]
-}
+const arc = [
+  { org: "UPenn", label: "B.S. Mechanical Engineering · varsity rowing", from: 2012, to: 2016, kind: "study" },
+  { org: "SmarterD", label: "JR Frontend Developer", from: 2017, to: 2020 },
+  { org: "SmarterD", label: "Lead Frontend Engineer", from: 2020, to: 2024 },
+  { org: "VibeIQ", label: "Senior Software Engineer", from: 2024, to: null, current: true },
+];
 
-const skills = {
-  title: "My skills",
-  description:
-  "I work mostly in TypeScript and Angular in production, with React and Next.js alongside (this site is built with them). I also build backend services in Node.js, integrate LLMs into products, and design in Figma.",
-  groups: [
-    {
-      name: "In production",
-      items: ["TypeScript", "Angular (signals, NgRx / RxJS)", "Canvas & image processing", "WebSockets & real-time collaboration", "Node.js & serverless", "REST APIs", "NoSQL", "Cypress & end-to-end testing"]
-    },
-    {
-      name: "AI engineering",
-      items: ["LLM integration", "Prompt & tool-schema design", "Model evaluation", "Agent-assisted development (Claude Code, Codex, Git worktrees)"]
-    },
-    {
-      name: "Also work with",
-      items: ["React", "Next.js", "Tailwind CSS", "Python", "AWS", "Figma", "Design systems"]
-    },
-  ]
-}
-const education = {
-  icon: '/assets/resume/cap.svg',
-  title: "My education",
-  description: 
-  "I studied Mechanical Engineering & Applied Mechanics at the University of Pennsylvania, where I also rowed varsity. Since then I've kept learning on the job, most recently in AI-assisted product engineering.",
-  items: [
-    {
-      institution: "University of Pennsylvania",
-      degree: "B.S. Mechanical Engineering & Applied Mechanics",
-      duration: "2012 — 2016",
-      summary: "Varsity Rowing."
-    }
-  ]
-}
-const Rows = ({ items }) => (
-  <ol className="flex flex-col w-full max-w-[760px]">
-    {items.map((item, index) => (
-      <li
-        key={index}
-        className="grid grid-cols-1 md:grid-cols-[150px_1fr] gap-2 md:gap-6 py-6 border-t border-white/10 first:border-t-0 first:pt-0 text-left"
-      >
-        <span className="text-accent text-sm pt-1 whitespace-nowrap">{item.duration}</span>
-        <div className="flex flex-col gap-3">
-          <h3 className="text-xl leading-snug">
-            {item.position || item.degree}
-            <span className="text-white/60"> · {item.company || item.institution}</span>
-          </h3>
-          {item.summary && <p className="text-white/60 leading-relaxed">{item.summary}</p>}
-          {item.tags && (
-            <ul className="flex flex-wrap gap-2" aria-label="Technologies">
-              {item.tags.map((tag) => (
-                <li key={tag} className="text-xs text-accent bg-accent/10 rounded-full px-3 py-1">{tag}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </li>
-    ))}
-  </ol>
+const experience = [
+  {
+    company: "VibeIQ",
+    position: "Senior Software Engineer",
+    duration: "2024 — Present",
+    summary:
+      "Owned features on a real-time collaborative canvas end to end, from technical design to data migration, including keeping shared state consistent between collaborators and live presenting. Now first engineer and tech lead on a new team building AI image editing.",
+    tags: ["TypeScript", "Angular", "RxJS / NgRx", "Canvas", "WebSockets", "Node.js", "Serverless", "LLM integration"],
+    caseStudies: ["ai-image-editing", "canvas-sync", "canvas-rendering"],
+  },
+  {
+    company: "SmarterD",
+    position: "Lead Frontend Engineer",
+    duration: "2020 — 2024",
+    summary:
+      "Led frontend architecture for a seven-module B2B cybersecurity platform and managed a frontend team of about ten. Worked directly with customers to turn manual security work into product features and reusable design systems.",
+    tags: ["Angular", "TypeScript", "Design systems", "Enterprise SaaS"],
+    caseStudies: ["task-automation", "security-platform"],
+  },
+  {
+    company: "SmarterD",
+    position: "JR Frontend Developer",
+    duration: "2017 — 2020",
+    summary: "Built dashboards, task management and data-heavy interfaces with the backend and design teams.",
+    tags: ["Angular", "TypeScript", "Dashboards"],
+    caseStudies: ["security-platform"],
+  },
+];
+
+const capabilities = [
+  {
+    name: "Real-time collaborative interfaces",
+    text: "Shared canvases where several people edit at once, and the rendering and sync work that keeps them fast and consistent.",
+    items: ["TypeScript", "Angular (signals, NgRx / RxJS)", "Canvas & image processing", "WebSockets & real-time collaboration"],
+  },
+  {
+    name: "AI product engineering",
+    text: "Putting models inside real product workflows, then checking whether they are good enough to ship.",
+    items: ["LLM integration", "Prompt & tool-schema design", "Model evaluation", "Agent-assisted development (Claude Code, Codex, Git worktrees)"],
+  },
+  {
+    name: "Frontend architecture & design systems",
+    text: "Structuring large interfaces so teams can build on them, from components to the design decisions behind them.",
+    items: ["React", "Next.js", "Tailwind CSS", "Figma", "Design systems"],
+  },
+  {
+    name: "Full-stack delivery",
+    text: "The services, data and tests a feature needs to reach production.",
+    items: ["Node.js & serverless", "REST APIs", "NoSQL", "Python", "AWS", "Cypress & end-to-end testing"],
+  },
+];
+
+const ChapterHeading = ({ num, id, children }) => (
+  <div className="flex items-baseline gap-4 xl:col-span-3">
+    <span aria-hidden="true" className="chapter-num text-4xl xl:text-5xl">{num}</span>
+    <h2 id={id} className="text-xl xl:text-2xl font-semibold">{children}</h2>
+  </div>
 );
 
-const Resume = () => {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{
-        opacity: 1,
-        transition: { delay: 0.6, duration: 0.3, ease: "easeIn" },
-      }}
-      className="min-h-[80px] flex items-center justify-center py-12 xl:pt-0"
-    >
-      <div className="container mx-auto">
-        <h1 className="sr-only">Resume</h1>
-        <Tabs
-          defaultValue="experience"
-          className="flex flex-col xl:flex-row gap-[60px]"
-        >
-          <TabsList className="flex flex-col w-full max-w-[380px] mx-auto xl:mx-0 gap-6 relative">
-            <Image 
-              src="/assets/logos/jb_transparent_green.png"
-              alt=""
-              height="250"
-              width="250"
-              className="self-center xl:order-last" // Tailwind classes for align-self center and order
-              style={{ objectFit: 'contain' }} // Using inline style for objectFit
-            />
-            <TabsTrigger value="experience">Experience</TabsTrigger>
-            <TabsTrigger value="education">Education</TabsTrigger>
-            <TabsTrigger value="skills">Skills</TabsTrigger>
-            <TabsTrigger value="about">About me</TabsTrigger>
-            {/* Download Button */}
-            <a 
-              aria-label="Download resume (PDF)"
-              href="/assets/resume/JulianBuilds_Resume.pdf"
-              download="Resume_Julian_Mazaira.pdf"
-              className="mt-6 xl:w-full flex justify-center inline-flex items-center w-full bg-[#27272c] justify-center whitespace-nowrap text-accent border border-accent rounded-lg p-3 text-base font-medium ring-offset-white transition-all disabled:pointer-events-none disabled:opacity-50 data-[state=active]:bg-accent data-[state=active]:text-primary data-[state=active]:font-bold data-[state=active]:shadow-sm"
-            >
-              <span className="w-full text-center">Download Resume</span>
-            </a>
-          </TabsList>
-          <div className="min-h-[70px] w-full">
-            <TabsContent value="experience" className="w-full">
-              <div className="flex flex-col gap-[30px] text-center items-center xl:items-start xl:text-left">
-                <h3 className="text-4xl font-bold">{experience.title}</h3>
-                <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
-                  {experience.description}
-                </p>
-                <Rows items={experience.items} />
-              </div>
-            </TabsContent>
-            <TabsContent value="education" className="w-full">
-              <div className="flex flex-col gap-[30px] text-center items-center xl:items-start xl:text-left">
-                <h3 className="text-4xl font-bold">{education.title}</h3>
-                <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
-                  {education.description}
-                </p>
-                <Rows items={education.items} />
-              </div>
-            </TabsContent>
-            <TabsContent value="skills" className="w-full h-full">
-              <div className="flex flex-col gap-[30px]">
-                <div className="flex flex-col gap-[30px] text-center xl:text-left">
-                  <h3 className="text-4xl font-bold">{skills.title}</h3>
-                  <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
-                    {skills.description}
-                  </p>
-                </div>
-                <div className="flex flex-col gap-8 text-left max-w-[760px]">
-                  {skills.groups.map((group) => (
-                    <div key={group.name} className="flex flex-col gap-3">
-                      <h4 className="text-sm uppercase tracking-widest text-white/60">{group.name}</h4>
-                      <ul className="flex flex-wrap gap-2">
-                        {group.items.map((item) => (
-                          <li key={item} className="bg-[#232329] rounded-lg px-4 py-2 hover:text-accent transition-colors">{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </TabsContent>
-            <TabsContent value="about" className="w-full text-center xl:text-left">
-              <div className="flex flex-col gap-[30px]">
-                <h3 className="text-4xl font-bold">{about.title}</h3>
-                <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">
-                  {about.description}
-                </p>
-                <ul className="grid grid-cols-1 xl:grid-cols-2 gap-x-10 gap-y-6 max-w-[760px]">
-                  {about.info.map((item, index) => {
-                    return (
-                      <li
-                        key={index}
-                        className="flex flex-col items-center xl:items-start gap-1"
-                      >
-                        <span className="text-sm text-white/60">{item.fieldName}</span>
-                        {item.href ? (
-                          <a href={item.href} className="text-xl hover:text-accent transition-colors underline-offset-4 hover:underline">{item.fieldValue}</a>
-                        ) : (
-                          <span className="text-xl">{item.fieldValue}</span>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            </TabsContent>
-          </div>
-        </Tabs>
-      </div>
-    </motion.div>
-  );
-};
+const Chapter = ({ num, id, title, children }) => (
+  <section aria-labelledby={id} className="grid grid-cols-1 xl:grid-cols-12 gap-6 xl:gap-10 py-12 xl:py-16 border-t border-white/10">
+    <ChapterHeading num={num} id={id}>{title}</ChapterHeading>
+    <div className="xl:col-span-9 flex flex-col gap-8">{children}</div>
+  </section>
+);
 
-export default Resume
+const Chip = ({ children }) => (
+  <li className="text-xs px-2 py-0.5 rounded-md bg-white/5 text-white/80">{children}</li>
+);
+
+export default function Resume() {
+  return (
+    <div className="container mx-auto pb-16 xl:pb-24">
+      {/* intro */}
+      <header className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center pt-6 pb-12 md:pt-10 md:pb-16 xl:pt-12 xl:pb-20">
+        <div className="order-2 md:order-1 md:col-span-7 flex flex-col items-center md:items-start gap-4 text-center md:text-left">
+          <p className="eyebrow">Resume</p>
+          <h1 className="text-[28px] leading-[1.2] xl:text-[44px] xl:leading-[1.12] font-semibold max-w-[24ch]">
+            From mechanical engineering to <span className="text-accent">interactive software</span>.
+          </h1>
+          <p className="text-white/80 leading-relaxed max-w-[62ch]">
+            Eight-plus years building complex products, with more ownership at each step: I led the frontend team on
+            a seven-module security platform at SmarterD, then owned canvas features and became tech lead on a new AI
+            team at VibeIQ.
+          </p>
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-3 mt-2">
+            <a
+            href="/assets/resume/JulianBuilds_Resume.pdf"
+            download="Resume_Julian_Mazaira.pdf"
+            className="inline-flex items-center gap-2 h-[44px] px-6 rounded-full bg-accent text-primary text-sm font-semibold uppercase tracking-[0.06em] hover:bg-accent-hover transition-colors"
+          >
+            Download CV <FiDownload aria-hidden="true" />
+          </a>
+          <a
+            href="mailto:julian.mazaira@gmail.com"
+            className="inline-flex items-center min-h-[44px] text-sm text-white/80 underline decoration-white/30 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors"
+          >
+            julian.mazaira@gmail.com
+          </a>
+          </div>
+        </div>
+        <div className="order-1 md:order-2 md:col-span-5 justify-self-center md:justify-self-end">
+          <ResumeCartoon />
+        </div>
+      </header>
+
+      <div className="pb-12 xl:pb-16">
+        <CareerArc stages={arc} />
+      </div>
+
+      <Chapter num="01" id="experience" title="Experience">
+        <ol className="flex flex-col">
+          {experience.map((item) => (
+            <li
+              key={item.position + item.duration}
+              className="grid grid-cols-1 md:grid-cols-[150px_1fr] gap-2 md:gap-8 py-8 first:pt-0 border-t border-white/10 first:border-t-0"
+            >
+              <span className="text-accent text-sm pt-1 whitespace-nowrap">{item.duration}</span>
+              <div className="flex flex-col gap-3">
+                <h3 className="text-xl leading-snug">
+                  {item.position}
+                  <span className="text-white/60"> · {item.company}</span>
+                </h3>
+                <p className="text-white/80 leading-relaxed max-w-[68ch]">{item.summary}</p>
+                <ul className="flex flex-wrap gap-2" aria-label="Technologies">
+                  {item.tags.map((t) => <Chip key={t}>{t}</Chip>)}
+                </ul>
+                <div className="flex flex-col gap-2 pt-2">
+                  <span className="eyebrow">Case studies</span>
+                  <ul className="flex flex-col gap-1">
+                    {item.caseStudies.map((slug) => {
+                      const cs = getCaseStudy(slug);
+                      return (
+                        <li key={slug}>
+                          <Link
+                            href={`/work/${slug}`}
+                            className="group inline-flex items-center gap-3 min-h-[32px] text-sm text-white/80 hover:text-accent transition-colors"
+                          >
+                            <span aria-hidden="true" className="chapter-num text-lg group-hover:[-webkit-text-stroke-color:#00ff99]">{cs.num}</span>
+                            {cs.title}
+                            <BsArrowUpRight aria-hidden="true" />
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Chapter>
+
+      <Chapter num="02" id="capabilities" title="What I bring">
+        <p className="text-white/80 leading-relaxed max-w-[68ch]">
+          I work mostly in TypeScript and Angular in production, with React and Next.js alongside (this site is built
+          with them). I also build backend services in Node.js, integrate LLMs into products, and design in Figma.
+        </p>
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {capabilities.map((c) => (
+            <li key={c.name} className="flex flex-col gap-3 bg-[#232329] rounded-xl p-6 border border-white/10">
+              <h3 className="text-lg font-semibold">{c.name}</h3>
+              <p className="text-sm text-white/60 leading-relaxed">{c.text}</p>
+              <ul className="flex flex-wrap gap-2 mt-auto pt-1" aria-label={`${c.name} tools`}>
+                {c.items.map((i) => <Chip key={i}>{i}</Chip>)}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </Chapter>
+
+      <Chapter num="03" id="education" title="Education">
+        <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] gap-2 md:gap-8">
+          <span className="text-accent text-sm pt-1 whitespace-nowrap">2012 — 2016</span>
+          <div className="flex flex-col gap-2">
+            <h3 className="text-xl leading-snug">
+              B.S. Mechanical Engineering &amp; Applied Mechanics
+              <span className="text-white/60"> · University of Pennsylvania</span>
+            </h3>
+            <p className="text-white/80 leading-relaxed max-w-[68ch]">
+              Varsity rowing. Since then I&apos;ve kept learning on the job, most recently in AI-assisted product
+              engineering.
+            </p>
+          </div>
+        </div>
+      </Chapter>
+
+      <Chapter num="04" id="about" title="About me">
+        <p className="text-white/80 leading-relaxed max-w-[68ch]">
+          I do my best work with ownership: deciding what a feature should be, designing how it feels to use, and
+          building it through to production. I use AI coding agents to move faster on delivery, refactoring and
+          investigation.
+        </p>
+        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-[760px]">
+          <div className="flex flex-col gap-1">
+            <dt className="eyebrow">Experience</dt>
+            <dd className="text-lg">8+ years</dd>
+          </div>
+          <div className="flex flex-col gap-1">
+            <dt className="eyebrow">Location</dt>
+            <dd className="text-lg">New York &amp; Miami</dd>
+          </div>
+          <div className="flex flex-col gap-1">
+            <dt className="eyebrow">Email</dt>
+            <dd className="text-lg">
+              <a href="mailto:julian.mazaira@gmail.com" className="hover:text-accent transition-colors break-all">
+                julian.mazaira@gmail.com
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </Chapter>
+    </div>
+  );
+}

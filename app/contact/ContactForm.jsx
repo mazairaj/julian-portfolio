@@ -1,50 +1,17 @@
 "use client";
 
-import React, { useState, useEffect, useRef, Suspense } from 'react';
-import { useSearchParams } from 'next/navigation';
+import React, { useState, useEffect, useRef } from 'react';
 import emailjs from 'emailjs-com';
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
 import { Textarea } from "../../components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue
-} from "../../components/ui/select";
+
+// Simplified in the 2026-12 redesign: no phone or service fields (Services was retired).
+// phone/service stay in the payload as empty strings so the existing EmailJS template keeps working.
+const EMPTY = { firstname: '', lastname: '', email: '', phone: '', service: '', message: '' };
 
 const ContactForm = () => {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <FormContent />
-    </Suspense>
-  );
-};
-
-const FormContent = () => {
-  const searchParams = useSearchParams();
-  const service = searchParams.get('service');
-
-  const [formData, setFormData] = useState({
-    firstname: '',
-    lastname: '',
-    email: '',
-    phone: '',
-    service: service || '',
-    message: ''
-  });
-
-  useEffect(() => {
-    if (service) {
-      setFormData(prevState => ({
-        ...prevState,
-        service: service
-      }));
-    }
-  }, [service]);
+  const [formData, setFormData] = useState(EMPTY);
 
   // idle | sending | success | error
   const [status, setStatus] = useState('idle');
@@ -62,13 +29,6 @@ const FormContent = () => {
     });
   };
 
-  const handleSelectChange = (value) => {
-    setFormData({
-      ...formData,
-      service: value
-    });
-  };
-
   const handleSubmit = (e) => {
     e.preventDefault();
     if (status === 'sending') return;
@@ -79,14 +39,7 @@ const FormContent = () => {
       formData,
       process.env.NEXT_PUBLIC_USER_ID,
     ).then((response) => {
-      setFormData({
-        firstname: '',
-        lastname: '',
-        email: '',
-        phone: '',
-        service: '',
-        message: ''
-      });
+      setFormData(EMPTY);
       setStatus('success');
     })
     .catch((err) => {
@@ -96,11 +49,8 @@ const FormContent = () => {
   };
 
   return (
-    <form className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl" onSubmit={handleSubmit}>
-      <h1 className="text-4xl text-accent">{`Let's work together`}</h1>
-      <p className="text-white/60">
-        Whether you have a project in mind, need some expert advice, or just want to chat about the latest in tech and UI/UX design, I'm here to help. Feel free to reach out, and I'll get back to you as soon as possible!
-      </p>
+    <form aria-labelledby="contact-form-title" className="flex flex-col gap-6 p-6 xl:p-10 bg-[#232329] rounded-xl border border-white/10" onSubmit={handleSubmit}>
+      <h2 id="contact-form-title" className="text-lg font-semibold">Send a message</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <label className="flex flex-col gap-2">
           <span className="text-sm text-white/60">First name</span>
@@ -110,33 +60,15 @@ const FormContent = () => {
           <span className="text-sm text-white/60">Last name</span>
           <Input type="text" name="lastname" autoComplete="family-name" value={formData.lastname} onChange={handleChange} />
         </label>
-        <label className="flex flex-col gap-2">
+        <label className="flex flex-col gap-2 md:col-span-2">
           <span className="text-sm text-white/60">Email</span>
           <Input type="email" name="email" required autoComplete="email" value={formData.email} onChange={handleChange} />
         </label>
-        <label className="flex flex-col gap-2">
-          <span className="text-sm text-white/60">Phone (optional)</span>
-          <Input type="tel" name="phone" autoComplete="tel" value={formData.phone} onChange={handleChange} />
-        </label>
       </div>
-      <Select value={formData.service} onValueChange={handleSelectChange}>
-        <SelectTrigger className="w-full" aria-label="Topic">
-          <SelectValue placeholder="Select a service" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectGroup>
-            <SelectLabel>Select a service</SelectLabel>
-            <SelectItem value="Web Development">Web Development</SelectItem>
-            <SelectItem value="UI/UX">UI/UX</SelectItem>
-            <SelectItem value="Technical Consulting">Technical Consulting</SelectItem>
-            <SelectItem value="Product Management">Product Management</SelectItem>
-          </SelectGroup>
-        </SelectContent>
-      </Select>
       <label className="flex flex-col gap-2">
         <span className="text-sm text-white/60">Message</span>
         <Textarea
-          className="h-[200px]"
+          className="h-[180px]"
           name="message"
           required
           value={formData.message}

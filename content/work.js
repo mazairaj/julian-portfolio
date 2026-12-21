@@ -2,14 +2,14 @@
 // Every claim maps to an approved evidence ID (see portfolio-audit PLAN.md §7). Keep beta work (01) in general
 // wording: no product or customer names, dates or results. No metrics exist for any VibeIQ item, so describe
 // mechanisms, not results.
-// `visuals` lists planned image slots (PLAN.md §6). They are not rendered until the asset exists.
+// Images for each case study live in content/images.js (IDs work-N and work-N-x).
 
 export const caseStudies = [
   {
     slug: "ai-image-editing",
     num: "01",
     category: "AI product",
-    title: "AI image editing for product designers",
+    title: "AI image editing for designers",
     oneLine:
       "Took an AI image-editing tool from two investigation tickets to a customer beta in about three months, as first engineer and tech lead on a new team.",
     company: "VibeIQ",
@@ -26,7 +26,7 @@ export const caseStudies = [
       {
         heading: "Context",
         body: [
-          "VibeIQ makes a real-time collaborative, data-intensive product-development platform for enterprise apparel and retail brands. I joined a new designer-tools team as its first engineer and became its technical lead, working with product and the engineers who joined after me.",
+          "I joined a new designer-tools team as its first engineer and became its technical lead, working with product and the engineers who joined after me.",
         ],
       },
       {
@@ -41,9 +41,9 @@ export const caseStudies = [
         heading: "What I built",
         list: [
           "The client application.",
-          "A new image-analysis service on a managed LLM platform.",
+          "A new image-analysis service built on an LLM platform.",
           "Multi-step editing workflows.",
-          "The prompts, tool schemas and a product-part taxonomy the models work with.",
+          "The prompts, tool schemas and a shared vocabulary for the parts of an image the models work with.",
           "Tracing and product analytics, so we could see what the system and its users were doing.",
         ],
       },
@@ -57,7 +57,8 @@ export const caseStudies = [
       {
         heading: "Leading the team",
         list: [
-          "Onboarded the team's first hire and review their code.",
+          "Set the team's technical direction, working with product and the engineers who joined.",
+          "Onboarded the team's first hire and reviewed their code.",
           "Presented the work to the frontend engineering group.",
           "Proposed a design-to-engineering handoff process and owned the decision.",
         ],
@@ -70,12 +71,6 @@ export const caseStudies = [
         ],
       },
     ],
-    visuals: [
-      { id: "IMG-10", purpose: "Card and hero visual" },
-      { id: "IMG-30", purpose: "Editing flow diagram (code)" },
-      { id: "IMG-31", purpose: "Before/after edit demo with fictional product image" },
-      { id: "IMG-32", purpose: "Model-choice matrix: criteria only, no scores" },
-    ],
   },
   {
     slug: "canvas-sync",
@@ -83,29 +78,29 @@ export const caseStudies = [
     category: "Real-time collaboration",
     title: "Keeping a shared canvas in sync",
     oneLine:
-      "Redesigned how element order is updated so collaborators stop seeing different stacking, and built live \u201cfollow the presenter\u201d viewing.",
+      "Wrote and shipped a redesign of how element order syncs, so every collaborator sees the same stacking, and built live \u201cfollow the presenter\u201d viewing.",
     company: "VibeIQ",
     role: "Feature and epic owner",
     years: "2025 \u2014 2026",
     stage: "Production",
     stack: ["Angular", "TypeScript", "RxJS / NgRx", "WebSockets", "Node.js"],
     tldr: [
-      "On a real-time collaborative canvas, element order could drift between collaborators, and large documents ran into a database item-size limit.",
+      "On a real-time collaborative canvas, element order could drift between collaborators, and the old update approach didn't scale to large documents.",
       "I wrote and implemented a redesign: an order change carries only the affected elements and a target position, and the server serialises it with every other document action.",
-      "It's in production. Order no longer drifts between collaborators, and the item-size limit is worked around.",
+      "It's in production. Order no longer drifts between collaborators, and large documents are no longer a problem.",
     ],
     sections: [
       {
         heading: "Context",
         body: [
-          "VibeIQ's canvas is shared live by many people at once. Through 2025 and 2026 I owned several of its feature areas, as epic owner for some: data grouping and sorting, layout sync and copy, presentation mode, live viewport sharing and navigation settings.",
+          "The canvas is shared live by many people at once. Through 2025 and 2026 I owned several of its feature areas, as epic owner for some, from how content is organised and laid out to live presenting.",
         ],
       },
       {
         heading: "The ordering problem",
         body: [
-          "Stacking order is shared state. When collaborators reordered elements, their views could end up disagreeing about what sits on top, and big documents hit a size limit in the database.",
-          "In the redesign, an order change says only which elements moved and where they go. The server applies it in sequence with all other document actions, so every client converges on the same order. The new shape of the update also worked around the item-size limit.",
+          "Stacking order is shared state. When collaborators reordered elements, their views could end up disagreeing about what sits on top, and on big documents the old updates grew too large.",
+          "In the redesign, an order change says only which elements moved and where they go. The server applies it in sequence with all other document actions, so every client converges on the same order. Because each update is now small, it holds up on large documents too.",
           "This is not a CRDT. It relies on the server ordering document actions.",
         ],
       },
@@ -131,12 +126,6 @@ export const caseStudies = [
         ],
       },
     ],
-    visuals: [
-      { id: "IMG-11", purpose: "Card and hero visual" },
-      { id: "IMG-33", purpose: "Interactive demo: two clients, order drift vs server-serialised order (fictional data)" },
-      { id: "IMG-34", purpose: "Sequence diagram of an order change" },
-      { id: "IMG-35", purpose: "Presenter / follower state diagram" },
-    ],
   },
   {
     // Sources: VIBE-005, VIBE-011, VIBE-017 (candidate-confirmed 2026-12-20). No frame-time measurements exist.
@@ -145,14 +134,14 @@ export const caseStudies = [
     category: "Rendering performance",
     title: "Faster redraws on a busy, shared canvas",
     oneLine:
-      "Reworked how a collaborative canvas with about 100,000 elements draws itself: cached sections, viewport culling, zoom-based detail and batched updates, so each frame only does the work that changed.",
+      "Reworked how a shared canvas of about 100,000 elements draws: cached sections, viewport culling, zoom-based detail and batched updates, so each frame does only the work that changed.",
     company: "VibeIQ",
     role: "Engineer, shared canvas library",
     years: "2024 \u2014 2026",
     stage: "Production",
     stack: ["TypeScript", "Canvas", "Performance", "Real-time collaboration"],
     tldr: [
-      "VibeIQ's boards reach about 100,000 elements and are edited live by several people, so the canvas redraws constantly: on every pan, every zoom and every collaborator's change.",
+      "The boards reach about 100,000 elements and are edited live by several people, so the canvas redraws constantly: on every pan, every zoom and every collaborator's change.",
       "I made each frame do less. The board is split into cached sections and only changed sections redraw, only what's in view is drawn, detail follows the zoom level, and collaborator updates are batched per frame.",
       "It's in production. I didn't capture before-and-after frame times, so there are no numbers here.",
     ],
@@ -198,9 +187,16 @@ export const caseStudies = [
         ],
       },
       {
-        heading: "Taking blur out of the frame",
+        heading: "Making every draw cheaper",
         body: [
-          "Element shadows used a blur per element, one of the more expensive things a canvas can draw. I replaced it with one pre-rendered shadow, cached and cut into nine pieces: four corners that never stretch, four edges that stretch along one axis, and a centre that fills. A shadow for any size of element is now nine image draws, with no blur at draw time.",
+          "Drawing less is half of it. The other half is making each thing the canvas does draw cost less.",
+        ],
+        list: [
+          "The canvas element is only as big as the viewport, scaled for the screen's pixel density. The board is a virtual coordinate space behind it, so a bigger board doesn't mean a bigger canvas or more memory.",
+          "Pan and zoom are one transform set once per frame. Elements keep their board coordinates and the canvas maps them to the screen, so nothing is repositioned element by element.",
+          "Zoom is anchored at the cursor, so the point under it stays put, and it snaps to set steps, so cached sections can be reused instead of re-rendered at every in-between scale.",
+          "Expensive pieces are rendered once and reused. Shadows used to be a blur per element, one of the costliest things a canvas can draw. Now one pre-rendered shadow is cut into nine pieces and stretched to fit any element: nine image draws, no blur.",
+          "Draws are grouped by style, so the canvas switches fill, stroke and font settings fewer times per frame.",
         ],
       },
       {
@@ -212,12 +208,6 @@ export const caseStudies = [
           "During a gesture, move a cached snapshot of the board and redraw once the gesture ends.",
         ],
       },
-    ],
-    visuals: [
-      { id: "IMG-12", purpose: "Card visual" },
-      { id: "IMG-42", purpose: "Interactive demo: pan a fictional 100k-element board with section, dirty-region and culling overlays" },
-      { id: "IMG-36", purpose: "Interactive 9-slice explainer: resize a box and watch the slices stretch" },
-      { id: "IMG-43", purpose: "Diagram: zoom levels vs level of detail (element, image, text)" },
     ],
   },
   {
@@ -276,14 +266,9 @@ export const caseStudies = [
       {
         heading: "About the visuals",
         body: [
-          "The platform belongs to SmarterD, so I don't show its screens here. Any visuals on this page will be illustrative, with fictional data.",
+          "The platform belongs to SmarterD, so I don't show its screens here. The visuals on this page are illustrative, rebuilt in code with fictional data.",
         ],
       },
-    ],
-    visuals: [
-      { id: "IMG-14", purpose: "Card visual" },
-      { id: "IMG-40", purpose: "Manual vs automated program flow: template \u2192 tasks \u2192 assign \u2192 remind (diagram, fictional)" },
-      { id: "IMG-41", purpose: "Fictional document-to-form review demo (suggest \u2192 review \u2192 confirm), labeled illustrative" },
     ],
   },
   {
@@ -322,22 +307,17 @@ export const caseStudies = [
       {
         heading: "About the visuals",
         body: [
-          "The platform belongs to SmarterD, so I don't show its screens here. Any visuals on this page will be illustrative, with fictional data.",
+          "The platform belongs to SmarterD, so I don't show its screens here. The visuals on this page are illustrative, rebuilt in code with fictional data.",
         ],
       },
-    ],
-    visuals: [
-      { id: "IMG-13", purpose: "Card visual" },
-      { id: "IMG-38", purpose: "Abstract module-map diagram" },
-      { id: "IMG-39", purpose: "Fictional dashboard recreation, labeled illustrative" },
     ],
   },
 ];
 
 export const moreEngineering = [
   {
-    title: "Rich-text export to a third-party whiteboard",
-    text: "Designed and shipped an export plugin that keeps rich text intact, and contributed to an extensions SDK, a CLI and shared types, with a validation app that exercises every SDK command.",
+    title: "Rich-text export plugin",
+    text: "Designed and shipped an export plugin that keeps rich text intact when content moves to another tool, and contributed to the shared extension tooling behind it.",
     meta: "VibeIQ \u00b7 Production",
   },
   {

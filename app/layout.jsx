@@ -4,7 +4,6 @@ import "./globals.css";
 //components
 import Header from "@/components/Header/Header";
 import PageTransitions from "@/components/PageTransitions/PageTransitions";
-import StairTransitions from "@/components/StairTransitions";
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
@@ -13,7 +12,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const description =
-  "Julian Mazaira is a senior software engineer who designs and builds interactive products: real-time collaborative canvases, AI-assisted image editing and enterprise interfaces.";
+  "Julian Mazaira is a senior software engineer and tech lead who figures out what's worth building, then leads it from open question to shipped product.";
 
 export const metadata = {
   metadataBase: new URL("https://julianbuilds.com"),
@@ -31,7 +30,7 @@ export const metadata = {
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Julian Mazaira | Julian Builds",
     description,
   },
@@ -48,7 +47,6 @@ export default function RootLayout({ children }) {
           Skip to content
         </a>
         <Header />
-        <StairTransitions />
         <PageTransitions>
           <main id="main" tabIndex={-1} className="outline-none">
             {children}

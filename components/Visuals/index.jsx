@@ -1,0 +1,42 @@
+// Built-in-code images, keyed by the manifest ID in content/images.js.
+// Static images are server-rendered SVG/HTML (no client JS). Interactive demos are split into their own
+// chunks by the client-side loader in Interactive.jsx, so only the case study that shows one downloads it.
+import Interactive from "./Interactive";
+
+import Work1Cover from "./Work1Cover";
+import Work1EditorLoop from "./Work1EditorLoop";
+import { Work1Flow, Work1Criteria } from "./Work1Figures";
+import { Work2Cover, Work2Sequence, Work2Presenter } from "./Work2";
+import { Work3Cover, Work3Zoom } from "./Work3";
+import { Work4Cover, Work5Cover, Work5Dashboard } from "./Enterprise";
+import { Work4Flow, Work5Map } from "./Work45Figures";
+
+const demo = (id) => {
+  const Demo = ({ alt }) => <Interactive id={id} alt={alt} />;
+  Demo.displayName = `Demo(${id})`;
+  return Demo;
+};
+
+export const VISUALS = {
+  "work-1": Work1Cover,
+  "work-1-home": Work1EditorLoop,
+  "work-1-a": Work1Flow,
+  "work-1-b": demo("work-1-b"),
+  "work-1-c": Work1Criteria,
+  "work-1-d": demo("work-1-d"),
+  "work-1-e": demo("work-1-e"),
+  "work-2": Work2Cover,
+  "work-2-a": demo("work-2-a"),
+  "work-2-b": Work2Sequence,
+  "work-2-c": Work2Presenter,
+  "work-3": Work3Cover,
+  "work-3-a": demo("work-3-a"),
+  "work-3-b": Work3Zoom,
+  "work-3-c": demo("work-3-c"),
+  "work-4": Work4Cover,
+  "work-4-a": Work4Flow,
+  "work-4-b": demo("work-4-b"),
+  "work-5": Work5Cover,
+  "work-5-a": Work5Map,
+  "work-5-b": Work5Dashboard,
+};
