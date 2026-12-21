@@ -54,9 +54,10 @@ const Home = () => {
                 />
               </span>
             </p>
-            <h1 className="text-[25px] leading-[1.25] md:text-[28px] lg:text-[34px] xl:text-[40px] xl:leading-[1.15] font-semibold mt-2.5 mb-3 xl:mt-4 xl:mb-6 max-w-[24ch] mx-auto md:mx-0 xl:max-w-[22ch]">
-              I figure out what&apos;s <span className="text-accent">worth building</span>, then lead it from open
-              question to shipped product.
+            <h1 className="text-[23px] leading-[1.3] md:text-[26px] lg:text-[30px] xl:text-[34px] xl:leading-[1.22] font-semibold mt-2.5 mb-3 xl:mt-4 xl:mb-6 max-w-[32ch] mx-auto md:mx-0 text-balance">
+              I design and build complex, interactive software, from{" "}
+              <span className="text-accent">real-time collaborative canvases</span> to{" "}
+              <span className="text-accent">AI-powered tools</span> for enterprise workflows.
             </h1>
             <p className="max-w-[60ch] mx-auto md:mx-0 mb-6 xl:mb-8 text-[13px] xl:text-sm text-white/60 leading-relaxed">
               <span className="text-accent">Now:</span> Senior Software Engineer at VibeIQ, tech lead on a new

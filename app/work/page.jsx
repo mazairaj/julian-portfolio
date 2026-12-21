@@ -89,7 +89,8 @@ export default function Work() {
       <header className="flex flex-col gap-4 pt-4 pb-10 xl:pt-6 xl:pb-14 max-w-[760px]">
         <p className="eyebrow">Work</p>
         <h1 className="text-[28px] leading-[1.2] xl:text-[44px] xl:leading-[1.12] font-semibold text-balance">
-          I shaped product direction on every project here, then scoped the problem, made the technical decisions and shipped the result.
+          On every project here, I shaped <span className="text-accent">what we built</span>, made the technical
+          decisions and shipped the result.
         </h1>
         <p className="text-white/80 leading-relaxed">
           Five case studies: three from VibeIQ, where I own canvas features and lead a new AI team, and two from
