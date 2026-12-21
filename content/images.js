@@ -51,7 +51,7 @@ export const images = [
     label: "Illustration",
     status: "done",
     src: "/assets/images/hero-2.jpg",
-    note: "Julian's illustrated portrait (2026-12-20), registered to hero-1 by face landmarks (macOS Vision; scale 1.025, eyes/nose/mouth within ~2 px) on the same 880 × 1100 canvas, metadata-free JPEG. Also shown as a still in the resume header (I-1, 2026-12-21).",
+    note: "Julian's illustrated portrait (2026-12-20), registered to hero-1 by face landmarks (macOS Vision; scale 1.025, eyes/nose/mouth within ~2 px) on the same 880 × 1100 canvas, metadata-free JPEG. The resume header keeps the earlier desk illustration (hero-2-interim.png).",
     legacy: "IMG-02",
   },
   {
@@ -177,12 +177,12 @@ export const images = [
     alt: "Interactive board: five reference images (model, dog, vehicle, duffel, setting) are selected and each given a role; one prompt turns them into a campaign photo card that records what it was made from; a second prompt on that photo makes a variant where only the bag is green. Back and Next step through it.",
   },
   {
-    id: "work-1-e", title: "The photo split into layers (interactive)", page: "/work/ai-image-editing", section: "Choosing models",
-    slot: "After “Choosing models”", ratio: "4/5", master: "1000 × 1250 (layers)", display: "up to 900 px wide",
-    route: "higgsfield+code", label: "Interactive concept illustration with a generated, fictional photo", status: "done",
-    note: "Masking and transparency, illustrated: bag cut-out from G1′ over the clean plate G3′ (bag removed), batch 4. Drag, button or arrow keys.", legacy: "",
-    src: "/assets/images/work-1/plate.jpg",
-    alt: "Interactive: the photo shown as layers (bag, dog, person, background). The bag can be dragged out of the scene; the cobblestones behind it are already filled in.",
+    id: "work-1-e", title: "The photo split into layers (animated)", page: "/work/ai-image-editing", section: "Choosing models",
+    slot: "After “Choosing models”", ratio: "16/10", master: "1000 × 1250 (layers)", display: "up to 900 px wide",
+    route: "higgsfield+code", label: "Concept illustration with a generated, fictional photo", status: "done",
+    note: "Masking and transparency, illustrated: the same self-playing layers editor as the home card (work-1-home), not interactive. Batch 4 layers over the clean plates G3′/G9′.", legacy: "",
+    src: "/assets/images/work-1/plate-no-dog.jpg",
+    alt: "Concept illustration, animated: a small photo editor showing a generated, fictional photo of a woman with short silver hair leaning on a cream vintage utility truck, with a black labrador and a duffel bag. The photo is split into layers; a pointer selects the dog and removes it, selects the bag, turns it green canvas, drags it to a new spot, then presses Reset and the photo returns to how it started.",
   },
   {
     id: "work-1-c", title: "What the model comparison looked at", page: "/work/ai-image-editing", section: "Choosing models",

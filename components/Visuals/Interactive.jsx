@@ -6,7 +6,6 @@ import dynamic from "next/dynamic";
 const DEMOS = {
   "work-1-b": dynamic(() => import("./Work1Compare")),
   "work-1-d": dynamic(() => import("./Work1Board")),
-  "work-1-e": dynamic(() => import("./Work1Layers")),
   "work-2-a": dynamic(() => import("./Work2Demo")),
   "work-3-a": dynamic(() => import("./Work3Board")),
   "work-3-c": dynamic(() => import("./Work3Slice")),
