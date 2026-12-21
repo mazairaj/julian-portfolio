@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-// work-1 cover. One idea, on a loop: the image analysis finds each object in a campaign photo, the designer picks
+// work-1 cover. One idea, on a loop: the image analysis finds each object in a photo, the designer picks
 // the bag, asks for a change, and only the bag changes. Pure CSS animation (globals.css, "w1c-"), no client JS.
 // The photo and its edit are generated, fictional and registered pixel-for-pixel, so the cross-fade only moves the bag.
 const W1 = "/assets/images/work-1";

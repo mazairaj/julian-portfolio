@@ -1,4 +1,4 @@
-import { C, SWATCH, StudioBg, Svg, Chip, rng, Sweater, SweaterDefs } from "./kit";
+import { C, SWATCH, StudioBg, Svg, Chip, rng } from "./kit";
 import { B, BoardBg, GLYPH, PillCursor, Sticky } from "./board";
 import BuildIn from "./BuildIn";
 
@@ -45,10 +45,10 @@ const DIRTY = [
 ];
 
 const KINDS = [
-  { color: SWATCH.sage, glyph: "bag" },
-  { color: SWATCH.navy, glyph: "cap" },
-  { color: SWATCH.oat, glyph: "scarf" },
-  { color: SWATCH.terracotta, glyph: "boot" },
+  { color: SWATCH.sage, glyph: "photo" },
+  { color: SWATCH.navy, glyph: "chart" },
+  { color: SWATCH.oat, glyph: "note" },
+  { color: SWATCH.terracotta, glyph: "shape" },
 ];
 
 export function Work3Cover({ alt }) {
@@ -152,8 +152,8 @@ const MiniCard = ({ x, y, s, level, color, p }) => {
       {level === 2 ? (
         <>
           <rect x="1.6" y="1.6" width="18.8" height="15" rx="1.5" fill="#e9e5dd" />
-          <Sweater p={p} body={color} transform="translate(3.2 3) scale(0.031)" />
-          <text x="2" y="22.5" fontSize="3.4" fill={C.text} fontWeight="700">Knit crew</text>
+          <path d={GLYPH.photo} fill={color} transform="translate(5.5 3.6) scale(0.46)" />
+          <text x="2" y="22.5" fontSize="3.4" fill={C.text} fontWeight="700">Hero image</text>
           <text x="2" y="26.2" fontSize="2.8" fill={C.dim}>Sage · v3</text>
         </>
       ) : (
@@ -178,7 +178,6 @@ export function Work3Zoom({ alt }) {
   return (
     <Svg w={720} h={380} alt={alt}>
       <StudioBg id="w3z-dots" w={720} h={380} />
-      <SweaterDefs p="w3z" />
       {LEVELS.map((l, i) => {
         const px = 18 + i * 234;
         const g = grid[i];

@@ -13,8 +13,8 @@ export const Panel = ({ alt, children, className = "" }) => (
 
 // ---------- work-1-a: how an edit moves through the system ----------
 const NODES = [
-  { icon: BsImage, title: "Client app", text: "The designer picks a product image and asks for a change." },
-  { icon: BsDiagram3, title: "Image analysis", text: "A new service finds the product's parts, using a product-part taxonomy." },
+  { icon: BsImage, title: "Client app", text: "The designer picks an image and asks for a change." },
+  { icon: BsDiagram3, title: "Image analysis", text: "A new service finds the parts of the image that can be edited." },
   { icon: BsMagic, title: "Editing workflow", text: "Several model steps run in order, steered by prompts and tool schemas.", key: true },
   { icon: BsGrid3X3Gap, title: "Review", text: "Results come back to the client as variants to compare." },
 ];

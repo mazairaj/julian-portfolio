@@ -23,11 +23,11 @@ const ZOOMS = [6000, 2800, 950, 220]; // viewport width in board units, far → 
 // Two tints per colour: base and a darker variant.
 const PALETTE = ["#8fa98a", "#7a9475", "#4a5f8f", "#3f5078", "#d8ccb2", "#c2b597", "#c8693f", "#ad5a35", "#7b8597", "#687182", "#c98f9a", "#b07a85"];
 const EDIT = "#b9a8ff";
-// garments drawn when the viewport is zoomed close; the caption always names the garment shown
-const GLYPHS = ["bag", "cap", "scarf", "dress", "boot", "tee"];
-const GLYPH_NAMES = ["Tote", "Cap", "Scarf", "Dress", "Boot", "Tee"];
+// glyphs drawn when the viewport is zoomed close; the caption always names the glyph shown
+const GLYPHS = ["photo", "chart", "note", "bolt", "shape", "star"];
+const GLYPH_NAMES = ["Photo", "Chart", "Notes", "Bolt", "Shapes", "Star"];
 let glyphPaths = null; // Path2D, built on first draw (browser only)
-const FRAMES = ["Spring knits", "Outerwear", "Accessories", "Denim", "Footwear", "Basics", "Resort", "Kids", "Bags", "Swim", "Tailoring", "Sport"];
+const FRAMES = ["Moodboard", "Research", "Sketches", "Concepts", "References", "Wireframes", "Palette", "Review", "Roadmap", "Ideas", "Archive", "Launch"];
 
 // Lay out frames (like moodboards on a big canvas), then fill them with cards until there are exactly N.
 function buildBoard() {
@@ -267,7 +267,7 @@ export default function Work3Board({ alt }) {
             g.fillRect(X, Y, Math.max(1, ew), Math.max(1, eh));
             continue;
           }
-          // product tile: card, soft tint, garment (close) or block (mid), caption
+          // product tile: card, soft tint, glyph (close) or block (mid), caption
           const pad = ew * 0.08;
           const ih = eh * 0.62;
           g.fillStyle = "#2e2e37";

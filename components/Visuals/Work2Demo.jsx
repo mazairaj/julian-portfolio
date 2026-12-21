@@ -8,23 +8,23 @@ import { GLYPH, PRODUCTS as CARDS } from "./board";
 // work-2-a: two people bring a different card to the front at the same moment.
 // Without a shared sequence each side ends with a different stacking order; with the server
 // sequencing every action, both converge. Orders are listed bottom → top.
-const START = ["tote", "cap", "scarf", "boot"];
+const START = ["photo", "chart", "note", "shape"];
 const toFront = (order, id) => [...order.filter((x) => x !== id), id];
 
-const ANA_LOCAL = toFront(START, "tote");
-const BEN_LOCAL = toFront(START, "cap");
-const SERVER_ORDER = toFront(toFront(START, "tote"), "cap");
+const ANA_LOCAL = toFront(START, "photo");
+const BEN_LOCAL = toFront(START, "chart");
+const SERVER_ORDER = toFront(toFront(START, "photo"), "chart");
 
 const STEPS = {
   before: [
     { ana: START, ben: START, text: "Ana and Ben see the same four cards in the same order." },
-    { ana: ANA_LOCAL, ben: BEN_LOCAL, text: "At the same moment, Ana brings Tote to the front and Ben brings Cap to the front." },
+    { ana: ANA_LOCAL, ben: BEN_LOCAL, text: "At the same moment, Ana brings Photo to the front and Ben brings Chart to the front." },
     { ana: ANA_LOCAL, ben: BEN_LOCAL, text: "Each side sends its whole new order to the other. Nothing decides which change came first." },
     { ana: BEN_LOCAL, ben: ANA_LOCAL, text: "Each side overwrites its order with the other's list. Their screens now disagree about what's on top.", end: "bad" },
   ],
   after: [
     { ana: START, ben: START, text: "Ana and Ben see the same four cards in the same order." },
-    { ana: ANA_LOCAL, ben: BEN_LOCAL, text: "At the same moment, Ana brings Tote to the front and Ben brings Cap to the front." },
+    { ana: ANA_LOCAL, ben: BEN_LOCAL, text: "At the same moment, Ana brings Photo to the front and Ben brings Chart to the front." },
     { ana: ANA_LOCAL, ben: BEN_LOCAL, text: "Each sends only the card it moved and where it goes. The server puts both into one sequence: #41, then #42." },
     { ana: SERVER_ORDER, ben: SERVER_ORDER, text: "Both clients apply #41 then #42, so both end with the same order.", end: "good" },
   ],
@@ -115,13 +115,13 @@ export default function Work2Demo({ alt }) {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-[1fr_190px_1fr] gap-4 items-start">
-        <Stack who="Ana" color="#00ff99" order={s.ana} moved={step > 0 ? "tote" : undefined} reduce={reduce} />
+        <Stack who="Ana" color="#00ff99" order={s.ana} moved={step > 0 ? "photo" : undefined} reduce={reduce} />
         <div className="col-span-2 md:col-span-1 order-last md:order-none flex flex-col gap-2 md:pt-6">
           <span className="text-[11px] uppercase tracking-[0.08em] text-white/60">{mode === "after" ? "Server sequence" : "Between them"}</span>
           {mode === "after" ? (
             [
-              ["#41", "Ana · Tote → front"],
-              ["#42", "Ben · Cap → front"],
+              ["#41", "Ana · Photo → front"],
+              ["#42", "Ben · Chart → front"],
             ].map(([n, t]) => (
               <div
                 key={n}
@@ -143,7 +143,7 @@ export default function Work2Demo({ alt }) {
             ))
           )}
         </div>
-        <Stack who="Ben" color="#b9a8ff" order={s.ben} moved={step > 0 ? "cap" : undefined} reduce={reduce} />
+        <Stack who="Ben" color="#b9a8ff" order={s.ben} moved={step > 0 ? "chart" : undefined} reduce={reduce} />
       </div>
 
       <div className="flex flex-col md:flex-row md:items-center gap-4 justify-between border-t border-white/10 pt-4">

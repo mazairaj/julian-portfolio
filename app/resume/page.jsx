@@ -22,7 +22,7 @@ const experience = [
     position: "Senior Software Engineer",
     duration: "2024 — Present",
     summary:
-      "Feature owner on a real-time collaborative canvas: layout presets from technical design to data migration, ordering correctness between collaborators, presentation mode and live viewport sharing. Now first engineer and tech lead on a new designer-tools team building AI-assisted image editing.",
+      "Owned features on a real-time collaborative canvas end to end, from technical design to data migration, including keeping shared state consistent between collaborators and live presenting. Now first engineer and tech lead on a new team building AI image editing.",
     tags: ["TypeScript", "Angular", "RxJS / NgRx", "Canvas", "WebSockets", "Node.js", "Serverless", "LLM integration"],
     caseStudies: ["ai-image-editing", "canvas-sync", "canvas-rendering"],
   },
@@ -97,8 +97,9 @@ export default function Resume() {
             From mechanical engineering to <span className="text-accent">interactive software</span>.
           </h1>
           <p className="text-white/80 leading-relaxed max-w-[62ch]">
-            Eight-plus years on the frontend of complex products: a seven-module security platform at SmarterD, then
-            real-time collaborative canvases and AI-assisted image editing at VibeIQ.
+            Eight-plus years building complex products, with more ownership at each step: I led the frontend team on
+            a seven-module security platform at SmarterD, then owned canvas features and became tech lead on a new AI
+            team at VibeIQ.
           </p>
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-3 mt-2">
             <a
@@ -204,8 +205,8 @@ export default function Resume() {
 
       <Chapter num="04" id="about" title="About me">
         <p className="text-white/80 leading-relaxed max-w-[68ch]">
-          I&apos;m a software engineer who cares how things feel to use. I like owning a feature from the first design
-          conversation to production, and I use AI coding agents to move faster on delivery, refactoring and
+          I do my best work with ownership: deciding what a feature should be, designing how it feels to use, and
+          building it through to production. I use AI coding agents to move faster on delivery, refactoring and
           investigation.
         </p>
         <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-[760px]">

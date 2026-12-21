@@ -46,7 +46,7 @@ const Home = () => {
               Julian Mazaira <span aria-hidden="true">·</span>{" "}
               <span className="text-accent">
                 <Typewriter
-                  words={['Software Developer', 'Builder', 'Product Lead', 'UI/UX Engineer']}
+                  words={['Tech Lead', 'Product Engineer', 'Design Engineer', 'Builder']}
                   typingSpeed={100}
                   deletingSpeed={50}
                   delayBetweenWords={1500}
@@ -55,12 +55,12 @@ const Home = () => {
               </span>
             </p>
             <h1 className="text-[25px] leading-[1.25] md:text-[28px] lg:text-[34px] xl:text-[40px] xl:leading-[1.15] font-semibold mt-2.5 mb-3 xl:mt-4 xl:mb-6 max-w-[24ch] mx-auto md:mx-0 xl:max-w-[22ch]">
-              I design and build complex, interactive software, from real-time{" "}
-              <span className="text-accent">collaborative canvases</span> to AI-powered creative tools.
+              I figure out what&apos;s <span className="text-accent">worth building</span>, then lead it from open
+              question to shipped product.
             </h1>
             <p className="max-w-[60ch] mx-auto md:mx-0 mb-6 xl:mb-8 text-[13px] xl:text-sm text-white/60 leading-relaxed">
-              <span className="text-accent">Now:</span> Senior Software Engineer at VibeIQ,
-              tech lead on a new designer-tools team building AI-assisted image editing.
+              <span className="text-accent">Now:</span> Senior Software Engineer at VibeIQ, tech lead on a new
+              AI product team.
             </p>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-3">
               <Button asChild className="flex items-center gap-2 text-sm uppercase tracking-[0.06em]">

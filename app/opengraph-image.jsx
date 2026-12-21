@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 // og-1: link preview for every page. Built in code; JetBrains Mono when the font can be fetched at build time.
-export const alt = "Julian Mazaira: I design and build complex, interactive software, from real-time collaborative canvases to AI-powered creative tools.";
+export const alt = "Julian Mazaira: I figure out what's worth building, then lead it from open question to shipped product.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -46,9 +46,12 @@ export default async function OpenGraphImage() {
           JULIAN MAZAIRA · SENIOR SOFTWARE ENGINEER
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", fontSize: 60, fontWeight: 700, lineHeight: 1.2, maxWidth: 1000 }}>
-          <span>I design and build interactive software, from&nbsp;</span>
-          <span style={{ color: "#00ff99" }}>collaborative canvases</span>
-          <span>&nbsp;to AI creative tools.</span>
+          {[
+            ["I"], ["figure"], ["out"], ["what's"], ["worth", true], ["building", true, 0], [","], ["then"], ["lead"], ["it"],
+            ["from"], ["open"], ["question"], ["to"], ["shipped"], ["product."],
+          ].map(([w, accent, gap = 22], i) => (
+            <span key={i} style={{ marginRight: gap, color: accent ? "#00ff99" : "#fff" }}>{w}</span>
+          ))}
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "rgba(255,255,255,0.7)" }}>
           <span>julianbuilds.com</span>

@@ -95,6 +95,11 @@
   }
 }
 
+/* The server render can't know the motion preference, so hide the page-transition stairs in CSS too */
+@media (prefers-reduced-motion: reduce) {
+  .stairs { display: none; }
+}
+
 /* Visible keyboard focus in the accent colour (DESIGN.md §5, WCAG 2.4.7) */
 @layer base {
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {

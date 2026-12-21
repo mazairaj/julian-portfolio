@@ -17,13 +17,13 @@ const Stack = ({ x, y, order, highlight, hotColor }) => (
 const LOG = [
   { n: 40, t: "edit text" },
   { n: 41, t: "resize" },
-  { n: 42, t: "Tote → front", hot: true },
+  { n: 42, t: "Photo → front", hot: true },
   { n: 43, t: "add image" },
 ];
 
 // ---------- work-2 cover ----------
 export function Work2Cover({ alt }) {
-  const order = ["cap", "scarf", "boot", "tote"];
+  const order = ["chart", "note", "shape", "photo"];
   return (
     <BuildIn>
       <Svg w={1600} h={1000} alt={alt}>
@@ -34,7 +34,7 @@ export function Work2Cover({ alt }) {
         ].map(({ x, who, color, i }) => (
           <g key={who} className="bi" style={{ "--i": i }}>
             <FloatCard p="w2c" x={x} y={130} w={500} h={500} title={`${who}'s screen`} dot={color}>
-              <Stack x={63} y={66} order={order} highlight="tote" hotColor={who === "Ana" ? C.mint : C.lineStrong} />
+              <Stack x={63} y={66} order={order} highlight="photo" hotColor={who === "Ana" ? C.mint : C.lineStrong} />
               <Chip x={30} y={436} text="same order" color={C.mint} border="rgba(0,255,153,0.45)" bg={C.canvas} size={20} dot={C.mint} />
             </FloatCard>
           </g>
@@ -79,9 +79,9 @@ export function Work2Cover({ alt }) {
 // ---------- work-2-b: one reorder, end to end ----------
 const LANES = ["Ana's client", "Server", "Ben's client", "Cara's client"];
 const SEQ = [
-  { from: 0, to: 1, label: "{ ids: [tote], to: front }", note: "Only the moved element and its target" },
+  { from: 0, to: 1, label: "{ ids: [photo], to: front }", note: "Only the moved element and its target" },
   { self: 1, label: "append #42 after #41", note: "In line with every other document action" },
-  { from: 1, to: [0, 2, 3], label: "#42 Tote → front", note: "Broadcast to every client" },
+  { from: 1, to: [0, 2, 3], label: "#42 Photo → front", note: "Broadcast to every client" },
   { self: "all", label: "apply #42 in order", note: "Every client converges" },
 ];
 

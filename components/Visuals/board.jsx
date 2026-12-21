@@ -1,30 +1,30 @@
-// "Board" vocabulary for the canvas case studies (work-2, work-3): floating cards on a dot grid, product
-// tiles with a garment glyph on a soft tint, skeleton text bars, a swatch fan, a sticky note and multiplayer
+// "Board" vocabulary for the canvas case studies (work-2, work-3): floating cards on a dot grid, card
+// tiles with a simple glyph on a soft tint, skeleton text bars, a swatch fan, a sticky note and multiplayer
 // cursors with pill labels. The language of a design board loading in, redrawn in the site's own dark
 // palette: charcoal cards, mint only for the thing that matters, lilac for a second person. No logos,
 // fictional items only.
 import { C, SWATCH } from "./kit";
 
-// Garment glyphs on a 24 × 24 box. Each is a single filled path, so SVG and canvas (Path2D) can share them.
+// Neutral board glyphs on a 24 × 24 box. Each is a single filled path, so SVG and canvas (Path2D) can share them.
 export const GLYPH = {
-  tee: "M8 3 L4.5 4.6 L1.8 8.6 L5 11 L6.4 9.6 V21 H17.6 V9.6 L19 11 L22.2 8.6 L19.5 4.6 L16 3 C15 5.2 9 5.2 8 3 Z",
-  pants: "M6 3 H18 L19.6 21 H14 L12 10.5 L10 21 H4.4 Z",
-  dress: "M9.2 2.5 H14.8 L14 7.4 L19 21 H5 L10 7.4 Z",
-  boot: "M6.5 3 H12.5 V12 C15.5 13 19.8 13.8 21 16.4 V20.5 H6.5 Z",
-  bag: "M4.6 8.6 H19.4 L20.4 21 H3.6 Z M8.4 8.6 V6.6 A3.6 3.6 0 0 1 15.6 6.6 V8.6 H14 V6.6 A2 2 0 0 0 10 6.6 V8.6 Z",
-  cap: "M3.5 16 C3.5 9.6 7.4 6 12 6 C16.6 6 20.5 9.6 20.5 16 Z M12 16 H22.5 V18 H12 Z",
-  scarf: "M5 4 H19 V8.5 H14 L15.4 21 H10.8 L10 8.5 H5 Z",
+  photo: "M2 19.5 L8.5 10 L12.6 15.2 L15.6 11.6 L22 19.5 Z M14.5 6.5 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0 Z",
+  chart: "M3 21 V13 H7.5 V21 Z M9.75 21 V7 H14.25 V21 Z M16.5 21 V3 H21 V21 Z",
+  note: "M4 3.5 H20 V6 H4 Z M4 8.5 H20 V11 H4 Z M4 13.5 H20 V16 H4 Z M4 18.5 H13.5 V21 H4 Z",
+  shape: "M7 2 L11.5 10 H2.5 Z M13 8 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 Z M2.5 12.5 H11.5 V21.5 H2.5 Z",
+  star: "M12 2 L14.9 8.6 L22 9.3 L16.6 14 L18.2 21 L12 17.3 L5.8 21 L7.4 14 L2 9.3 L9.1 8.6 Z",
+  pin: "M12 2 C7.6 2 4.5 5.3 4.5 9.4 C4.5 14.8 12 22 12 22 C12 22 19.5 14.8 19.5 9.4 C19.5 5.3 16.4 2 12 2 Z",
+  bolt: "M13.5 2 L4.5 13.5 H11 L9.5 22 L19.5 10 H13 Z",
 };
 
-// The fictional product cards used across the canvas images.
+// The fictional cards used across the canvas images: generic board content, no products.
 export const PRODUCTS = {
-  tote: { name: "Tote", color: SWATCH.sage, glyph: "bag" },
-  cap: { name: "Cap", color: SWATCH.navy, glyph: "cap" },
-  scarf: { name: "Scarf", color: SWATCH.oat, glyph: "scarf" },
-  boot: { name: "Boot", color: SWATCH.terracotta, glyph: "boot" },
-  tee: { name: "Tee", color: SWATCH.rose, glyph: "tee" },
-  jeans: { name: "Jeans", color: SWATCH.slate, glyph: "pants" },
-  dress: { name: "Dress", color: SWATCH.sage, glyph: "dress" },
+  photo: { name: "Photo", color: SWATCH.sage, glyph: "photo" },
+  chart: { name: "Chart", color: SWATCH.navy, glyph: "chart" },
+  note: { name: "Notes", color: SWATCH.oat, glyph: "note" },
+  shape: { name: "Shapes", color: SWATCH.terracotta, glyph: "shape" },
+  star: { name: "Star", color: SWATCH.rose, glyph: "star" },
+  pin: { name: "Pin", color: SWATCH.slate, glyph: "pin" },
+  bolt: { name: "Bolt", color: SWATCH.sage, glyph: "bolt" },
 };
 export const PRODUCT_LIST = Object.values(PRODUCTS);
 
@@ -91,12 +91,12 @@ export const FloatCard = ({ p, x, y, w, h, title, dot = C.faint, stroke = B.card
   </g>
 );
 
-// Garment glyph centred in a box.
+// Glyph centred in a box.
 export const Glyph = ({ name, x, y, size, color }) => (
   <path d={GLYPH[name]} fill={color} transform={`translate(${x} ${y}) scale(${size / 24})`} />
 );
 
-// Product tile: soft tint, garment glyph, skeleton caption. Optional name instead of the caption.
+// Card tile: soft tint, glyph, skeleton caption. Optional name instead of the caption.
 export const Tile = ({ x, y, w, h, product, name, hot, hotColor = C.mint, className }) => {
   const img = h * 0.62;
   const g = Math.min(w, img) * 0.58;

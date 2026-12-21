@@ -12,13 +12,13 @@ const chapters = [
     id: "vibeiq",
     company: "VibeIQ",
     years: "2024 — now",
-    intro: "Real-time collaborative canvases and AI-assisted image editing for product designers.",
+    intro: "Feature and epic owner on a real-time collaborative canvas, then first engineer and tech lead on a new AI team.",
   },
   {
     id: "smarterd",
     company: "SmarterD",
     years: "2017 — 2024",
-    intro: "A seven-module security platform, where I grew from frontend developer to leading the frontend team.",
+    intro: "Grew from junior developer to leading the frontend team on a seven-module security platform, working directly with customers.",
   },
 ];
 
@@ -89,10 +89,11 @@ export default function Work() {
       <header className="flex flex-col gap-4 pt-4 pb-10 xl:pt-6 xl:pb-14 max-w-[760px]">
         <p className="eyebrow">Work</p>
         <h1 className="text-[28px] leading-[1.2] xl:text-[44px] xl:leading-[1.12] font-semibold">
-          Projects where I owned the <span className="text-accent">design decisions</span> and the engineering behind them.
+          Projects I <span className="text-accent">led</span>: I scoped the problem, made the calls and shipped the result.
         </h1>
         <p className="text-white/80 leading-relaxed">
-          Five case studies: three from VibeIQ, where I work now, and two from SmarterD, where I led the frontend.
+          Five case studies: three from VibeIQ, where I own canvas features and lead a new AI team, and two from
+          SmarterD, where I led the frontend team.
         </p>
       </header>
 

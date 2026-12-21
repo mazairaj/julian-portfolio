@@ -84,7 +84,7 @@ export default function Work3Slice({ alt }) {
       g.beginPath();
       g.roundRect(x, y, bw, bh, 10);
       g.fill();
-      // a product tile, so it reads as an element on a board: soft tint, garment, skeleton caption
+      // a product tile, so it reads as an element on a board: soft tint, glyph, skeleton caption
       const ih = Math.max(8, bh * 0.6 - 12);
       g.fillStyle = "rgba(143,169,138,0.24)";
       g.beginPath();
@@ -95,7 +95,7 @@ export default function Work3Slice({ alt }) {
       g.translate(x + (bw - gs) / 2, y + 12 + (ih - gs) / 2);
       g.scale(gs / 24, gs / 24);
       g.fillStyle = "#6f8b6a";
-      g.fill(new Path2D(GLYPH.bag));
+      g.fill(new Path2D(GLYPH.photo));
       g.restore();
       g.fillStyle = "#d9dbe0";
       g.beginPath();
