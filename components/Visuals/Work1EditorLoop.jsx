@@ -2,10 +2,12 @@ import Image from "next/image";
 
 import { Crop } from "./Work1Kit";
 
-// work-1 on the home card: the layers editor from the case study, playing itself. A pointer drags the bag, picks
-// green canvas, then presses Reset. Pure CSS animation (globals.css, "w1e-"), no client JS. Everything is placed in
-// container units (cqw) so the pointer lands on the same spots at any width. Phones drop the side panel and the
-// pointer and keep the photo with a colour pill floating over its top. Generated, fictional images.
+// work-1 on the home card: the layers editor from the case study, playing itself. A pointer selects the dog and
+// removes it, selects the bag, picks green canvas, drags the bag, then presses Reset and everything comes back.
+// Pure CSS animation (globals.css, "w1e-"), no client JS. Everything is placed in container units (cqw) so the
+// pointer lands on the same spots at any width. Phones drop the side panel and the pointer and keep the photo with a
+// colour pill over its top. The base is the photo with the bag and the dog removed (G9), so both can lift away.
+// Generated, fictional images.
 const W1 = "/assets/images/work-1";
 const SIZES = "(min-width: 1280px) 300px, (min-width: 640px) 40vw, 90vw";
 
@@ -16,11 +18,12 @@ const BOX = {
   bg: { x: 0, y: 0, w: 100, h: 100 },
 };
 
+// Layer rows; `row` and `thumb` hold the animation classes for that row's highlight and thumbnail.
 const LAYERS = [
-  { key: "bag", name: "Duffel bag" },
-  { key: "dog", name: "Dog", src: `${W1}/layer-dog.png` },
+  { key: "bag", name: "Duffel bag", row: "w1e-row-bag" },
+  { key: "dog", name: "Dog", src: `${W1}/layer-dog.png`, row: "w1e-row-dog", thumb: "w1e-dog-dim" },
   { key: "person", name: "Model", src: `${W1}/layer-person.png` },
-  { key: "bg", name: "Background", src: `${W1}/plate.jpg` },
+  { key: "bg", name: "Background", src: `${W1}/plate-no-dog.jpg`, note: "filled in" },
 ];
 
 const Swatch = ({ color, ring, className = "relative" }) => (
@@ -29,6 +32,23 @@ const Swatch = ({ color, ring, className = "relative" }) => (
     <span className={`${ring} absolute -inset-[0.5cqw] rounded-full ring-2 ring-accent`} />
   </span>
 );
+
+const Eye = ({ className }) => (
+  <svg aria-hidden="true" viewBox="0 0 16 16" className={className}>
+    <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z" />
+    <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z" />
+  </svg>
+);
+
+const EyeOff = ({ className }) => (
+  <svg aria-hidden="true" viewBox="0 0 16 16" className={className}>
+    <path d="M13.359 11.238C15.06 9.72 16 8 16 8s-3-5.5-8-5.5a7.028 7.028 0 0 0-2.79.588l.77.771A5.944 5.944 0 0 1 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.134 13.134 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755-.165.165-.337.328-.517.486l.708.709z" />
+    <path d="M11.297 9.176a3.5 3.5 0 0 0-4.474-4.474l.823.823a2.5 2.5 0 0 1 2.829 2.829l.822.822zm-2.943 1.299.822.822a3.5 3.5 0 0 1-4.474-4.474l.823.823a2.5 2.5 0 0 0 2.829 2.829z" />
+    <path d="M3.35 5.47c-.18.16-.353.322-.518.487A13.134 13.134 0 0 0 1.172 8l.195.288c.335.48.83 1.12 1.465 1.755C4.121 11.332 5.881 12.5 8 12.5c.716 0 1.39-.133 2.02-.36l.77.772A7.029 7.029 0 0 1 8 13.5C3 13.5 0 8 0 8s.939-1.721 2.641-3.238l.708.709zm10.296 8.884-12-12 .708-.708 12 12-.708.708z" />
+  </svg>
+);
+
+const Label = ({ children, className = "" }) => <span className={`absolute text-[1.3cqw] text-white/55 ${className}`}>{children}</span>;
 
 export default function Work1EditorLoop({ alt }) {
   return (
@@ -57,14 +77,20 @@ export default function Work1EditorLoop({ alt }) {
       {/* canvas */}
       <div className="absolute left-0 right-0 bottom-0 top-[12cqw] sm:top-[6cqw] sm:right-[38cqw] bg-[#18181d] bg-[radial-gradient(rgba(255,255,255,0.06)_1.2px,transparent_1.2px)] [background-size:16px_16px]" />
       <div className="absolute left-0 right-0 bottom-0 top-[12cqw] sm:top-[10.25cqw] sm:left-[11.8cqw] sm:w-[38.4cqw] sm:h-[48cqw] sm:right-auto sm:bottom-auto overflow-hidden sm:rounded-[0.6cqw] sm:shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
-        <Image src={`${W1}/plate.jpg`} alt="" fill sizes={SIZES} className="object-cover" />
+        <Image src={`${W1}/plate-no-dog.jpg`} alt="" fill sizes={SIZES} className="object-cover" />
+        <div className="w1e-dog absolute inset-0">
+          <Image src={`${W1}/layer-dog.png`} alt="" fill sizes={SIZES} className="object-cover" />
+        </div>
+        <div className="w1e-dog-sel absolute inset-0">
+          <Image src={`${W1}/sel-dog.png`} alt="" fill sizes={SIZES} className="object-cover" />
+        </div>
         <div className="w1e-bag absolute inset-0">
           <Image src={`${W1}/layer-bag.png`} alt="" fill sizes={SIZES} className="object-cover" />
           <div className="w1e-green absolute inset-0">
             <Image src={`${W1}/layer-bag-green.png`} alt="" fill sizes={SIZES} className="object-cover" />
           </div>
           <span
-            className="absolute border border-accent"
+            className="w1e-bag-sel absolute border border-accent"
             style={{ left: `${BOX.bag.x}%`, top: `${BOX.bag.y}%`, width: `${BOX.bag.w}%`, height: `${BOX.bag.h}%` }}
           >
             {["-left-[0.5cqw] -top-[0.5cqw]", "-right-[0.5cqw] -top-[0.5cqw]", "-left-[0.5cqw] -bottom-[0.5cqw]", "-right-[0.5cqw] -bottom-[0.5cqw]"].map((p) => (
@@ -73,9 +99,6 @@ export default function Work1EditorLoop({ alt }) {
           </span>
         </div>
       </div>
-      <span className="w1e-hint hidden sm:block absolute top-[59.2cqw] left-0 w-[62cqw] text-center text-[1.3cqw] text-white/45">
-        Drag the bag to move it.
-      </span>
 
       {/* phones: floating colour pill */}
       <div className="sm:hidden absolute top-[15cqw] left-[4cqw] flex items-center gap-[3.5cqw] rounded-full border border-white/10 bg-[#232329]/95 px-[4cqw] py-[2.4cqw] shadow-lg">
@@ -89,52 +112,73 @@ export default function Work1EditorLoop({ alt }) {
 
       {/* side panel (tablet and up) */}
       <div className="hidden sm:block absolute top-[6cqw] bottom-0 left-[62cqw] right-0 border-l border-white/10">
-        <span className="absolute top-[2.2cqw] left-[2.2cqw] text-[1.3cqw] text-white/45">Layers</span>
+        <Label className="top-[2.2cqw] left-[2.2cqw] !text-white/45">Layers</Label>
         {LAYERS.map((l, i) => (
           <div
             key={l.key}
-            className={`absolute left-[1.4cqw] right-[1.4cqw] h-[4.8cqw] flex items-center gap-[1.2cqw] rounded-[0.8cqw] px-[0.8cqw] ${i === 0 ? "bg-white/[0.07]" : ""}`}
+            className="absolute left-[1.4cqw] right-[1.4cqw] h-[4.8cqw] flex items-center gap-[1.2cqw] rounded-[0.8cqw] px-[0.8cqw]"
             style={{ top: `${5 + i * 5.4}cqw` }}
           >
+            {l.row && <span className={`${l.row} absolute inset-0 rounded-[0.8cqw] bg-white/[0.07]`} />}
             {l.key === "bag" ? (
               <span className="relative block w-[3.4cqw] h-[3.4cqw] shrink-0">
-                <Crop src={`${W1}/layer-bag.png`} box={BOX.bag} className="absolute inset-0 !border-accent/70" />
+                <Crop src={`${W1}/layer-bag.png`} box={BOX.bag} className="w-full h-full" />
                 <span className="w1e-green absolute inset-0">
-                  <Crop src={`${W1}/layer-bag-green.png`} box={BOX.bag} className="absolute inset-0 !border-accent/70" />
+                  <Crop src={`${W1}/layer-bag-green.png`} box={BOX.bag} className="w-full h-full" />
                 </span>
               </span>
             ) : (
-              <Crop src={l.src} box={BOX[l.key]} className="w-[3.4cqw] h-[3.4cqw]" />
+              <span className={`relative ${l.thumb ?? ""}`}>
+                <Crop src={l.src} box={BOX[l.key]} className="w-[3.4cqw] h-[3.4cqw]" />
+              </span>
             )}
-            <span className="flex flex-col">
-              <span className={`text-[1.45cqw] ${i === 0 ? "text-white" : "text-white/80"}`}>{l.name}</span>
-              {l.key === "bg" && <span className="text-[1.1cqw] text-white/45">filled in</span>}
+            <span className={`relative flex flex-col ${l.thumb ?? ""}`}>
+              <span className="text-[1.45cqw] text-white/85">{l.name}</span>
+              {l.note && <span className="text-[1.1cqw] text-white/45">{l.note}</span>}
             </span>
-            {i === 0 && (
-              <svg aria-hidden="true" viewBox="0 0 16 16" className="ml-auto w-[1.7cqw] fill-white/60">
-                <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z" />
-                <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z" />
-              </svg>
+            {(l.key === "bag" || l.key === "dog") && (
+              <span className="relative ml-auto w-[1.7cqw] h-[1.7cqw]">
+                <Eye className={`absolute inset-0 fill-white/60 ${l.key === "dog" ? "w1e-eye-on" : ""}`} />
+                {l.key === "dog" && <EyeOff className="w1e-eye-off absolute inset-0 fill-white/60" />}
+              </span>
             )}
           </div>
         ))}
 
         <div className="absolute left-0 right-0 top-[27.5cqw] border-t border-white/10" />
-        <span className="absolute top-[30cqw] left-[2.2cqw] text-[1.45cqw] font-semibold">Duffel bag</span>
-        <span className="w1e-readout absolute top-[30.2cqw] right-[2.2cqw] text-[1.25cqw] tabular-nums text-white/45">−21, −6</span>
 
-        <span className="absolute top-[34.6cqw] left-[2.2cqw] text-[1.3cqw] text-white/55">Opacity</span>
-        <span className="absolute top-[34.6cqw] right-[2.2cqw] text-[1.3cqw] text-white/85">100%</span>
-        <span className="absolute top-[38.4cqw] left-[2.2cqw] right-[2.2cqw] h-[0.6cqw] rounded-full bg-accent" />
-        <span className="absolute top-[37.7cqw] right-[2cqw] w-[2cqw] h-[2cqw] rounded-full bg-accent" />
+        {/* inspector: nothing selected */}
+        <div className="w1e-p-none absolute inset-x-0 top-[27.5cqw] bottom-0">
+          <span className="absolute top-[3cqw] left-[2.2cqw] right-[2.2cqw] text-[1.3cqw] text-white/45 leading-snug">Select a layer to edit it.</span>
+        </div>
 
-        <span className="absolute top-[42.2cqw] left-[2.2cqw] text-[1.3cqw] text-white/55">Colour</span>
-        <span className="absolute top-[42.2cqw] right-[2.2cqw] text-[1.3cqw] text-white/85">
-          <span className="w1e-label-tan absolute right-0 whitespace-nowrap">Tan leather</span>
-          <span className="w1e-label-green whitespace-nowrap">Green canvas</span>
-        </span>
-        <Swatch color="#9a5a2e" ring="w1e-ring-tan" className="absolute top-[45.5cqw] left-[2cqw] w-[3.4cqw] h-[3.4cqw]" />
-        <Swatch color="#2f4a35" ring="w1e-ring-green" className="absolute top-[45.5cqw] left-[6.6cqw] w-[3.4cqw] h-[3.4cqw]" />
+        {/* inspector: dog */}
+        <div className="w1e-p-dog absolute inset-x-0 top-[27.5cqw] bottom-0">
+          <span className="absolute top-[2.5cqw] left-[2.2cqw] text-[1.45cqw] font-semibold">Dog</span>
+          <span className="absolute top-[5.4cqw] left-[2.2cqw] right-[2.2cqw] text-[1.25cqw] text-white/55 leading-snug">
+            Cut out on its own layer.
+          </span>
+          <span className="absolute top-[8.8cqw] left-[2.2cqw] w-[12cqw] h-[3cqw] grid place-items-center rounded-[0.6cqw] border border-white/15 text-[1.3cqw] text-white/85">
+            Remove
+          </span>
+        </div>
+
+        {/* inspector: bag */}
+        <div className="w1e-p-bag absolute inset-x-0 top-[27.5cqw] bottom-0">
+          <span className="absolute top-[2.5cqw] left-[2.2cqw] text-[1.45cqw] font-semibold">Duffel bag</span>
+          <span className="w1e-readout absolute top-[2.7cqw] right-[2.2cqw] text-[1.25cqw] tabular-nums text-white/45">−21, −6</span>
+          <Label className="top-[7.1cqw] left-[2.2cqw]">Opacity</Label>
+          <span className="absolute top-[7.1cqw] right-[2.2cqw] text-[1.3cqw] text-white/85">100%</span>
+          <span className="absolute top-[10.9cqw] left-[2.2cqw] right-[2.2cqw] h-[0.6cqw] rounded-full bg-accent" />
+          <span className="absolute top-[10.2cqw] right-[2cqw] w-[2cqw] h-[2cqw] rounded-full bg-accent" />
+          <Label className="top-[14.7cqw] left-[2.2cqw]">Colour</Label>
+          <span className="absolute top-[14.7cqw] right-[2.2cqw] text-[1.3cqw] text-white/85">
+            <span className="w1e-label-tan absolute right-0 whitespace-nowrap">Tan leather</span>
+            <span className="w1e-label-green whitespace-nowrap">Green canvas</span>
+          </span>
+          <Swatch color="#9a5a2e" ring="w1e-ring-tan" className="absolute top-[18cqw] left-[2cqw] w-[3.4cqw] h-[3.4cqw]" />
+          <Swatch color="#2f4a35" ring="w1e-ring-green" className="absolute top-[18cqw] left-[6.6cqw] w-[3.4cqw] h-[3.4cqw]" />
+        </div>
       </div>
 
       {/* pointer (tablet and up) */}
