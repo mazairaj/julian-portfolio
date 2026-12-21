@@ -5,7 +5,6 @@ import Interactive from "./Interactive";
 
 import Work1Cover from "./Work1Cover";
 import { Work1Flow, Work1Criteria } from "./Work1Figures";
-import Work1Scene from "./Work1Scene";
 import { Work2Cover, Work2Sequence, Work2Presenter } from "./Work2";
 import { Work3Cover, Work3Zoom } from "./Work3";
 import { Work4Cover, Work5Cover, Work5Dashboard } from "./Enterprise";
@@ -22,7 +21,7 @@ export const VISUALS = {
   "work-1-a": Work1Flow,
   "work-1-b": demo("work-1-b"),
   "work-1-c": Work1Criteria,
-  "work-1-d": Work1Scene,
+  "work-1-d": demo("work-1-d"),
   "work-1-e": demo("work-1-e"),
   "work-2": Work2Cover,
   "work-2-a": demo("work-2-a"),

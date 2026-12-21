@@ -155,12 +155,12 @@ export const images = [
     alt: "Before and after comparison of a photo: a man leaning on a cream off-road car with a black labrador. After the edit only the duffel bag at his feet has changed, from tan leather to deep green canvas.",
   },
   {
-    id: "work-1-d", title: "Several product images and one prompt make one scene", page: "/work/ai-image-editing",
-    slot: "After “Choosing models”", ratio: "16/9", master: "5 × 480² + 1000 × 1250", display: "up to 900 px wide",
-    route: "higgsfield+code", label: "Concept illustration: generated, fictional images", status: "planned",
-    note: "Withdrawn from the page 2026-12-20: the clothing-and-model scene read as apparel-specific. Illustrates a multi-object scene, one of the kinds of job the comparison covered. Product stills G4–G8 and photo G1.", legacy: "",
-    src: "/assets/images/work-1/product-jacket.jpg",
-    alt: "Five product images (field jacket, knit sweater, chinos, boots, leather duffel) and one prompt lead to one campaign photo of a man wearing them, leaning on a cream off-road car by an ivy wall with a black labrador and the duffel at his feet.",
+    id: "work-1-d", title: "Chain steps on a board (interactive)", page: "/work/ai-image-editing", section: "Choosing models",
+    slot: "After “Choosing models”", ratio: "16/10", master: "interactive", display: "up to 900 px wide",
+    route: "higgsfield+code", label: "Interactive concept illustration: generated, fictional images", status: "done",
+    note: "Rebuilt 2026-12-20 without the clothing set: the references are the scene's own subjects, prop, product and setting (crops of G1/G3 and still G8). Illustrates a multi-object scene, one of the kinds of job the comparison covered. Step-through: select, roles, prompt, generate, chain.", legacy: "",
+    src: "/assets/images/work-1/photo.jpg",
+    alt: "Interactive board: five reference images (model, dog, vehicle, duffel, setting) are selected and each given a role; one prompt turns them into a campaign photo card that records what it was made from; a second prompt on that photo makes a variant where only the bag is green. Back and Next step through it.",
   },
   {
     id: "work-1-e", title: "The photo split into layers (interactive)", page: "/work/ai-image-editing", section: "Choosing models",
