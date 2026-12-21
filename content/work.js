@@ -16,7 +16,7 @@ export const caseStudies = [
     category: "AI tools",
     title: "AI image editing for design teams",
     oneLine:
-      "From an open question to a customer beta in about three months, as first engineer and tech lead: the app, an image-analysis service and multi-step editing workflows.",
+      "From an open question to a customer beta in about three months. As first engineer and tech lead, I built the app, an image-analysis service and multi-step editing workflows.",
     company: "VibeIQ",
     role: "First engineer & tech lead",
     years: null, // beta: no dates
@@ -32,7 +32,7 @@ export const caseStudies = [
         heading: "The brief",
         list: [
           "Reach a customer beta about three months after the first investigation.",
-          "Keep model cost and latency in check, because editing is a loop: people try an edit, look at it and try again.",
+          "Keep model cost and latency in check, because editing is a loop. People try an edit, look at it and try again.",
           "Treat edits as multi-step workflows, not one-shot generation.",
         ],
       },
@@ -86,7 +86,7 @@ export const caseStudies = [
     stack: ["Angular", "TypeScript", "RxJS / NgRx", "WebSockets", "Node.js"],
     tldr: [
       "On a canvas many people edit at once, collaborators' screens could disagree about which element sits on top, and the old updates grew too large for big documents.",
-      "I led the root-cause investigation, then designed and built a new approach: an order change carries only the elements that moved and where they go, and the server sequences it with every other document action.",
+      "I led the root-cause investigation, then designed and built a new approach. An order change carries only the elements that moved and where they go, and the server sequences it with every other document action.",
       "In production. Every collaborator converges on the same order, and reorders stay small on large documents.",
     ],
     sections: [
@@ -101,7 +101,7 @@ export const caseStudies = [
         body: [
           "Stacking order is shared state. When collaborators reordered elements, their views could drift apart, and on large documents each update carried far more than the change itself.",
           "In the redesign, an order change says only which elements moved and where they go. The server applies it in sequence with every other document action, so every client converges on the same order. Because each update is small, it works on large documents too.",
-          "It doesn't need a CRDT: the server already sequences document actions, and ordering uses that sequence.",
+          "It doesn't need a CRDT, because the server already sequences document actions and ordering uses that sequence.",
         ],
       },
       {
@@ -122,7 +122,7 @@ export const caseStudies = [
       {
         heading: "Also on this canvas",
         body: [
-          "Configurable layout presets, owned end to end: technical design, REST API, UI, end-to-end tests and the data migration.",
+          "Configurable layout presets, owned end to end, from the technical design, REST API and UI to end-to-end tests and the data migration.",
         ],
       },
     ],
@@ -135,14 +135,14 @@ export const caseStudies = [
     category: "Rendering performance",
     title: "A canvas that redraws only what changed",
     oneLine:
-      "On boards of about 100,000 elements, each frame does only the work that changed: cached sections, viewport culling, zoom-based detail and batched updates.",
+      "On boards of about 100,000 elements, each frame does only the work that changed, using cached sections, viewport culling, zoom-based detail and batched updates.",
     company: "VibeIQ",
     role: "Engineer, shared canvas library",
     years: "2024\u20132026",
     stage: "Production",
     stack: ["TypeScript", "Canvas", "Performance", "Real-time collaboration"],
     tldr: [
-      "Boards reach about 100,000 elements and several people edit them live, so the canvas redraws constantly: on every pan, every zoom and every collaborator's change.",
+      "Boards reach about 100,000 elements and several people edit them live, so the canvas redraws constantly, on every pan, every zoom and every collaborator's change.",
       "I made each frame do less. The board is split into cached sections and only changed sections redraw, only what's in view is drawn, detail follows the zoom level, and collaborator updates are batched per frame.",
       "In production. The cost of a frame now follows what's on screen and what changed, not the size of the board.",
     ],
@@ -174,7 +174,7 @@ export const caseStudies = [
       {
         heading: "Detail that matches the zoom",
         list: [
-          "Elements are drawn differently at different zoom levels: full detail up close, simpler forms when zoomed out.",
+          "Elements are drawn differently at different zoom levels, with full detail up close and simpler forms when zoomed out.",
           "Images are preloaded, and each zoom level uses an image size that suits it, so a zoomed-out board isn't decoding full-resolution files.",
           "Text that's too small to read is simplified instead of laid out glyph by glyph.",
         ],
@@ -196,14 +196,14 @@ export const caseStudies = [
           "The canvas element is only as big as the viewport, scaled for the screen's pixel density. The board is a virtual coordinate space behind it, so a bigger board doesn't mean a bigger canvas or more memory.",
           "Pan and zoom are one transform set once per frame. Elements keep their board coordinates and the canvas maps them to the screen, so nothing is repositioned element by element.",
           "Zoom is anchored at the cursor, so the point under it stays put, and it snaps to set steps, so cached sections can be reused instead of re-rendered at every in-between scale.",
-          "Expensive pieces are rendered once and reused. Shadows used to be a blur per element, one of the costliest things a canvas can draw. Now one pre-rendered shadow is cut into nine pieces and stretched to fit any element: nine image draws, no blur.",
+          "Expensive pieces are rendered once and reused. Shadows used to be a blur per element, one of the costliest things a canvas can draw. Now one pre-rendered shadow is cut into nine pieces and stretched to fit any element. That is nine image draws and no blur.",
           "Draws are grouped by style, so the canvas switches fill, stroke and font settings fewer times per frame.",
         ],
       },
       {
         heading: "Where I'd take it next",
         list: [
-          "Measure first: capture frame times before and after each change, so the next round of work has numbers behind it.",
+          "Measure first. Capture frame times before and after each change, so the next round of work has numbers behind it.",
           "Decode images off the main thread (createImageBitmap) so loading never competes with drawing.",
           "Render sections in a Web Worker with OffscreenCanvas.",
           "During a gesture, move a cached snapshot of the board and redraw once the gesture ends.",
@@ -226,7 +226,7 @@ export const caseStudies = [
     stage: "Production",
     stack: ["Angular", "Dashboards", "AI integration", "Design systems"],
     tldr: [
-      "Customers of a B2B security platform ran much of their IT, security and compliance work by hand: building project plans, assigning work, following up, and copying information out of documents into the platform.",
+      "Customers of a B2B security platform ran much of their IT, security and compliance work by hand. They built project plans, assigned work, followed up and copied information out of documents into the platform.",
       "I led the frontend for a programs module that automated the planning and follow-up, designed and led an AI feature that fills forms from uploaded documents, and built the review screen for AI-drafted compliance answers.",
       "All three shipped in the commercial platform. Plans start from templates, reminders replace chasing, and people confirm AI suggestions instead of re-typing.",
     ],
@@ -256,13 +256,13 @@ export const caseStudies = [
       {
         heading: "Reviewing AI-drafted answers",
         body: [
-          "For compliance work, AI drafts an answer to each security control from the customer's own policy documents. I built the review interface: choose which policies to draw from, read each draft, then edit or confirm it.",
+          "For compliance work, AI drafts an answer to each security control from the customer's own policy documents. I built the review interface, where people choose which policies to draw from, read each draft, then edit or confirm it.",
         ],
       },
       {
         heading: "The AI suggests, a person decides",
         body: [
-          "Both AI features follow this idea: the interface is built around checking, correcting and confirming what the AI suggests.",
+          "Both AI features follow this idea. The interface is built around checking, correcting and confirming what the AI suggests.",
         ],
       },
     ],
@@ -288,13 +288,13 @@ export const caseStudies = [
     ],
     sections: [
       {
-        heading: "2017\u20132020: building the interfaces",
+        heading: "Building the interfaces, 2017\u20132020",
         body: [
           "As a junior frontend developer I built and optimized dashboards, task management and other data-intensive interfaces, working with the backend and design teams on performance and reliability.",
         ],
       },
       {
-        heading: "2020\u20132024: leading the frontend",
+        heading: "Leading the frontend, 2020\u20132024",
         list: [
           "Led architecture and development of the platform's seven modules.",
           "Led the frontend engineers on a team of about ten.",

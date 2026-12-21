@@ -22,7 +22,7 @@ const experience = [
     position: "Senior Software Engineer",
     duration: "2024–now",
     summary:
-      "Owned live-canvas features end to end, from technical design to data migration: consistent ordering between collaborators, live presenting and how large boards redraw. Now first engineer and tech lead on a new team building AI image editing.",
+      "Owned live-canvas features end to end, from technical design to data migration, including consistent ordering between collaborators, live presenting and how large boards redraw. Now first engineer and tech lead on a new team building AI image editing.",
     tags: ["TypeScript", "Angular", "RxJS / NgRx", "Canvas", "WebSockets", "Node.js", "Serverless", "LLM integration"],
     caseStudies: ["ai-image-editing", "canvas-sync", "canvas-rendering"],
   },
@@ -102,7 +102,7 @@ export default function Resume() {
             From mechanical engineering to <span className="text-accent">interactive software</span>.
           </h1>
           <p className="text-white/80 leading-relaxed max-w-[62ch]">
-            Nine years building complex products, with more ownership at each step: from junior developer to frontend
+            Nine years building complex products, with more ownership at each step, from junior developer to frontend
             lead on a security platform, then owner of live-canvas features and tech lead of a new AI product team.
           </p>
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-3 mt-2">
@@ -208,8 +208,8 @@ export default function Resume() {
 
       <Chapter num="04" id="about" title="About me">
         <p className="text-white/80 leading-relaxed max-w-[68ch]">
-          I&apos;m happiest owning a feature whole: deciding what it should be, designing how it feels to use, and
-          building it through to production.
+          I&apos;m happiest owning a whole feature. I decide what it should be, design how it feels to use and
+          build it through to production.
         </p>
         <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-[760px]">
           <div className="flex flex-col gap-1">

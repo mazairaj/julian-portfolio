@@ -98,7 +98,7 @@ export default function Work() {
           From a <span className="text-accent">problem</span> to a <span className="text-accent">production-ready product</span>.
         </h1>
         <p className="text-white/80 leading-relaxed">
-          Each project follows the same arc: the problem, the decisions I made and what shipped. Employer screens and
+          Each project covers the problem, the decisions I made and what shipped. Employer screens and
           metrics stay private, so the visuals are rebuilt in code.
         </p>
       </header>
