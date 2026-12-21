@@ -80,7 +80,7 @@ export default function CaseStudy({ params }) {
         <header className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-end pt-6 pb-8 xl:pb-10">
           <div className="xl:col-span-9 flex flex-col gap-5">
             <p className="eyebrow">
-              Case study {cs.num} · {cs.category} · {cs.company}
+              Case study {cs.num} · {cs.category}
             </p>
             <h1 className="text-[30px] leading-[1.15] xl:text-[52px] xl:leading-[1.08] font-semibold max-w-[20ch]">{cs.title}</h1>
             <p className="text-white/80 leading-relaxed max-w-[64ch] xl:text-lg">{cs.oneLine}</p>
@@ -154,6 +154,12 @@ export default function CaseStudy({ params }) {
                 figures={figures.filter((f) => f.section === section.heading)}
               />
             ))}
+            {/* a provenance footnote, not a chapter: kept out of the chapter index */}
+            {cs.note && (
+              <p className="mt-10 pt-6 border-t border-white/10 text-sm text-white/60 leading-relaxed max-w-[68ch]">
+                {cs.note}
+              </p>
+            )}
           </div>
         </div>
 

@@ -12,8 +12,8 @@ const ContactPage = () => {
             Let&apos;s <span className="text-accent">talk</span>.
           </h1>
           <p className="text-white/80 leading-relaxed max-w-[48ch]">
-            Questions about my work, a product you&apos;re building, or a conversation about collaborative canvases and
-            AI tools. Email is the fastest way to reach me.
+            A product you&apos;re building, a workflow worth untangling or a question about a case study: email is
+            the fastest way to reach me.
           </p>
           <a
             href="mailto:julian.mazaira@gmail.com"

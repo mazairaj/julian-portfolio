@@ -44,7 +44,7 @@ export default function Header() {
                 <div className="hidden xl:flex items-center gap-8">
                     <Nav />
                     <Button asChild>
-                        <Link href="/contact">Hire me</Link>
+                        <Link href="/contact">Get in touch</Link>
                     </Button>
                 </div>
                 {/* Mobile Nav */}

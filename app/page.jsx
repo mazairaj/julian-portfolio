@@ -27,7 +27,7 @@ const Badge = ({ stage }) => (
 const CardMeta = ({ cs }) => (
   <div className="flex items-center justify-between gap-3">
     <span className="text-xs uppercase tracking-[0.08em] text-white/60">
-      {cs.category} · {cs.company}
+      {cs.category}
     </span>
     <Badge stage={cs.stage} />
   </div>
@@ -57,13 +57,18 @@ const Home = () => {
               </span>
             </p>
             <h1 className="text-[23px] leading-[1.3] md:text-[26px] lg:text-[30px] xl:text-[34px] xl:leading-[1.22] font-semibold mt-2.5 mb-3 xl:mt-4 xl:mb-6 max-w-[32ch] mx-auto md:mx-0 text-balance">
-              I design and build complex, interactive software, from{" "}
-              <span className="text-accent">real-time collaborative canvases</span> to{" "}
-              <span className="text-accent">AI-powered tools</span> for enterprise workflows.
+              I understand the problem, shape the solution and lead the{" "}
+              <span className="text-accent">technical decisions</span> through to{" "}
+              <span className="text-accent">production</span>.
             </h1>
             <p className="max-w-[60ch] mx-auto md:mx-0 mb-6 xl:mb-8 text-[13px] xl:text-sm text-white/60 leading-relaxed">
-              <span className="text-accent">Now:</span> Senior Software Engineer at VibeIQ, tech lead on a new
-              AI product team.
+              Product engineer, nine years in. Most of my work makes a{" "}
+              <span className="text-accent">complicated workflow simple</span>: live canvases that many people
+              edit at once, AI tools for editing and automation, and the software around them.
+              <span className="block mt-2">
+                <span className="text-accent">Now:</span> Senior Software Engineer, tech lead of a new AI product
+                team.
+              </span>
             </p>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-3">
               <Button asChild className="flex items-center gap-2 text-sm uppercase tracking-[0.06em]">
@@ -77,7 +82,7 @@ const Home = () => {
                 download="Resume_Julian_Mazaira.pdf"
                 className="inline-flex items-center gap-2 min-h-[44px] text-sm text-white/80 underline decoration-white/30 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors"
               >
-                Download CV <FiDownload aria-hidden="true" />
+                Download resume <FiDownload aria-hidden="true" />
               </a>
               <Socials
                 containerStyles="flex gap-2"

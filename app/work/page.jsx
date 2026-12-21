@@ -4,21 +4,27 @@ import { BsArrowUpRight } from "react-icons/bs";
 import { caseStudies, moreEngineering } from "@/content/work";
 import ImageSlot from "@/components/ImageSlot";
 
-// Work index as a story in two chapters: VibeIQ (now) and SmarterD (where I led the frontend).
-// The first VibeIQ case study is the flagship. Cover images slot into the cards once they exist.
+// Work index grouped by kind of work, not by employer (D-23). Employers are named on the Resume only.
+// The first AI case study is the flagship.
 
 const chapters = [
   {
-    id: "vibeiq",
-    company: "VibeIQ",
-    years: "2024 — now",
-    intro: "Feature and epic owner on a real-time collaborative canvas, then first engineer and tech lead on a new AI team.",
+    id: "ai-tools",
+    group: "ai",
+    title: "AI tools",
+    intro: "Models inside real product workflows, from the first question to a customer beta.",
   },
   {
-    id: "smarterd",
-    company: "SmarterD",
-    years: "2017 — 2024",
-    intro: "Grew from junior developer to leading the frontend team on a seven-module security platform, working directly with customers.",
+    id: "live-canvases",
+    group: "canvas",
+    title: "Live canvases",
+    intro: "Shared canvases many people edit at once, and the sync and rendering work behind them.",
+  },
+  {
+    id: "workflow-software",
+    group: "workflow",
+    title: "Workflow software",
+    intro: "Manual security work turned into templates, reminders and AI suggestions a person confirms.",
   },
 ];
 
@@ -75,8 +81,8 @@ const Card = ({ cs, flagship = false }) => (
           <dd className="text-sm text-white/80 mt-1">{cs.role}</dd>
         </div>
         <div>
-          <dt className="eyebrow">Company</dt>
-          <dd className="text-sm text-white/80 mt-1">{cs.company}</dd>
+          <dt className="eyebrow">Stage</dt>
+          <dd className="text-sm text-white/80 mt-1">{cs.stage}</dd>
         </div>
       </dl>
     )}
@@ -89,31 +95,30 @@ export default function Work() {
       <header className="flex flex-col gap-4 pt-4 pb-10 xl:pt-6 xl:pb-14 max-w-[760px]">
         <p className="eyebrow">Work</p>
         <h1 className="text-[28px] leading-[1.2] xl:text-[44px] xl:leading-[1.12] font-semibold text-balance">
-          On every project here, I shaped <span className="text-accent">what we built</span>, made the technical
-          decisions and shipped the result.
+          From a <span className="text-accent">problem</span> to a <span className="text-accent">production-ready product</span>.
         </h1>
         <p className="text-white/80 leading-relaxed">
-          Five case studies: three from VibeIQ, where I own canvas features and lead a new AI team, and two from
-          SmarterD, where I led the frontend team.
+          Each project follows the same arc: the problem, the decisions I made and what shipped. Employer screens and
+          metrics stay private, so the visuals are rebuilt in code.
         </p>
       </header>
 
       {chapters.map((ch) => {
-        const items = caseStudies.filter((cs) => cs.company === ch.company);
+        const items = caseStudies.filter((cs) => cs.group === ch.group);
         return (
           <section key={ch.id} aria-labelledby={ch.id} className="py-10 xl:py-14 border-t border-white/10">
             <div className="flex flex-col xl:flex-row xl:items-end xl:justify-between gap-3 mb-6 xl:mb-8">
               <div className="flex items-baseline gap-3">
                 <span aria-hidden="true" className="w-2 h-2 rounded-full bg-accent translate-y-[-3px]" />
                 <h2 id={ch.id} className="text-xl xl:text-2xl font-semibold">
-                  {ch.company} <span className="text-white/60 font-normal text-base">· {ch.years}</span>
+                  {ch.title}
                 </h2>
               </div>
               <p className="text-sm text-white/60 max-w-[52ch] xl:text-right">{ch.intro}</p>
             </div>
             <ul className="grid grid-cols-1 xl:grid-cols-2 gap-5 xl:gap-6">
               {items.map((cs, i) => {
-                const flagship = ch.id === "vibeiq" && i === 0;
+                const flagship = ch.group === "ai" && i === 0;
                 return (
                   <li key={cs.slug} className={flagship ? "xl:col-span-2" : undefined}>
                     <Card cs={cs} flagship={flagship} />
@@ -128,7 +133,7 @@ export default function Work() {
       <section aria-labelledby="more-engineering" className="py-10 xl:py-14 border-t border-white/10">
         <div className="flex items-baseline gap-3 mb-6">
           <span aria-hidden="true" className="w-2 h-2 rounded-full bg-white/40 translate-y-[-3px]" />
-          <h2 id="more-engineering" className="text-xl xl:text-2xl font-semibold">More engineering</h2>
+          <h2 id="more-engineering" className="text-xl xl:text-2xl font-semibold">Smaller projects</h2>
         </div>
         <ul className="flex flex-col">
           {moreEngineering.map((item) => (

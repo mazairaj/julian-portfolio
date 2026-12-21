@@ -1,5 +1,5 @@
 // "Board" vocabulary for the canvas case studies (work-2, work-3): floating cards on a dot grid, card
-// tiles with a simple glyph on a soft tint, skeleton text bars, a swatch fan, a sticky note and multiplayer
+// tiles with a simple glyph on a soft tint, skeleton text bars, a sticky note and multiplayer
 // cursors with pill labels. The language of a design board loading in, redrawn in the site's own dark
 // palette: charcoal cards, mint only for the thing that matters, lilac for a second person. No logos,
 // fictional items only.
@@ -113,19 +113,6 @@ export const Tile = ({ x, y, w, h, product, name, hot, hotColor = C.mint, classN
     </g>
   );
 };
-
-// A fan of colour chips, pivoting from the bottom left.
-export const SwatchFan = ({ x, y, s = 1, colors = [SWATCH.terracotta, SWATCH.oat, SWATCH.sage, SWATCH.navy], className }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`} className={className}>
-    {colors.map((c, i) => (
-      <g key={c} transform={`rotate(${-18 + i * 12} 0 120)`} className="bi-fan" style={{ "--i": i }}>
-        <rect x={i * 6} y="0" width="64" height="88" rx="8" fill={B.card} stroke={B.cardLine} />
-        <rect x={i * 6 + 5} y="5" width="54" height="58" rx="5" fill={c} />
-        <rect x={i * 6 + 8} y="70" width="30" height="5" rx="2.5" fill={B.skeleton} />
-      </g>
-    ))}
-  </g>
-);
 
 // Sticky note with three handwritten-ish bars.
 export const Sticky = ({ x, y, s = 1, rotate = -4, className }) => (

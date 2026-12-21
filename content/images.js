@@ -51,7 +51,7 @@ export const images = [
     label: "Illustration",
     status: "done",
     src: "/assets/images/hero-2.jpg",
-    note: "Julian's illustrated portrait (2026-12-20), registered to hero-1 by face landmarks (macOS Vision; scale 1.025, eyes/nose/mouth within ~2 px) on the same 880 × 1100 canvas, metadata-free JPEG. The resume header keeps the earlier desk illustration (hero-2-interim.png).",
+    note: "Julian's illustrated portrait (2026-12-20), registered to hero-1 by face landmarks (macOS Vision; scale 1.025, eyes/nose/mouth within ~2 px) on the same 880 × 1100 canvas, metadata-free JPEG. Also shown as a still in the resume header (I-1, 2026-12-21).",
     legacy: "IMG-02",
   },
   {
@@ -210,7 +210,7 @@ export const images = [
     slot: "After “Following the presenter”", ratio: "16/9", master: "1920 × 1080 (SVG)", display: "up to 900 px wide",
     route: "code", label: "Concept illustration", status: "done",
     note: "Presenter's viewport mirrored on followers' screens. No connection states shown.", legacy: "IMG-35",
-    alt: "Concept illustration: Ana presents a board with her viewport outlined in mint; two follower screens labelled 'Following Ana' show exactly that region.",
+    alt: "Concept illustration: Ana presents a board with her viewport outlined in mint; two follower screens labeled 'Following Ana' show exactly that region.",
   },
   {
     id: "work-3-a", title: "100,000-element board: sections, culling, zoom detail, batched edits (interactive)", page: "/work/canvas-rendering", section: "Draw only what changed",
@@ -224,14 +224,14 @@ export const images = [
     slot: "After “Detail that matches the zoom”", ratio: "16/9", master: "1920 × 1080 (SVG)", display: "up to 900 px wide",
     route: "code", label: "Concept illustration", status: "done",
     note: "Same cards at three zoom levels; image sizes named, not measured.", legacy: "IMG-43",
-    alt: "Three panels: zoomed out the cards are simple coloured shapes with a small image; at mid zoom they are cards with text drawn as bars and a medium image; close up one card shows a full-size image and readable text.",
+    alt: "Three panels: zoomed out the cards are simple colored shapes with a small image; at mid zoom they are cards with text drawn as bars and a medium image; close up one card shows a full-size image and readable text.",
   },
   {
     id: "work-3-c", title: "Nine-slice shadow (interactive)", page: "/work/canvas-rendering", section: "Making every draw cheaper",
     slot: "After “Making every draw cheaper”", ratio: "4/3", master: "interactive", display: "up to 720 px wide",
     route: "code", label: "Interactive demo (built for this site)", status: "done",
     note: "Shadow blurred once, cut into nine pieces, stretched with sliders.", legacy: "IMG-36",
-    alt: "Interactive demo: a card with a soft shadow on a light background; width and height sliders resize it, and an overlay shows the shadow's nine pieces: four corners that never stretch, four edges that stretch one way and a centre that fills.",
+    alt: "Interactive demo: a card with a soft shadow on a light background; width and height sliders resize it, and an overlay shows the shadow's nine pieces: four corners that never stretch, four edges that stretch one way and a center that fills.",
   },
   {
     id: "work-4-a", title: "The same program, by hand and in the platform", page: "/work/task-automation", section: "Programs, milestones and tasks",
@@ -248,14 +248,14 @@ export const images = [
     alt: "Interactive demo: a fictional services contract on the left with highlighted passages, and on the right six suggested vendor-record values, each with Accept and Edit. Focusing a value highlights the passage it came from; saving unlocks once every value is confirmed.",
   },
   {
-    id: "work-5-a", title: "Seven modules, four areas, one shared foundation", page: "/work/security-platform", section: "2020 — 2024: leading the frontend",
+    id: "work-5-a", title: "Seven modules, four areas, one shared foundation", page: "/work/security-platform", section: "2020–2024: leading the frontend",
     slot: "After “2020 — 2024: leading the frontend”", ratio: "16/9", master: "1920 × 1080 (SVG)", display: "up to 900 px wide",
     route: "code", label: "Concept illustration", status: "done",
     note: "Areas from the case study; module names withheld.", legacy: "IMG-38",
     alt: "Diagram: customer requirements at the top; four areas (risk, compliance, vulnerability management, operational automation) holding seven modules; a shared design system underneath with reusable components, shared patterns, dashboards and AI-assisted workflows.",
   },
   {
-    id: "work-5-b", title: "Fictional risk dashboard", page: "/work/security-platform", section: "2017 — 2020: building the interfaces",
+    id: "work-5-b", title: "Fictional risk dashboard", page: "/work/security-platform", section: "2017–2020: building the interfaces",
     slot: "After “2017 — 2020: building the interfaces”", ratio: "4/3", master: "2400 × 1500", display: "up to 900 px wide",
     route: "code", label: "Illustrative: fictional data; not a SmarterD screenshot", status: "done",
     note: "Rebuilt in code with invented data; not a SmarterD screenshot.", legacy: "IMG-39",
