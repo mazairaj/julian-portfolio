@@ -1,5 +1,5 @@
 import { C, Svg, Chip } from "./kit";
-import { BoardBg, FloatCard, PillCursor, PRODUCTS, PRODUCT_LIST, SwatchFan, Tile } from "./board";
+import { BoardBg, FloatCard, PillCursor, PRODUCTS, PRODUCT_LIST, Tile } from "./board";
 import BuildIn from "./BuildIn";
 import { Panel } from "./Work1Figures";
 
@@ -61,8 +61,6 @@ export function Work2Cover({ alt }) {
         </defs>
         <path d="M582 400 C610 400 616 382 646 378" fill="none" stroke={C.mint} strokeWidth="3" markerEnd="url(#w2c-arrow)" />
         <path d="M952 378 C984 382 990 400 1016 400" fill="none" stroke={C.mint} strokeWidth="3" markerEnd="url(#w2c-arrow)" />
-
-        <SwatchFan x={735} y={620} s={0.9} />
 
         <PillCursor x={480} y={480} color={C.mint} name="Ana" s={1.3} className="bi-cur" />
         <g className="bi-cur" style={{ "--i": 1 }}>

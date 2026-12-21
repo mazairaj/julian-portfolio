@@ -51,7 +51,7 @@ export const images = [
     label: "Illustration",
     status: "done",
     src: "/assets/images/hero-2.jpg",
-    note: "Julian's illustrated portrait (2026-12-20), registered to hero-1 by face landmarks (macOS Vision; scale 1.025, eyes/nose/mouth within ~2 px) on the same 880 × 1100 canvas, metadata-free JPEG. The resume header keeps the earlier desk illustration (hero-2-interim.png).",
+    note: "Julian's illustrated portrait (2026-12-20), registered to hero-1 by face landmarks (macOS Vision; scale 1.025, eyes/nose/mouth within ~2 px) on the same 880 × 1100 canvas, metadata-free JPEG. Also shown as a still in the resume header (I-1, 2026-12-21).",
     legacy: "IMG-02",
   },
   {
