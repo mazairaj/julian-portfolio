@@ -1,13 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { BsCursorFill, BsFonts, BsImage, BsStars, BsArrowRight } from "react-icons/bs";
+import { BsCursorFill, BsFonts, BsImage, BsStars, BsArrowRight, BsPauseFill, BsPlayFill } from "react-icons/bs";
 
 import { Crop } from "./Work1Kit";
 
 // work-1-d: chaining steps on a board. Reference images already on the board are selected, each gets a role, one
 // prompt turns them into a photo, and the photo feeds the next step. Cards record what they were made from.
+// It steps itself every 2 s while on screen (a fill on Next shows the timer); keyboard focus inside holds the
+// step, any manual step or the pause button stops autoplay, and reduced motion never autoplays.
 // Step through with Back / Next (or the Generate buttons). Generated, fictional images; no product UI.
 const W1 = "/assets/images/work-1";
 
@@ -81,6 +83,24 @@ export default function Work1Board({ alt }) {
   const go = (n) => setStep(Math.max(0, Math.min(STEPS.length - 1, n)));
   const next = () => setStep((s) => (s === STEPS.length - 1 ? 0 : s + 1));
   const back = () => setStep((s) => Math.max(0, s - 1));
+
+  // Autoplay: on unless the reader prefers reduced motion; held while off screen or while focus is inside.
+  const root = useRef(null);
+  const [auto, setAuto] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [held, setHeld] = useState(false);
+  useEffect(() => {
+    setAuto(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.4 });
+    if (root.current) io.observe(root.current);
+    return () => io.disconnect();
+  }, []);
+  const running = auto && inView && !held;
+  const manual = (fn) => () => {
+    setAuto(false);
+    fn();
+  };
+  const onBlur = (e) => !e.currentTarget.contains(e.relatedTarget) && setHeld(false);
   const at = (n) => step >= n;
 
   // Connector anchor points (in % of the board).
@@ -97,19 +117,37 @@ export default function Work1Board({ alt }) {
       <span className="shrink-0 text-xs text-accent tabular-nums">
         Step {step + 1} of {STEPS.length}
       </span>
-      <span className="flex-1 min-w-0" aria-live="polite">
+      <span className="flex-1 min-w-0" aria-live={auto ? "off" : "polite"}>
         <span className="block font-semibold text-white">{STEPS[step].title}</span>
         <span className="block text-white/65 text-[13px] leading-snug">{STEPS[step].text}</span>
       </span>
-      <span className="flex shrink-0 gap-2">
-        <button type="button" onClick={back} disabled={step === 0} className="rounded-full border border-white/15 px-3.5 py-1.5 text-white/80 hover:border-white/30 disabled:opacity-35">
+      <span className="flex shrink-0 items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setAuto((a) => !a)}
+          aria-label={auto ? "Pause autoplay" : "Play automatically"}
+          aria-pressed={auto}
+          className="grid place-items-center w-8 h-8 rounded-full text-white/60 hover:text-accent"
+        >
+          {auto ? <BsPauseFill aria-hidden="true" /> : <BsPlayFill aria-hidden="true" />}
+        </button>
+        <button type="button" onClick={manual(back)} disabled={step === 0} className="rounded-full border border-white/15 px-3.5 py-1.5 text-white/80 hover:border-white/30 disabled:opacity-35">
           Back
         </button>
         <button
           type="button"
-          onClick={next}
-          className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 font-semibold text-primary hover:brightness-110"
+          onClick={manual(next)}
+          className="relative isolate inline-flex items-center gap-1.5 overflow-hidden rounded-full bg-accent px-3.5 py-1.5 font-semibold text-primary hover:brightness-110"
         >
+          {auto && (
+            <span
+              key={step}
+              aria-hidden="true"
+              onAnimationEnd={next}
+              className="absolute inset-0 -z-10 origin-left bg-[#00c777] animate-[w1b-timer_2s_linear_forwards]"
+              style={{ animationPlayState: running ? "running" : "paused" }}
+            />
+          )}
           {step === STEPS.length - 1 ? "Start over" : "Next"} {step < STEPS.length - 1 && <BsArrowRight aria-hidden="true" />}
         </button>
       </span>
@@ -117,7 +155,14 @@ export default function Work1Board({ alt }) {
   );
 
   return (
-    <div className="flex flex-col gap-3" role="group" aria-label={alt}>
+    <div
+      ref={root}
+      className="flex flex-col gap-3"
+      role="group"
+      aria-label={alt}
+      onFocus={() => setHeld(true)}
+      onBlur={onBlur}
+    >
       {/* ---------- board (tablet and up) ---------- */}
       <div className="relative hidden sm:block aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-[#18181d] bg-[radial-gradient(rgba(255,255,255,0.06)_1.2px,transparent_1.2px)] [background-size:20px_20px] [container-type:inline-size] text-white">
         {/* chrome */}
@@ -152,7 +197,7 @@ export default function Work1Board({ alt }) {
         {/* selection bar */}
         <div className={`absolute flex items-center gap-[1cqw] rounded-full border border-white/10 bg-[#232329] py-[0.4cqw] pl-[1.4cqw] pr-[0.4cqw] text-[1.5cqw] ${show(true)}`} style={{ left: `${POS.bar[0]}%`, top: `${POS.bar[1]}%` }}>
           <span className="text-white/70">{at(0) ? "5 selected" : ""}</span>
-          <GenButton onClick={() => go(Math.max(step, 2))} label="Generate from selection" className="px-[1.4cqw] py-[0.5cqw] text-[1.45cqw]" />
+          <GenButton onClick={manual(() => go(Math.max(step, 2)))} label="Generate from selection" className="px-[1.4cqw] py-[0.5cqw] text-[1.45cqw]" />
         </div>
 
         {/* inputs */}
@@ -175,7 +220,7 @@ export default function Work1Board({ alt }) {
               Prompt <span className="rounded border border-white/15 px-[0.5cqw]">4:5</span>
             </span>
             <p className="text-[1.65cqw] leading-snug text-white">“{PROMPT}”</p>
-            <GenButton onClick={() => go(Math.max(step, 3))} label="Generate" className="self-end px-[1.4cqw] py-[0.55cqw] text-[1.5cqw]" />
+            <GenButton onClick={manual(() => go(Math.max(step, 3)))} label="Generate" className="self-end px-[1.4cqw] py-[0.55cqw] text-[1.5cqw]" />
           </div>
         </Card>
 

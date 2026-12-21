@@ -194,3 +194,6 @@
 @keyframes bi-fill { from { opacity: 0; scale: 0.9; } }
 @keyframes bi-fan { from { opacity: 0; rotate: calc(var(--i, 0) * -12deg); } }
 @keyframes bi-cur { from { opacity: 0; translate: -18px 14px; } }
+
+/* work-1-d board: autoplay timer fill on the Next button (Work1Board.jsx). */
+@keyframes w1b-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
