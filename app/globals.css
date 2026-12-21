@@ -132,3 +132,45 @@
   .portrait-line { animation: none; opacity: 0; }
   .portrait-reveal { animation: none; clip-path: inset(0 100% 0 0); }
 }
+
+/* work-1 cover: find objects, pick the bag, ask, only the bag changes. 12 s loop.
+   Reduced motion shows the end state: bag selected, prompt written, edit applied. */
+@keyframes w1c-sel-person { 0%, 5% { opacity: 0; } 8%, 18% { opacity: 1; } 21%, 100% { opacity: 0; } }
+@keyframes w1c-sel-dog { 0%, 20% { opacity: 0; } 23%, 33% { opacity: 1; } 36%, 100% { opacity: 0; } }
+@keyframes w1c-sel-bag { 0%, 35% { opacity: 0; } 38%, 90% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes w1c-green { 0%, 62% { opacity: 0; } 68%, 90% { opacity: 1; } 95%, 100% { opacity: 0; } }
+@keyframes w1c-cursor {
+  0% { transform: translate(80%, 20%); opacity: 0; }
+  5% { transform: translate(52%, 34%); opacity: 1; }
+  20% { transform: translate(52%, 34%); }
+  24%, 34% { transform: translate(30%, 78%); }
+  39%, 46% { transform: translate(70%, 80%); opacity: 1; }
+  52%, 100% { transform: translate(92%, 74%); opacity: 0; }
+}
+@keyframes w1c-chip-person { 0%, 5% { background: #232329; color: rgba(255,255,255,.8); } 8%, 18% { background: #00ff99; color: #1c1c22; } 21%, 100% { background: #232329; color: rgba(255,255,255,.8); } }
+@keyframes w1c-chip-dog { 0%, 20% { background: #232329; color: rgba(255,255,255,.8); } 23%, 33% { background: #00ff99; color: #1c1c22; } 36%, 100% { background: #232329; color: rgba(255,255,255,.8); } }
+@keyframes w1c-chip-bag { 0%, 35% { background: #232329; color: rgba(255,255,255,.8); } 38%, 90% { background: #00ff99; color: #1c1c22; } 94%, 100% { background: #232329; color: rgba(255,255,255,.8); } }
+@keyframes w1c-prompt { 0%, 40% { border-color: rgba(255,255,255,.15); } 44%, 90% { border-color: rgba(0,255,153,.6); } 95%, 100% { border-color: rgba(255,255,255,.15); } }
+@keyframes w1c-type { 0%, 44% { clip-path: inset(0 100% 0 0); } 58%, 92% { clip-path: inset(0 0 0 0); } 96%, 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes w1c-done { 0%, 66% { opacity: 0; transform: translateY(0.6cqw); } 70%, 90% { opacity: 1; transform: none; } 95%, 100% { opacity: 0; } }
+
+.w1c-sel-person { animation: w1c-sel-person 12s infinite both; }
+.w1c-sel-dog { animation: w1c-sel-dog 12s infinite both; }
+.w1c-sel-bag { animation: w1c-sel-bag 12s infinite both; }
+.w1c-green { animation: w1c-green 12s infinite both; }
+.w1c-cursor { animation: w1c-cursor 12s infinite both; }
+.w1c-chip-person { animation: w1c-chip-person 12s infinite both; }
+.w1c-chip-dog { animation: w1c-chip-dog 12s infinite both; }
+.w1c-chip-bag { animation: w1c-chip-bag 12s infinite both; }
+.w1c-prompt { animation: w1c-prompt 12s infinite both; }
+.w1c-type { animation: w1c-type 12s steps(30, end) infinite both; }
+.w1c-done { animation: w1c-done 12s infinite both; }
+@keyframes w1c-ph { 0%, 43% { opacity: 1; } 44%, 94% { opacity: 0; } 96%, 100% { opacity: 1; } }
+.w1c-ph { animation: w1c-ph 12s infinite both; }
+@media (prefers-reduced-motion: reduce) {
+  .w1c-sel-person, .w1c-sel-dog, .w1c-cursor, .w1c-ph { animation: none; opacity: 0; }
+  .w1c-sel-bag, .w1c-green, .w1c-done { animation: none; opacity: 1; transform: none; }
+  .w1c-chip-bag { animation: none; background: #00ff99; color: #1c1c22; }
+  .w1c-prompt { animation: none; border-color: rgba(0,255,153,.6); }
+  .w1c-type { animation: none; clip-path: none; }
+}

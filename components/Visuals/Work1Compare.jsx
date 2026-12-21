@@ -1,37 +1,29 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 
-import { SWATCH, Sweater, SweaterDefs } from "./kit";
-
-// work-1-b: drag to compare one edit. Only the selected part changes; everything else stays identical.
-const Scene = ({ p, sleeveL }) => (
-  <svg viewBox="0 0 800 600" className="block w-full h-auto" aria-hidden="true">
-    <defs>
-      <radialGradient id={`${p}-bg`} cx="0.5" cy="0.38" r="0.75">
-        <stop offset="0" stopColor="#efece6" />
-        <stop offset="1" stopColor="#d9d4ca" />
-      </radialGradient>
-    </defs>
-    <SweaterDefs p={p} />
-    <rect width="800" height="600" fill={`url(#${p}-bg)`} />
-    <Sweater p={p} body={SWATCH.sage} sleeveL={sleeveL} transform="translate(150 80)" />
-  </svg>
-);
+// work-1-b: drag to compare one edit. The two photos are registered pixel-for-pixel, so only the bag changes.
+const W1 = "/assets/images/work-1";
+const SIZES = "(min-width: 768px) 520px, 100vw";
 
 export default function Work1Compare({ alt }) {
   const [pos, setPos] = useState(50);
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="relative overflow-hidden rounded-lg select-none has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent" aria-label={alt} role="group">
-        <Scene p="w1b-before" sleeveL={SWATCH.sage} />
+    <div className="flex flex-col gap-3 max-w-[520px]">
+      <div
+        className="relative aspect-[4/5] overflow-hidden rounded-lg select-none bg-[#232329] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
+        aria-label={alt}
+        role="group"
+      >
+        <Image src={`${W1}/photo.jpg`} alt="" fill sizes={SIZES} className="object-cover" />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-          <Scene p="w1b-after" sleeveL={SWATCH.terracotta} />
+          <Image src={`${W1}/photo-green.jpg`} alt="" fill sizes={SIZES} className="object-cover" />
         </div>
 
         {/* divider + handle */}
-        <div aria-hidden="true" className="absolute inset-y-0 w-[2px] bg-primary/80 pointer-events-none" style={{ left: `calc(${pos}% - 1px)` }}>
+        <div aria-hidden="true" className="absolute inset-y-0 w-[2px] bg-accent shadow-[0_0_10px_rgba(0,255,153,0.5)] pointer-events-none" style={{ left: `calc(${pos}% - 1px)` }}>
           <span className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 grid place-items-center w-10 h-10 rounded-full bg-primary text-accent text-sm font-semibold shadow-lg">
             ⟷
           </span>
@@ -45,12 +37,12 @@ export default function Work1Compare({ alt }) {
           max="100"
           value={pos}
           onChange={(e) => setPos(Number(e.target.value))}
-          aria-label="Compare after and before: drag right to see more of the edited image"
+          aria-label="Compare after and before: drag right to see more of the edited photo"
           className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize"
         />
       </div>
       <p className="text-sm text-white/70">
-        <span className="text-white">Edit:</span> “Make the left sleeve terracotta.” Drag to compare. Only the selected part changes.
+        <span className="text-white">Edit:</span> “Make the bag deep green canvas.” Drag to compare. Only the bag changes.
       </p>
     </div>
   );
