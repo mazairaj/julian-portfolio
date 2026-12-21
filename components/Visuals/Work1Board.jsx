@@ -163,13 +163,13 @@ export default function Work1Board({ alt }) {
       onFocus={() => setHeld(true)}
       onBlur={onBlur}
     >
-      {/* ---------- board (tablet and up) ---------- */}
-      <div className="relative hidden sm:block aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-[#18181d] bg-[radial-gradient(rgba(255,255,255,0.06)_1.2px,transparent_1.2px)] [background-size:20px_20px] [container-type:inline-size] text-white">
+      {/* ---------- board (wide columns: its labels scale with the board, so it needs about 860px) ---------- */}
+      <div className="relative hidden lg:block aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-[#18181d] bg-[radial-gradient(rgba(255,255,255,0.06)_1.2px,transparent_1.2px)] [background-size:20px_20px] [container-type:inline-size] text-white">
         {/* chrome */}
         <span aria-hidden="true" className="absolute right-[1.6cqw] top-[1.6cqw] rounded-full border border-white/10 bg-[#232329] px-[1.2cqw] py-[0.5cqw] text-[1.4cqw] text-white/70">
           Campaign concepts
         </span>
-        <span aria-hidden="true" className="absolute left-[1cqw] top-1/2 -translate-y-1/2 flex flex-col gap-[0.4cqw] rounded-[1cqw] border border-white/10 bg-[#232329] p-[0.4cqw] text-[1.3cqw] text-white/55">
+        <span aria-hidden="true" className="absolute left-[1cqw] top-1/2 -translate-y-1/2 flex flex-col gap-[0.4cqw] rounded-[1cqw] border border-white/10 bg-[#232329] p-[0.4cqw] text-[1.4cqw] text-white/55">
           {[BsCursorFill, BsFonts, BsImage, BsStars].map((Icon, i) => (
             <span key={i} className={`grid place-items-center w-[2.6cqw] h-[2.6cqw] rounded-[0.6cqw] ${i === 0 ? "bg-accent text-primary" : ""}`}>
               <Icon />
@@ -205,7 +205,7 @@ export default function Work1Board({ alt }) {
           <Card key={input.key} selected={at(0)} className="w-[13cqw]" style={{ left: `${POS.inputs[i][0]}%`, top: `${POS.inputs[i][1]}%` }}>
             <span className="relative block">
               <Thumb input={input} className="w-full aspect-square" />
-              <span className={`absolute left-[0.5cqw] top-[0.5cqw] rounded-full bg-accent px-[0.7cqw] py-[0.1cqw] text-[1.25cqw] font-semibold text-primary ${show(at(1))}`}>
+              <span className={`absolute left-[0.5cqw] top-[0.5cqw] rounded-full bg-accent px-[0.7cqw] py-[0.1cqw] text-[1.4cqw] font-semibold text-primary ${show(at(1))}`}>
                 {input.role}
               </span>
             </span>
@@ -230,7 +230,7 @@ export default function Work1Board({ alt }) {
             <Image src={`${W1}/photo.jpg`} alt="" fill sizes="240px" className="object-cover" />
           </span>
           <span className="mt-[0.5cqw] block text-[1.5cqw] text-white/85">Campaign photo</span>
-          <span className="block text-[1.25cqw] text-white/50">From 5 images + prompt</span>
+          <span className="block text-[1.4cqw] text-white/50">From 5 images + prompt</span>
         </Card>
 
         {/* edit */}
@@ -249,18 +249,18 @@ export default function Work1Board({ alt }) {
             <Image src={`${W1}/photo-green.jpg`} alt="" fill sizes="220px" className="object-cover" />
           </span>
           <span className="mt-[0.5cqw] block text-[1.5cqw] text-white/85">Bag: green</span>
-          <span className="block text-[1.25cqw] text-white/50">From the photo + prompt</span>
+          <span className="block text-[1.4cqw] text-white/50">From the photo + prompt</span>
         </Card>
       </div>
 
-      {/* ---------- stacked flow (phones) ---------- */}
-      <div className="sm:hidden flex flex-col gap-3 rounded-xl border border-white/10 bg-[#18181d] bg-[radial-gradient(rgba(255,255,255,0.06)_1.2px,transparent_1.2px)] [background-size:20px_20px] p-3 text-white">
+      {/* ---------- stacked flow (phones and tablets) ---------- */}
+      <div className="lg:hidden flex flex-col gap-3 rounded-xl border border-white/10 bg-[#18181d] bg-[radial-gradient(rgba(255,255,255,0.06)_1.2px,transparent_1.2px)] [background-size:20px_20px] p-3 text-white">
         <ul className="grid grid-cols-5 gap-1.5">
           {INPUTS.map((input) => (
             <li key={input.key} className={`rounded-lg border bg-[#232329] p-1 ${at(0) ? "border-accent" : "border-white/10"}`}>
               <Thumb input={input} className="w-full aspect-square" />
-              <span className="mt-1 block text-[10px] text-white/80 truncate">{input.name}</span>
-              <span className={`block text-[9px] text-accent ${show(at(1))}`}>{input.role}</span>
+              <span className="mt-1 block text-[11px] text-white/80 truncate">{input.name}</span>
+              <span className={`block text-[10px] sm:text-[11px] text-accent truncate ${show(at(1))}`}>{input.role}</span>
             </li>
           ))}
         </ul>
@@ -268,20 +268,20 @@ export default function Work1Board({ alt }) {
           <span className="text-[11px] text-white/55">Prompt</span>
           <p className="mt-1 text-[13px] leading-snug">“{PROMPT}”</p>
         </div>
-        <div className={`grid grid-cols-2 gap-3 ${show(at(3))}`}>
+        <div className={`grid grid-cols-2 gap-3 sm:max-w-[440px] ${show(at(3))}`}>
           <div className="rounded-lg border border-white/10 bg-[#232329] p-1.5">
             <span className="relative block aspect-[4/5] overflow-hidden rounded-md">
               <Image src={`${W1}/photo.jpg`} alt="" fill sizes="45vw" className="object-cover" />
             </span>
-            <span className="mt-1 block text-[11px] text-white/85">Campaign photo</span>
-            <span className="block text-[10px] text-white/50">From 5 images + 1 prompt</span>
+            <span className="mt-1 block text-[12px] text-white/85">Campaign photo</span>
+            <span className="block text-[11px] text-white/55">From 5 images + 1 prompt</span>
           </div>
           <div className={`rounded-lg border border-accent bg-[#232329] p-1.5 ${show(at(4))}`}>
             <span className="relative block aspect-[4/5] overflow-hidden rounded-md">
               <Image src={`${W1}/photo-green.jpg`} alt="" fill sizes="45vw" className="object-cover" />
             </span>
-            <span className="mt-1 block text-[11px] text-white/85">Bag: green</span>
-            <span className="block text-[10px] text-white/50">“{EDIT}”</span>
+            <span className="mt-1 block text-[12px] text-white/85">Bag: green</span>
+            <span className="block text-[11px] text-white/55">“{EDIT}”</span>
           </div>
         </div>
       </div>

@@ -33,23 +33,26 @@ const Section = ({ section, n, figures = [] }) => (
     className="scroll-mt-28 grid grid-cols-1 md:grid-cols-[64px_1fr] gap-2 md:gap-6 py-10 border-t border-white/10"
   >
     <span aria-hidden="true" className="chapter-num text-3xl md:text-4xl">{String(n).padStart(2, "0")}</span>
-    <div className="flex flex-col gap-4 max-w-[68ch]">
-      <h2 id={`${slugify(section.heading)}-h`} className="text-xl xl:text-2xl font-semibold leading-snug">
-        {section.heading}
-      </h2>
-      <div className="flex flex-col gap-4 text-white/80 leading-relaxed">
-        {section.body?.map((p, i) => <p key={i}>{p}</p>)}
-        {section.list && (
-          <ul className="flex flex-col gap-2">
-            {section.list.map((item, i) => (
-              <li key={i} className="flex gap-3">
-                <span aria-hidden="true" className="mt-[10px] w-[6px] h-[6px] shrink-0 rounded-full bg-accent" />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-        )}
+    <div className="flex flex-col gap-4 min-w-0">
+      <div className="flex flex-col gap-4 max-w-[68ch]">
+        <h2 id={`${slugify(section.heading)}-h`} className="text-xl xl:text-2xl font-semibold leading-snug">
+          {section.heading}
+        </h2>
+        <div className="flex flex-col gap-4 text-white/80 leading-relaxed">
+          {section.body?.map((p, i) => <p key={i}>{p}</p>)}
+          {section.list && (
+            <ul className="flex flex-col gap-2">
+              {section.list.map((item, i) => (
+                <li key={i} className="flex gap-3">
+                  <span aria-hidden="true" className="mt-[10px] w-[6px] h-[6px] shrink-0 rounded-full bg-accent" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
+      {/* figures take the whole chapter column; text keeps its reading measure */}
       {figures.map((f) => (
         <ImageSlot key={f.id} id={f.id} className="mt-4" />
       ))}
@@ -74,7 +77,7 @@ export default function CaseStudy({ params }) {
         </Link>
 
         {/* title block */}
-        <header className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-end pt-6 pb-10 xl:pb-14">
+        <header className="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-end pt-6 pb-8 xl:pb-10">
           <div className="xl:col-span-9 flex flex-col gap-5">
             <p className="eyebrow">
               Case study {cs.num} · {cs.category} · {cs.company}
@@ -86,8 +89,6 @@ export default function CaseStudy({ params }) {
             {cs.num}
           </span>
         </header>
-
-        <ImageSlot id={`work-${Number(cs.num)}`} className="mb-10" sizes="(min-width: 1280px) 1200px, 100vw" />
 
         {/* facts strip */}
         <dl className="grid grid-cols-2 md:grid-cols-4 gap-6 py-6 border-y border-white/10 text-sm">
@@ -112,7 +113,7 @@ export default function CaseStudy({ params }) {
         </dl>
 
         {/* in short */}
-        <section aria-labelledby="tldr" className="py-10 xl:py-14">
+        <section aria-labelledby="tldr" className="py-8 xl:py-10">
           <h2 id="tldr" className="sr-only">In short</h2>
           <ol className="grid grid-cols-1 lg:grid-cols-3 gap-6 xl:gap-8">
             {cs.tldr.map((line, i) => (
@@ -124,6 +125,9 @@ export default function CaseStudy({ params }) {
           </ol>
         </section>
 
+        {/* the cover follows the summary, so role, contribution and outcome are read in the first screen */}
+        <ImageSlot id={`work-${Number(cs.num)}`} className="mb-6 xl:mb-10" sizes="(min-width: 1280px) 1200px, 100vw" />
+
         {/* story with a sticky chapter index on wide screens */}
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-10">
           <nav aria-label="Chapters" className="hidden xl:block xl:col-span-3">
@@ -134,7 +138,7 @@ export default function CaseStudy({ params }) {
                     href={`#${slugify(section.heading)}`}
                     className="flex gap-3 py-1 text-white/60 hover:text-accent transition-colors"
                   >
-                    <span className="tabular-nums text-white/40">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="tabular-nums text-white/50">{String(i + 1).padStart(2, "0")}</span>
                     {section.heading}
                   </a>
                 </li>

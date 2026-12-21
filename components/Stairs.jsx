@@ -39,7 +39,7 @@ const Stairs = () => {
                         ease: "easeInOut",
                         delay: reverseIndex(index) * 0.05
                     }}
-                    className="h-full w-full bg-white relative"
+                    className="h-full w-full bg-[#232329] relative shadow-[inset_0_2px_0_rgba(0,255,153,0.55)]"
                 ></motion.div>
             )
         })}
