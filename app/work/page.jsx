@@ -95,7 +95,7 @@ export default function Work() {
       <header className="flex flex-col gap-4 pt-4 pb-10 xl:pt-6 xl:pb-14 max-w-[760px]">
         <p className="eyebrow">Work</p>
         <h1 className="text-[28px] leading-[1.2] xl:text-[44px] xl:leading-[1.12] font-semibold text-balance">
-          From the <span className="text-accent">product question</span> to production.
+          From a <span className="text-accent">problem</span> to a <span className="text-accent">production-ready product</span>.
         </h1>
         <p className="text-white/80 leading-relaxed">
           Each project follows the same arc: the problem, the decisions I made and what shipped. Employer screens and

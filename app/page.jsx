@@ -57,12 +57,14 @@ const Home = () => {
               </span>
             </p>
             <h1 className="text-[23px] leading-[1.3] md:text-[26px] lg:text-[30px] xl:text-[34px] xl:leading-[1.22] font-semibold mt-2.5 mb-3 xl:mt-4 xl:mb-6 max-w-[32ch] mx-auto md:mx-0 text-balance">
-              I design the <span className="text-accent">workflow</span>, then{" "}
-              <span className="text-accent">build the software</span> that runs it.
+              I understand the problem, shape the solution and lead the{" "}
+              <span className="text-accent">technical decisions</span> through to{" "}
+              <span className="text-accent">production</span>.
             </h1>
             <p className="max-w-[60ch] mx-auto md:mx-0 mb-6 xl:mb-8 text-[13px] xl:text-sm text-white/60 leading-relaxed">
-              Product engineer, nine years in. I shape and ship complex interfaces: live canvases that many
-              people edit at once, AI tools for editing and automation, and the workflow software around them.
+              Product engineer, nine years in. Most of my work makes a{" "}
+              <span className="text-accent">complicated workflow simple</span>: live canvases that many people
+              edit at once, AI tools for editing and automation, and the software around them.
               <span className="block mt-2">
                 <span className="text-accent">Now:</span> Senior Software Engineer, tech lead of a new AI product
                 team.

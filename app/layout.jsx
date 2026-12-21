@@ -13,7 +13,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const description =
-  "Julian Mazaira is a product engineer who designs and builds workflow interfaces, from live, shared canvases to AI tools, from the first product question to production.";
+  "Julian Mazaira is a product engineer who understands the problem, shapes the solution and leads the technical decisions through to production.";
 
 export const metadata = {
   metadataBase: new URL("https://julianbuilds.com"),
