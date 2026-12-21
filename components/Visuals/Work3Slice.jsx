@@ -154,7 +154,7 @@ export default function Work3Slice({ alt }) {
         <div className="flex flex-wrap gap-3 text-[11px] text-white/70">
           <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-[#00a86b]" />4 corners: never stretch</span>
           <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-[#6e5bd6]" />4 edges: stretch one way</span>
-          <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm border border-dashed border-[#c27c12]" />centre: fills</span>
+          <span className="inline-flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm border border-dashed border-[#c27c12]" />center: fills</span>
         </div>
       </div>
       <p className="text-sm text-white/80">

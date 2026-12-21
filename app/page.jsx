@@ -57,9 +57,9 @@ const Home = () => {
               </span>
             </p>
             <h1 className="text-[23px] leading-[1.3] md:text-[26px] lg:text-[30px] xl:text-[34px] xl:leading-[1.22] font-semibold mt-2.5 mb-3 xl:mt-4 xl:mb-6 max-w-[32ch] mx-auto md:mx-0 text-balance">
-              I design and build complex, interactive software, from{" "}
-              <span className="text-accent">real-time collaborative canvases</span> to{" "}
-              <span className="text-accent">AI-powered tools</span> for enterprise workflows.
+              I figure out what&apos;s worth building, then lead it from open question to production:{" "}
+              <span className="text-accent">real-time collaborative canvases</span> and{" "}
+              <span className="text-accent">AI image editing</span> for design teams.
             </h1>
             <p className="max-w-[60ch] mx-auto md:mx-0 mb-6 xl:mb-8 text-[13px] xl:text-sm text-white/60 leading-relaxed">
               <span className="text-accent">Now:</span> Senior Software Engineer at VibeIQ, tech lead on a new
@@ -77,7 +77,7 @@ const Home = () => {
                 download="Resume_Julian_Mazaira.pdf"
                 className="inline-flex items-center gap-2 min-h-[44px] text-sm text-white/80 underline decoration-white/30 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors"
               >
-                Download CV <FiDownload aria-hidden="true" />
+                Download resume <FiDownload aria-hidden="true" />
               </a>
               <Socials
                 containerStyles="flex gap-2"

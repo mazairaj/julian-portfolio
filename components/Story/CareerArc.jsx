@@ -39,7 +39,7 @@ const CareerArc = ({ stages }) => {
           <li key={s.label} className="relative">
             <span className={`absolute -left-6 top-[6px] w-[11px] h-[11px] rounded-full ${s.current ? "bg-accent" : s.kind === "study" ? "border border-dashed border-white/50 bg-primary" : "bg-white/40"}`} />
             <span className={`block text-[11px] uppercase tracking-[0.08em] ${s.current ? "text-accent" : "text-white/60"}`}>
-              {s.org} · {s.from} — {s.to ?? "now"}
+              {s.org} · {s.from}–{s.to ?? "now"}
             </span>
             <span className="block text-sm text-white/80">{s.label}</span>
           </li>

@@ -171,7 +171,7 @@ export default function Work1EditorLoop({ alt }) {
           <span className="absolute top-[7.1cqw] right-[2.2cqw] text-[1.3cqw] text-white/85">100%</span>
           <span className="absolute top-[10.9cqw] left-[2.2cqw] right-[2.2cqw] h-[0.6cqw] rounded-full bg-accent" />
           <span className="absolute top-[10.2cqw] right-[2cqw] w-[2cqw] h-[2cqw] rounded-full bg-accent" />
-          <Label className="top-[14.7cqw] left-[2.2cqw]">Colour</Label>
+          <Label className="top-[14.7cqw] left-[2.2cqw]">Color</Label>
           <span className="absolute top-[14.7cqw] right-[2.2cqw] text-[1.3cqw] text-white/85">
             <span className="w1e-label-tan absolute right-0 whitespace-nowrap">Tan leather</span>
             <span className="w1e-label-green whitespace-nowrap">Green canvas</span>

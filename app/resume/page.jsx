@@ -20,25 +20,25 @@ const experience = [
   {
     company: "VibeIQ",
     position: "Senior Software Engineer",
-    duration: "2024 — Present",
+    duration: "2024–now",
     summary:
-      "Owned features on a real-time collaborative canvas end to end, from technical design to data migration, including keeping shared state consistent between collaborators and live presenting. Now first engineer and tech lead on a new team building AI image editing.",
+      "Owned real-time canvas features end to end, from technical design to data migration, including consistent ordering between collaborators and live presenting, and made large boards redraw faster. Now first engineer and tech lead on a new team building AI image editing for design teams.",
     tags: ["TypeScript", "Angular", "RxJS / NgRx", "Canvas", "WebSockets", "Node.js", "Serverless", "LLM integration"],
     caseStudies: ["ai-image-editing", "canvas-sync", "canvas-rendering"],
   },
   {
     company: "SmarterD",
     position: "Lead Frontend Engineer",
-    duration: "2020 — 2024",
+    duration: "2020–2024",
     summary:
-      "Led frontend architecture for a seven-module B2B cybersecurity platform and managed a frontend team of about ten. Worked directly with customers to turn manual security work into product features and reusable design systems.",
+      "Led frontend architecture and the frontend engineers for a seven-module B2B cybersecurity platform, on a team of about ten. Worked directly with customers to turn manual security work into product features, and built reusable design systems across the modules.",
     tags: ["Angular", "TypeScript", "Design systems", "Enterprise SaaS"],
     caseStudies: ["task-automation", "security-platform"],
   },
   {
     company: "SmarterD",
     position: "JR Frontend Developer",
-    duration: "2017 — 2020",
+    duration: "2017–2020",
     summary: "Built dashboards, task management and data-heavy interfaces with the backend and design teams.",
     tags: ["Angular", "TypeScript", "Dashboards"],
     caseStudies: ["security-platform"],
@@ -97,8 +97,8 @@ export default function Resume() {
             From mechanical engineering to <span className="text-accent">interactive software</span>.
           </h1>
           <p className="text-white/80 leading-relaxed max-w-[62ch]">
-            Eight-plus years building complex products, with more ownership at each step: I led the frontend team on
-            a seven-module security platform at SmarterD, then owned canvas features and became tech lead on a new AI
+            Nine years building complex products, with more ownership at each step: from junior developer to frontend
+            lead on a seven-module security platform at SmarterD, then canvas feature owner and tech lead of a new AI
             team at VibeIQ.
           </p>
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-3 mt-2">
@@ -107,7 +107,7 @@ export default function Resume() {
             download="Resume_Julian_Mazaira.pdf"
             className="inline-flex items-center gap-2 h-[44px] px-6 rounded-full bg-accent text-primary text-sm font-semibold uppercase tracking-[0.06em] hover:bg-accent-hover transition-colors"
           >
-            Download CV <FiDownload aria-hidden="true" />
+            Download resume <FiDownload aria-hidden="true" />
           </a>
           <a
             href="mailto:julian.mazaira@gmail.com"
@@ -169,7 +169,7 @@ export default function Resume() {
         </ol>
       </Chapter>
 
-      <Chapter num="02" id="capabilities" title="What I bring">
+      <Chapter num="02" id="capabilities" title="Capabilities">
         <p className="text-white/80 leading-relaxed max-w-[68ch]">
           I work mostly in TypeScript and Angular in production, with React and Next.js alongside (this site is built
           with them). I also build backend services in Node.js, integrate LLMs into products, and design in Figma.
@@ -189,15 +189,14 @@ export default function Resume() {
 
       <Chapter num="03" id="education" title="Education">
         <div className="grid grid-cols-1 md:grid-cols-[150px_1fr] gap-2 md:gap-8">
-          <span className="text-accent text-sm pt-1 whitespace-nowrap">2012 — 2016</span>
+          <span className="text-accent text-sm pt-1 whitespace-nowrap">2012–2016</span>
           <div className="flex flex-col gap-2">
             <h3 className="text-xl leading-snug">
               B.S. Mechanical Engineering &amp; Applied Mechanics
               <span className="text-white/60"> · University of Pennsylvania</span>
             </h3>
             <p className="text-white/80 leading-relaxed max-w-[68ch]">
-              Varsity rowing. Since then I&apos;ve kept learning on the job, most recently in AI-assisted product
-              engineering.
+              Varsity rowing.
             </p>
           </div>
         </div>
@@ -205,14 +204,14 @@ export default function Resume() {
 
       <Chapter num="04" id="about" title="About me">
         <p className="text-white/80 leading-relaxed max-w-[68ch]">
-          I do my best work with ownership: deciding what a feature should be, designing how it feels to use, and
+          I&apos;m happiest owning a feature whole: deciding what it should be, designing how it feels to use, and
           building it through to production. I use AI coding agents to move faster on delivery, refactoring and
           investigation.
         </p>
         <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-[760px]">
           <div className="flex flex-col gap-1">
             <dt className="eyebrow">Experience</dt>
-            <dd className="text-lg">8+ years</dd>
+            <dd className="text-lg">9 years</dd>
           </div>
           <div className="flex flex-col gap-1">
             <dt className="eyebrow">Location</dt>

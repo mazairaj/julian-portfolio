@@ -12,7 +12,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const description =
-  "Julian Mazaira is a senior software engineer and tech lead who designs and builds complex, interactive software, from real-time collaborative canvases to AI-powered tools for enterprise workflows.";
+  "Julian Mazaira is a senior software engineer and tech lead who figures out what's worth building, then leads it from open question to production, from real-time collaborative canvases to AI image editing for design teams.";
 
 export const metadata = {
   metadataBase: new URL("https://julianbuilds.com"),

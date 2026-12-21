@@ -11,14 +11,14 @@ const chapters = [
   {
     id: "vibeiq",
     company: "VibeIQ",
-    years: "2024 — now",
-    intro: "Feature and epic owner on a real-time collaborative canvas, then first engineer and tech lead on a new AI team.",
+    years: "2024–now",
+    intro: "Feature and epic owner on a real-time collaborative canvas, now leading a new AI team.",
   },
   {
     id: "smarterd",
     company: "SmarterD",
-    years: "2017 — 2024",
-    intro: "Grew from junior developer to leading the frontend team on a seven-module security platform, working directly with customers.",
+    years: "2017–2024",
+    intro: "From junior developer to frontend lead on a seven-module security platform, working directly with customers.",
   },
 ];
 
@@ -89,12 +89,11 @@ export default function Work() {
       <header className="flex flex-col gap-4 pt-4 pb-10 xl:pt-6 xl:pb-14 max-w-[760px]">
         <p className="eyebrow">Work</p>
         <h1 className="text-[28px] leading-[1.2] xl:text-[44px] xl:leading-[1.12] font-semibold text-balance">
-          On every project here, I shaped <span className="text-accent">what we built</span>, made the technical
-          decisions and shipped the result.
+          Projects where I shaped <span className="text-accent">what we built</span>, made the technical calls and
+          saw it through to production.
         </h1>
         <p className="text-white/80 leading-relaxed">
-          Five case studies: three from VibeIQ, where I own canvas features and lead a new AI team, and two from
-          SmarterD, where I led the frontend team.
+          Each case study follows the same arc: the problem, the decisions I made and what shipped.
         </p>
       </header>
 
@@ -128,7 +127,7 @@ export default function Work() {
       <section aria-labelledby="more-engineering" className="py-10 xl:py-14 border-t border-white/10">
         <div className="flex items-baseline gap-3 mb-6">
           <span aria-hidden="true" className="w-2 h-2 rounded-full bg-white/40 translate-y-[-3px]" />
-          <h2 id="more-engineering" className="text-xl xl:text-2xl font-semibold">More engineering</h2>
+          <h2 id="more-engineering" className="text-xl xl:text-2xl font-semibold">Smaller projects</h2>
         </div>
         <ul className="flex flex-col">
           {moreEngineering.map((item) => (

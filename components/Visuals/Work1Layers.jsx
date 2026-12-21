@@ -235,7 +235,7 @@ export default function Work1Layers({ alt }) {
                 </label>
                 <div className="flex flex-col gap-2">
                   <span className="flex justify-between text-white/55">
-                    Colour <span className="text-white/85">{bag.green ? "Green canvas" : "Tan leather"}</span>
+                    Color <span className="text-white/85">{bag.green ? "Green canvas" : "Tan leather"}</span>
                   </span>
                   <div className="flex gap-2.5">
                     {[
@@ -272,7 +272,7 @@ export default function Work1Layers({ alt }) {
         </div>
       </div>
       <p className="text-sm text-white/70">
-        One photo, split so each object is its own layer. Move, hide or recolour the bag; nothing is left behind.
+        One photo, split so each object is its own layer. Move, hide or recolor the bag; nothing is left behind.
       </p>
     </div>
   );

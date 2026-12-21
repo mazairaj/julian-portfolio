@@ -154,6 +154,12 @@ export default function CaseStudy({ params }) {
                 figures={figures.filter((f) => f.section === section.heading)}
               />
             ))}
+            {/* a provenance footnote, not a chapter: kept out of the chapter index */}
+            {cs.note && (
+              <p className="mt-10 pt-6 border-t border-white/10 text-sm text-white/60 leading-relaxed max-w-[68ch]">
+                {cs.note}
+              </p>
+            )}
           </div>
         </div>
 
