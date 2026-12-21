@@ -31,7 +31,7 @@ const HeroPortrait = () => (
         className="object-cover object-top"
       />
       <div aria-hidden="true" className="portrait-reveal absolute inset-0">
-        <Image src={illustration.src} alt="" fill sizes={SIZES} className="object-cover object-top" />
+        <Image src={illustration.src} alt="" fill loading="eager" sizes={SIZES} className="object-cover object-top" />
       </div>
       {/* the scan line: a 2px mint rule with a soft halo, moving in step with the reveal */}
       <div aria-hidden="true" className="portrait-line absolute inset-0 pointer-events-none">
