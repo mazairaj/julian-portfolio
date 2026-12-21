@@ -22,7 +22,7 @@ const experience = [
     position: "Senior Software Engineer",
     duration: "2024–now",
     summary:
-      "Owned real-time canvas features end to end, from technical design to data migration, including consistent ordering between collaborators and live presenting, and made large boards redraw faster. Now first engineer and tech lead on a new team building AI image editing for design teams.",
+      "Owned live-canvas features end to end, from technical design to data migration: consistent ordering between collaborators, live presenting and how large boards redraw. Now first engineer and tech lead on a new team building AI image editing.",
     tags: ["TypeScript", "Angular", "RxJS / NgRx", "Canvas", "WebSockets", "Node.js", "Serverless", "LLM integration"],
     caseStudies: ["ai-image-editing", "canvas-sync", "canvas-rendering"],
   },
@@ -46,6 +46,11 @@ const experience = [
 ];
 
 const capabilities = [
+  {
+    name: "Product & interface design",
+    text: "Deciding what a feature should be and how it should feel, then designing the interface and the handoff to engineering.",
+    items: ["Figma", "Design systems", "Workflow & form design", "Prototyping in code"],
+  },
   {
     name: "Real-time collaborative interfaces",
     text: "Shared canvases where several people edit at once, and the rendering and sync work that keeps them fast and consistent.",
@@ -98,8 +103,7 @@ export default function Resume() {
           </h1>
           <p className="text-white/80 leading-relaxed max-w-[62ch]">
             Nine years building complex products, with more ownership at each step: from junior developer to frontend
-            lead on a seven-module security platform at SmarterD, then canvas feature owner and tech lead of a new AI
-            team at VibeIQ.
+            lead on a security platform, then owner of live-canvas features and tech lead of a new AI product team.
           </p>
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-3 mt-2">
             <a
@@ -205,8 +209,7 @@ export default function Resume() {
       <Chapter num="04" id="about" title="About me">
         <p className="text-white/80 leading-relaxed max-w-[68ch]">
           I&apos;m happiest owning a feature whole: deciding what it should be, designing how it feels to use, and
-          building it through to production. I use AI coding agents to move faster on delivery, refactoring and
-          investigation.
+          building it through to production.
         </p>
         <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-[760px]">
           <div className="flex flex-col gap-1">

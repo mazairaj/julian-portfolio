@@ -2,25 +2,28 @@
 // Every claim maps to an approved evidence ID (see portfolio-audit PLAN.md §7). Keep beta work (01) in general
 // wording: no product or customer names, dates or results. No metrics exist for any VibeIQ item, so describe
 // mechanisms, not results.
-// Voice (copy pass 2026-12-21): one thesis across the site, "figure out what's worth building, then lead it from
-// open question to production". Each fact is said once per page; Result slots state outcomes, not caveats.
+// Voice (D-23, 2026-12-21): product-first engineer with a creative take on product design and workflow interfaces.
+// Employers are named on the Resume only (case studies keep `company` for linking, not display). Nothing that
+// reveals employer internals. Each fact is said once per page; Result slots state outcomes, not caveats.
+// `group` places each case study on /work by kind of work.
 // Images for each case study live in content/images.js (IDs work-N and work-N-x).
 
 export const caseStudies = [
   {
     slug: "ai-image-editing",
     num: "01",
-    category: "AI product",
+    group: "ai",
+    category: "AI tools",
     title: "AI image editing for design teams",
     oneLine:
-      "Took an AI image-editing tool from an open question to a customer beta in about three months, as first engineer and tech lead on a new team.",
+      "From an open question to a customer beta in about three months, as first engineer and tech lead: the app, an image-analysis service and multi-step editing workflows.",
     company: "VibeIQ",
     role: "First engineer & tech lead",
     years: null, // beta: no dates
     stage: "Beta",
     stack: ["TypeScript", "Node.js", "Serverless", "LLM integration", "Prompt & tool-schema design"],
     tldr: [
-      "A new designer-tools team needed to turn two investigation tickets into an AI image-editing tool that customers could use.",
+      "A new designer-tools team needed to turn an open question into an AI image-editing tool that customers could use.",
       "I built the client app, a new image-analysis service and the multi-step editing workflows, and ran the model comparison the team used to choose its models.",
       "It reached a customer beta, and the team adopted my plan for which models to use.",
     ],
@@ -39,15 +42,14 @@ export const caseStudies = [
           "The client application where designers make their edits.",
           "A new image-analysis service, built on a managed LLM platform.",
           "Multi-step editing workflows.",
-          "The prompts and tool schemas, and a shared taxonomy of product parts for them to work with.",
+          "The prompts and tool schemas, and a shared vocabulary for the parts of an image the models work with.",
           "Tracing and product analytics, so we could see what the system and its users were doing.",
         ],
       },
       {
         heading: "Choosing models",
         body: [
-          "I ran a structured comparison of two image-generation models across editing, masking, transparency, multi-object scenes, text, vector output, cost and latency. Neither won everywhere, so I recommended a model for each kind of job, and the team adopted that plan.",
-          "Designers haven't validated the comparison yet, so the scores stay private.",
+          "I compared image-generation models on the jobs designers actually do, and on cost and latency. Neither won everywhere, so I recommended a model for each kind of job, and the team adopted the plan.",
         ],
       },
       {
@@ -56,6 +58,7 @@ export const caseStudies = [
           "Set the technical direction with product and the engineers who joined after me.",
           "Onboarded the team's first hire and reviewed their code.",
           "Presented the work to the frontend engineering group.",
+          "Ran system-design interviews and helped shape a senior frontend exercise.",
           "Proposed a design-to-engineering handoff process and owned the decision on it.",
         ],
       },
@@ -71,10 +74,11 @@ export const caseStudies = [
   {
     slug: "canvas-sync",
     num: "02",
+    group: "canvas",
     category: "Real-time collaboration",
     title: "Keeping a live canvas consistent",
     oneLine:
-      "Redesigned how stacking order syncs so every collaborator sees the same canvas, and built live \u201cfollow the presenter\u201d viewing.",
+      "Redesigned how stacking order syncs, so everyone editing a canvas sees the same thing, and built live \u201cfollow the presenter\u201d viewing.",
     company: "VibeIQ",
     role: "Feature and epic owner",
     years: "2025\u20132026",
@@ -127,10 +131,11 @@ export const caseStudies = [
     // Sources: VIBE-005, VIBE-011, VIBE-017 (candidate-confirmed 2026-12-20). No frame-time measurements exist.
     slug: "canvas-rendering",
     num: "03",
+    group: "canvas",
     category: "Rendering performance",
-    title: "Faster redraws on a busy, shared canvas",
+    title: "A canvas that redraws only what changed",
     oneLine:
-      "Made a live canvas of about 100,000 elements do only the work that changed each frame: cached sections, viewport culling, zoom-based detail and batched updates.",
+      "On boards of about 100,000 elements, each frame does only the work that changed: cached sections, viewport culling, zoom-based detail and batched updates.",
     company: "VibeIQ",
     role: "Engineer, shared canvas library",
     years: "2024\u20132026",
@@ -210,17 +215,18 @@ export const caseStudies = [
     // Sources: SMART-002/003, SMART-004/005/006 (candidate-confirmed 2026-12-20). No customer names, screenshots or metrics.
     slug: "task-automation",
     num: "04",
+    group: "workflow",
     category: "Workflow automation",
-    title: "Automating manual work for security teams",
+    title: "Turning manual security work into workflows",
     oneLine:
-      "As frontend lead, turned manual project tracking into templates, assignments and reminders, and designed an AI feature that drafts form values from documents for a person to confirm.",
+      "As frontend lead, turned hand-built project plans into templates, assignments and reminders, and designed an AI feature that drafts form values from documents for a person to confirm.",
     company: "SmarterD",
     role: "Lead Frontend Engineer",
     years: "2020\u20132024",
     stage: "Production",
     stack: ["Angular", "Dashboards", "AI integration", "Design systems"],
     tldr: [
-      "SmarterD's customers ran much of their IT, security and compliance work by hand: building project plans, assigning work, following up, and copying information out of documents into the platform.",
+      "Customers of a B2B security platform ran much of their IT, security and compliance work by hand: building project plans, assigning work, following up, and copying information out of documents into the platform.",
       "I led the frontend for a programs module that automated the planning and follow-up, designed and led an AI feature that fills forms from uploaded documents, and built the review screen for AI-drafted compliance answers.",
       "All three shipped in the commercial platform. Plans start from templates, reminders replace chasing, and people confirm AI suggestions instead of re-typing.",
     ],
@@ -265,17 +271,18 @@ export const caseStudies = [
   {
     slug: "security-platform",
     num: "05",
+    group: "workflow",
     category: "Frontend leadership",
     title: "From junior developer to frontend lead",
     oneLine:
-      "Seven years on a B2B cybersecurity platform, from building dashboards as a junior developer to leading frontend architecture across all seven modules on a team of about ten.",
+      "Seven years on a B2B cybersecurity platform, from dashboards to leading frontend architecture across all seven modules.",
     company: "SmarterD",
     role: "JR Frontend Developer \u2192 Lead Frontend Engineer",
     years: "2017\u20132024",
     stage: "Production",
     stack: ["Angular", "Frontend architecture", "Design systems", "Enterprise SaaS"],
     tldr: [
-      "SmarterD built a B2B SaaS cybersecurity platform across seven modules, covering risk, compliance, vulnerability management and operational automation.",
+      "A B2B SaaS cybersecurity platform across seven modules, covering risk, compliance, vulnerability management and operational automation.",
       "I started on dashboards and data-heavy interfaces, then led frontend architecture and development across all seven modules, and the frontend engineers who built them.",
       "Promoted from junior developer to Lead Frontend Engineer, responsible for the frontend of the whole platform.",
     ],
@@ -303,22 +310,12 @@ export const caseStudies = [
 export const moreEngineering = [
   {
     title: "Rich-text export plugin",
-    text: "Designed and shipped an export plugin that keeps rich text intact when content moves to another tool, and contributed to the shared extension tooling behind it.",
-    meta: "VibeIQ \u00b7 Production",
-  },
-  {
-    title: "Micro-frontend embed",
-    text: "Embedded a standalone app in the main product behind a feature flag with an iframe and a message bridge, prototyped a web-component alternative, and wrote the architecture notes.",
-    meta: "VibeIQ \u00b7 Behind a flag",
-  },
-  {
-    title: "Changelog standard for shared packages",
-    text: "Introduced a standard changelog and upgrade-notes process for shared internal packages, and maintain the internal publishing guide.",
-    meta: "VibeIQ",
+    text: "Designed and shipped a plugin that keeps rich text intact when content moves to another whiteboard tool.",
+    meta: "Production",
   },
   {
     title: "This site",
-    text: "Designed and built with Next.js, Tailwind CSS and Framer Motion. The diagrams and interactive demos in the case studies are built in code.",
+    text: "Designed and built in Next.js. Every diagram and demo in the case studies is code, not a screenshot.",
     meta: "Personal",
   },
 ];
