@@ -575,8 +575,8 @@ export default function Work3Board({ alt }) {
           </div>
           <p aria-live="polite" className="text-xs text-white/80 leading-relaxed min-h-[3.5em]">
             {stats?.lastEdits
-              ? `${stats.lastEdits} edit${stats.lastEdits > 1 ? "s" : ""} applied in one frame: ${stats.lastSections} section${stats.lastSections > 1 ? "s" : ""} re-rendered, ${40 - stats.lastSections} reused from cache.`
-              : "Try an edit: only the section it touches re-renders (flashes mint)."}
+              ? `${stats.lastEdits} edit${stats.lastEdits > 1 ? "s" : ""} applied in one frame. ${stats.lastSections} section${stats.lastSections > 1 ? "s" : ""} re-rendered, ${40 - stats.lastSections} reused from cache.`
+              : "Try an edit. Only the section it touches re-renders (flashes mint)."}
           </p>
         </div>
       </div>

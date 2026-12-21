@@ -42,7 +42,7 @@ export default function Work1Compare({ alt }) {
         />
       </div>
       <p className="text-sm text-white/70">
-        <span className="text-white">Edit:</span> “Make the bag deep green canvas.” Drag to compare. Only the bag changes.
+        The edit <span className="text-white">“Make the bag deep green canvas”</span> changes only the bag. Drag to compare.
       </p>
     </div>
   );

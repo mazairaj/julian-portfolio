@@ -87,7 +87,7 @@ export function Work1Criteria({ alt }) {
           </div>
         ))}
         <p className="px-4 py-3 mt-2 border-t border-white/10 text-xs text-white/60">
-          Scores withheld: not yet validated with human designers.
+          Scores withheld until they are validated with human designers.
         </p>
       </div>
       <div className="flex flex-col justify-center gap-5">
