@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 // og-1: link preview for every page. Built in code; JetBrains Mono when the font can be fetched at build time.
-export const alt = "Julian Mazaira: I figure out what's worth building, then lead it from open question to shipped product.";
+export const alt = "Julian Mazaira: I design and build complex, interactive software, from real-time collaborative canvases to AI-powered tools for enterprise workflows.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -45,11 +45,12 @@ export default async function OpenGraphImage() {
           <div style={{ width: 14, height: 14, borderRadius: 7, background: "#00ff99" }} />
           JULIAN MAZAIRA · SENIOR SOFTWARE ENGINEER
         </div>
-        <div style={{ display: "flex", flexWrap: "wrap", fontSize: 60, fontWeight: 700, lineHeight: 1.2, maxWidth: 1000 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", fontSize: 50, fontWeight: 700, lineHeight: 1.2, maxWidth: 1040 }}>
           {[
-            ["I"], ["figure"], ["out"], ["what's"], ["worth", true], ["building", true, 0], [","], ["then"], ["lead"], ["it"],
-            ["from"], ["open"], ["question"], ["to"], ["shipped"], ["product."],
-          ].map(([w, accent, gap = 22], i) => (
+            ["I"], ["design"], ["and"], ["build"], ["complex,"], ["interactive"], ["software,"], ["from"],
+            ["real-time", true], ["collaborative", true], ["canvases", true], ["to"], ["AI-powered", true], ["tools", true],
+            ["for"], ["enterprise"], ["workflows."],
+          ].map(([w, accent, gap = 18], i) => (
             <span key={i} style={{ marginRight: gap, color: accent ? "#00ff99" : "#fff" }}>{w}</span>
           ))}
         </div>
