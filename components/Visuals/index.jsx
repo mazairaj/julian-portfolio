@@ -24,7 +24,7 @@ export const VISUALS = {
   "work-1-b": demo("work-1-b"),
   "work-1-c": Work1Criteria,
   "work-1-d": demo("work-1-d"),
-  "work-1-e": demo("work-1-e"),
+  "work-1-e": Work1EditorLoop,
   "work-2": Work2Cover,
   "work-2-a": demo("work-2-a"),
   "work-2-b": Work2Sequence,

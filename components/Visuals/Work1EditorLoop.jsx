@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { Crop } from "./Work1Kit";
+import { Crop, FictionBadge } from "./Work1Kit";
 
 // work-1 on the home card: the layers editor from the case study, playing itself. A pointer selects the dog and
 // removes it, selects the bag, picks green canvas, drags the bag, then presses Reset and everything comes back.
@@ -12,9 +12,9 @@ const W1 = "/assets/images/work-1";
 const SIZES = "(min-width: 1280px) 300px, (min-width: 640px) 40vw, 90vw";
 
 const BOX = {
-  bag: { x: 56, y: 71.2, w: 24.4, h: 18.4 },
-  dog: { x: 15.2, y: 64, w: 31.2, h: 33.4 },
-  person: { x: 30.8, y: 12.8, w: 34.2, h: 80.5 },
+  bag: { x: 60, y: 72.1, w: 27.8, h: 22.9 },
+  dog: { x: 6, y: 58.6, w: 34.1, h: 32.5 },
+  person: { x: 42.5, y: 17.4, w: 34.9, h: 73 },
   bg: { x: 0, y: 0, w: 100, h: 100 },
 };
 
@@ -98,6 +98,7 @@ export default function Work1EditorLoop({ alt }) {
             ))}
           </span>
         </div>
+        <FictionBadge className="right-[3cqw] top-[4.6cqw] px-[2.2cqw] py-[1.1cqw] text-[2.6cqw] sm:right-auto sm:top-auto sm:left-[0.8cqw] sm:bottom-[0.8cqw] sm:px-[0.8cqw] sm:py-[0.4cqw] sm:text-[1.05cqw]" />
       </div>
 
       {/* phones: floating colour pill */}

@@ -14,9 +14,9 @@ import { Crop } from "./Work1Kit";
 const W1 = "/assets/images/work-1";
 
 const INPUTS = [
-  { key: "model", name: "Model", role: "Subject", src: `${W1}/layer-person.png`, box: { x: 30.8, y: 12.8, w: 34.2, h: 80.5 } },
-  { key: "dog", name: "Dog", role: "Subject", src: `${W1}/layer-dog.png`, box: { x: 15.2, y: 64, w: 31.2, h: 33.4 } },
-  { key: "vehicle", name: "Vehicle", role: "Prop", src: `${W1}/plate.jpg`, box: { x: 64, y: 18, w: 36, h: 50 }, photo: true },
+  { key: "model", name: "Model", role: "Subject", src: `${W1}/layer-person.png`, box: { x: 42.5, y: 17.4, w: 34.9, h: 73 } },
+  { key: "dog", name: "Dog", role: "Subject", src: `${W1}/layer-dog.png`, box: { x: 6, y: 58.6, w: 34.1, h: 32.5 } },
+  { key: "vehicle", name: "Vehicle", role: "Prop", src: `${W1}/plate.jpg`, box: { x: 4, y: 30, w: 40, h: 28 }, photo: true },
   { key: "duffel", name: "Duffel", role: "Product", src: `${W1}/product-duffel.jpg`, square: true },
   { key: "setting", name: "Setting", role: "Location", src: `${W1}/plate.jpg`, box: { x: 0, y: 0, w: 46, h: 30 }, photo: true },
 ];
@@ -29,7 +29,7 @@ const STEPS = [
   { title: "Chain the next step", text: "Any result can be the input to the next edit. Only the bag changes here." },
 ];
 
-const PROMPT = "Put the model and the dog by the vehicle in this setting, with the duffel at his feet. Late-afternoon light.";
+const PROMPT = "Put the model and the dog by the vehicle in this setting, with the duffel at her feet. Late-afternoon light.";
 const EDIT = "Make the bag deep green canvas.";
 
 // Desktop board positions, in % of the board (x of width, y of height). Card widths are in cqw.
