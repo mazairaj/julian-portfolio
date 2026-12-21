@@ -197,3 +197,47 @@
 
 /* work-1-d board: autoplay timer fill on the Next button (Work1Board.jsx). */
 @keyframes w1b-timer { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* work-1 home card: the layers editor playing itself (Work1EditorLoop.jsx). 11 s loop: point at the bag, drag it,
+   pick green canvas, press Reset. Positions are in container units so the pointer lands on the same spots at any
+   width. Reduced motion shows the edited state with no pointer. */
+@keyframes w1e-cursor {
+  0%, 6% { transform: translate(50cqw, 32cqw); }
+  15% { transform: translate(38cqw, 48.8cqw); }
+  17% { transform: translate(38cqw, 48.8cqw) scale(0.85); }
+  20% { transform: translate(38cqw, 48.8cqw) scale(0.85); }
+  36% { transform: translate(30cqw, 45.8cqw) scale(0.85); }
+  38%, 40% { transform: translate(30cqw, 45.8cqw); }
+  49% { transform: translate(70.3cqw, 53.2cqw); }
+  50.5% { transform: translate(70.3cqw, 53.2cqw) scale(0.85); }
+  52%, 62% { transform: translate(70.3cqw, 53.2cqw); }
+  71% { transform: translate(84cqw, 3cqw); }
+  72.5% { transform: translate(84cqw, 3cqw) scale(0.85); }
+  74%, 80% { transform: translate(84cqw, 3cqw); }
+  94%, 100% { transform: translate(50cqw, 32cqw); }
+}
+@keyframes w1e-bag {
+  0%, 20% { transform: none; }
+  36%, 74% { transform: translate(-8cqw, -3cqw); }
+  80%, 100% { transform: none; }
+}
+@keyframes w1e-on { 0%, 50% { opacity: 0; } 52%, 74% { opacity: 1; } 77%, 100% { opacity: 0; } }
+@keyframes w1e-off { 0%, 50% { opacity: 1; } 52%, 74% { opacity: 0; } 77%, 100% { opacity: 1; } }
+@keyframes w1e-moved { 0%, 21% { opacity: 0; } 25%, 74% { opacity: 1; } 77%, 100% { opacity: 0; } }
+@keyframes w1e-hint { 0%, 18% { opacity: 1; } 22%, 78% { opacity: 0; } 84%, 100% { opacity: 1; } }
+@keyframes w1e-reset { 0%, 20% { color: rgba(255,255,255,.25); } 23%, 73% { color: rgba(255,255,255,.85); } 75%, 100% { color: rgba(255,255,255,.25); } }
+
+.w1e-cursor { transform-origin: 0 0; animation: w1e-cursor 11s cubic-bezier(0.45, 0, 0.25, 1) infinite both; }
+.w1e-bag { animation: w1e-bag 11s cubic-bezier(0.45, 0, 0.25, 1) infinite both; }
+.w1e-green, .w1e-ring-green, .w1e-label-green { animation: w1e-on 11s infinite both; }
+.w1e-ring-tan, .w1e-label-tan { animation: w1e-off 11s infinite both; }
+.w1e-readout { animation: w1e-moved 11s infinite both; }
+.w1e-hint { animation: w1e-hint 11s infinite both; }
+.w1e-reset { animation: w1e-reset 11s infinite both; }
+@media (prefers-reduced-motion: reduce) {
+  .w1e-cursor { animation: none; opacity: 0; }
+  .w1e-bag { animation: none; transform: translate(-8cqw, -3cqw); }
+  .w1e-green, .w1e-ring-green, .w1e-label-green, .w1e-readout { animation: none; opacity: 1; }
+  .w1e-ring-tan, .w1e-label-tan, .w1e-hint { animation: none; opacity: 0; }
+  .w1e-reset { animation: none; color: rgba(255,255,255,.85); }
+}

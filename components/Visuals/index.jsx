@@ -4,6 +4,7 @@
 import Interactive from "./Interactive";
 
 import Work1Cover from "./Work1Cover";
+import Work1EditorLoop from "./Work1EditorLoop";
 import { Work1Flow, Work1Criteria } from "./Work1Figures";
 import { Work2Cover, Work2Sequence, Work2Presenter } from "./Work2";
 import { Work3Cover, Work3Zoom } from "./Work3";
@@ -18,6 +19,7 @@ const demo = (id) => {
 
 export const VISUALS = {
   "work-1": Work1Cover,
+  "work-1-home": Work1EditorLoop,
   "work-1-a": Work1Flow,
   "work-1-b": demo("work-1-b"),
   "work-1-c": Work1Criteria,

@@ -11,6 +11,8 @@ import ImageSlot from "@/components/ImageSlot";
 // Home, layout A "Editorial split" (DECISIONS.md D-10): pitch as the H1, name + typewriter as the eyebrow,
 // 4:5 portrait with corner arc and signature, then one flagship case study and two secondary ones.
 const [flagship, ...secondary] = caseStudies.slice(0, 3);
+// Home-only visuals: the AI image editing card shows the layers editor playing itself instead of the shared cover.
+const HOME_COVER = { "01": "work-1-home" };
 
 const Badge = ({ stage }) => (
   <span
@@ -98,7 +100,7 @@ const Home = () => {
               href={`/work/${flagship.slug}`}
               className="group xl:col-span-8 flex flex-col gap-3 bg-[#232329] rounded-xl p-6 xl:p-8 border border-white/10 hover:border-accent/40 transition-colors"
             >
-              <ImageSlot id={`work-${Number(flagship.num)}`} caption={false} className="mb-2" sizes="(min-width: 1280px) 760px, 100vw" />
+              <ImageSlot id={HOME_COVER[flagship.num] ?? `work-${Number(flagship.num)}`} caption={false} className="mb-2" sizes="(min-width: 1280px) 760px, 100vw" />
               <CardMeta cs={flagship} />
               <h3 className="text-xl xl:text-[26px] font-bold leading-snug group-hover:text-accent transition-colors">
                 {flagship.title}
