@@ -88,8 +88,8 @@ export default function Work() {
     <div className="container mx-auto pb-16 xl:pb-24">
       <header className="flex flex-col gap-4 pt-4 pb-10 xl:pt-6 xl:pb-14 max-w-[760px]">
         <p className="eyebrow">Work</p>
-        <h1 className="text-[28px] leading-[1.2] xl:text-[44px] xl:leading-[1.12] font-semibold">
-          Projects I <span className="text-accent">led</span>: I scoped the problem, made the calls and shipped the result.
+        <h1 className="text-[28px] leading-[1.2] xl:text-[44px] xl:leading-[1.12] font-semibold text-balance">
+          I shaped product direction on every project here, then scoped the problem, made the technical decisions and shipped the result.
         </h1>
         <p className="text-white/80 leading-relaxed">
           Five case studies: three from VibeIQ, where I own canvas features and lead a new AI team, and two from
