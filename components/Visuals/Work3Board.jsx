@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 
 import { rng } from "./kit";
+import { GLYPH } from "./board";
 
 // work-3-a: a fictional board of 100,000 elements, drawn the way the case study describes:
 //  - the board is split into 8 × 5 sections, each cached as a bitmap; a frame copies bitmaps
@@ -22,7 +23,10 @@ const ZOOMS = [6000, 2800, 950, 220]; // viewport width in board units, far → 
 // Two tints per colour: base and a darker variant.
 const PALETTE = ["#8fa98a", "#7a9475", "#4a5f8f", "#3f5078", "#d8ccb2", "#c2b597", "#c8693f", "#ad5a35", "#7b8597", "#687182", "#c98f9a", "#b07a85"];
 const EDIT = "#b9a8ff";
-const NAMES = ["Tote", "Cap", "Scarf", "Boot", "Knit", "Coat", "Tee", "Bag"];
+// garments drawn when the viewport is zoomed close; the caption always names the garment shown
+const GLYPHS = ["bag", "cap", "scarf", "dress", "boot", "tee"];
+const GLYPH_NAMES = ["Tote", "Cap", "Scarf", "Dress", "Boot", "Tee"];
+let glyphPaths = null; // Path2D, built on first draw (browser only)
 const FRAMES = ["Spring knits", "Outerwear", "Accessories", "Denim", "Footwear", "Basics", "Resort", "Kids", "Bags", "Swim", "Tailoring", "Sport"];
 
 // Lay out frames (like moodboards on a big canvas), then fill them with cards until there are exactly N.
@@ -121,8 +125,12 @@ export default function Work3Board({ alt }) {
     const oy = Math.floor(s / COLS) * SEC;
     g.fillStyle = "#1f1f25";
     g.fillRect(0, 0, px, px);
-    g.fillStyle = "#2a2a32";
-    for (const f of board.frames) g.fillRect((f.x - ox) * k, (f.y - oy) * k, f.w * k, f.h * k);
+    g.fillStyle = "#26262e";
+    for (const f of board.frames) {
+      g.beginPath();
+      g.roundRect((f.x - ox) * k, (f.y - oy) * k, f.w * k, f.h * k, 40 * k);
+      g.fill();
+    }
     for (let j = board.start[s]; j < board.start[s + 1]; j++) {
       const i = board.ids[j];
       g.fillStyle = board.col[i] === 255 ? EDIT : PALETTE[board.col[i]];
@@ -189,6 +197,7 @@ export default function Work3Board({ alt }) {
     const S = st.current;
     const cv = viewRef.current;
     if (!S || !cv) return null;
+    if (!glyphPaths) glyphPaths = GLYPHS.map((n) => new Path2D(GLYPH[n]));
     const g = cv.getContext("2d");
     const { board, view, vw, vh, dpr, edited } = S;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -200,18 +209,40 @@ export default function Work3Board({ alt }) {
     const ew = CW * s;
     const eh = CH * s;
     const detail = ew < 3.5 ? "simplified" : ew < 11 ? "cards" : "full";
+    // dot grid in board space, so it pans with the board
+    const pitch = 120;
+    if (pitch * s >= 8) {
+      g.fillStyle = "rgba(255,255,255,0.08)";
+      const r = Math.max(0.8, Math.min(1.6, 6 * s));
+      for (let x = Math.ceil(view.x / pitch) * pitch; x < view.x + view.w; x += pitch)
+        for (let y = Math.ceil(view.y / pitch) * pitch; y < view.y + view.h; y += pitch) g.fillRect((x - view.x) * s - r / 2, (y - view.y) * s - r / 2, r, r);
+    }
+    // frames: lifted cards with a header (dot + title, or a skeleton bar when far)
     for (const f of board.frames) {
       if (f.x > view.x + view.w || f.y > view.y + view.h || f.x + f.w < view.x || f.y + f.h < view.y) continue;
-      g.fillStyle = "#2a2a32";
-      g.fillRect((f.x - view.x) * s, (f.y - view.y) * s, f.w * s, f.h * s);
+      const X = (f.x - view.x) * s;
+      const Y = (f.y - view.y) * s;
+      g.fillStyle = "rgba(0,0,0,0.35)";
+      g.beginPath();
+      g.roundRect(X, Y + Math.max(1, 14 * s), f.w * s, f.h * s, 40 * s);
+      g.fill();
+      g.fillStyle = "#26262e";
+      g.beginPath();
+      g.roundRect(X, Y, f.w * s, f.h * s, 40 * s);
+      g.fill();
       if (detail !== "simplified") {
+        g.fillStyle = "rgba(255,255,255,0.38)";
+        g.beginPath();
+        g.roundRect(X + 30 * s, Y + 30 * s, 22 * s, 22 * s, 5 * s);
+        g.fill();
         g.fillStyle = "rgba(255,255,255,0.75)";
-        g.font = `600 ${Math.max(8, 34 * s)}px ui-monospace, monospace`;
-        g.fillText(f.name, (f.x + 30 - view.x) * s, (f.y + 55 - view.y) * s);
+        g.font = `600 ${Math.max(8, 30 * s)}px ui-monospace, monospace`;
+        g.fillText(f.name, X + 66 * s, Y + 51 * s);
       }
     }
     let drawn = 0;
     let sections = 0;
+    let editedAt = null;
     const c0 = Math.max(0, Math.floor(view.x / SEC));
     const c1 = Math.min(COLS - 1, Math.floor((view.x + view.w) / SEC));
     const r0 = Math.max(0, Math.floor(view.y / SEC));
@@ -225,34 +256,70 @@ export default function Work3Board({ alt }) {
           const x = board.xs[i];
           const y = board.ys[i];
           if (x + CW < view.x || y + CH < view.y || x > view.x + view.w || y > view.y + view.h) continue;
-          if (!drawn) g.font = `600 ${Math.max(6, ew * 0.24)}px ui-monospace, monospace`;
+          if (!drawn) g.font = `600 ${Math.max(6, ew * 0.2)}px ui-monospace, monospace`;
           drawn++;
           const X = (x - view.x) * s;
           const Y = (y - view.y) * s;
-          const color = board.col[i] === 255 ? EDIT : PALETTE[board.col[i]];
+          const ci = board.col[i];
+          const color = ci === 255 ? EDIT : PALETTE[ci];
           if (detail === "simplified") {
             g.fillStyle = color;
             g.fillRect(X, Y, Math.max(1, ew), Math.max(1, eh));
             continue;
           }
-          g.fillStyle = "#2f2f38";
+          // product tile: card, soft tint, garment (close) or block (mid), caption
+          const pad = ew * 0.08;
+          const ih = eh * 0.62;
+          g.fillStyle = "#2e2e37";
           g.fillRect(X, Y, ew, eh);
-          g.fillStyle = color;
-          g.fillRect(X + ew * 0.1, Y + ew * 0.1, ew * 0.8, eh * 0.55);
           if (detail === "cards") {
-            g.fillStyle = "rgba(255,255,255,0.22)";
-            g.fillRect(X + ew * 0.1, Y + eh * 0.72, ew * 0.6, eh * 0.1);
+            g.fillStyle = color;
+            g.fillRect(X + pad, Y + pad, ew - 2 * pad, ih - pad);
+            g.fillStyle = "rgba(255,255,255,0.18)";
+            g.fillRect(X + pad, Y + eh * 0.74, ew * 0.6, eh * 0.08);
           } else {
+            g.globalAlpha = 0.22;
+            g.fillStyle = color;
+            g.beginPath();
+            g.roundRect(X + pad, Y + pad, ew - 2 * pad, ih - pad, ew * 0.05);
+            g.fill();
+            g.globalAlpha = 1;
+            const gs = Math.min(ew, ih) * 0.55;
+            g.save();
+            g.translate(X + (ew - gs) / 2, Y + (ih + pad - gs) / 2);
+            g.scale(gs / 24, gs / 24);
+            g.fill(glyphPaths[i % GLYPHS.length]);
+            g.restore();
             g.fillStyle = "rgba(255,255,255,0.85)";
-            g.fillText(NAMES[i % NAMES.length], X + ew * 0.1, Y + eh * 0.88, ew * 0.8);
+            g.fillText(GLYPH_NAMES[i % GLYPHS.length], X + pad, Y + eh * 0.88, ew - 2 * pad);
           }
           if (i === edited) {
             g.strokeStyle = "#b9a8ff";
             g.lineWidth = 2;
             g.strokeRect(X - 1, Y - 1, ew + 2, eh + 2);
+            editedAt = [X + ew * 0.7, Y + eh * 0.7];
           }
         }
       }
+    // the collaborator who made the last single edit, as a pointer with a pill label
+    if (editedAt) {
+      const [px, py] = editedAt;
+      g.save();
+      g.translate(px, py);
+      g.fillStyle = "#b9a8ff";
+      g.strokeStyle = "#1c1c22";
+      g.lineWidth = 2;
+      g.lineJoin = "round";
+      g.fill(new Path2D("M0 0 L0 22 L6 17 L10.5 27 L15 25 L10.5 15.5 L18 15.5 Z"));
+      g.stroke(new Path2D("M0 0 L0 22 L6 17 L10.5 27 L15 25 L10.5 15.5 L18 15.5 Z"));
+      g.beginPath();
+      g.roundRect(14, 22, 44, 20, 10);
+      g.fill();
+      g.fillStyle = "#1c1c22";
+      g.font = "700 12px ui-monospace, monospace";
+      g.fillText("Ben", 24, 36);
+      g.restore();
+    }
     return { drawn, sections, detail };
   }, []);
 

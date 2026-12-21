@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { GLYPH } from "./board";
+
 // work-3-c: one shadow, blurred once, cut into nine pieces and stretched to any size.
 // Corners never stretch, edges stretch along one axis, the centre fills.
 const B = 28; // shadow reach (blur margin) in CSS px
@@ -82,13 +84,29 @@ export default function Work3Slice({ alt }) {
       g.beginPath();
       g.roundRect(x, y, bw, bh, 10);
       g.fill();
-      // a little content so it reads as a canvas element
-      g.fillStyle = "#8fa98a";
+      // a product tile, so it reads as an element on a board: soft tint, garment, skeleton caption
+      const ih = Math.max(8, bh * 0.6 - 12);
+      g.fillStyle = "rgba(143,169,138,0.24)";
       g.beginPath();
-      g.roundRect(x + 12, y + 12, bw - 24, Math.max(8, bh * 0.55 - 12), 6);
+      g.roundRect(x + 12, y + 12, bw - 24, ih, 6);
       g.fill();
+      const gs = Math.min(bw - 24, ih) * 0.6;
+      g.save();
+      g.translate(x + (bw - gs) / 2, y + 12 + (ih - gs) / 2);
+      g.scale(gs / 24, gs / 24);
+      g.fillStyle = "#6f8b6a";
+      g.fill(new Path2D(GLYPH.bag));
+      g.restore();
       g.fillStyle = "#d9dbe0";
-      g.fillRect(x + 12, y + bh * 0.55 + 10, Math.max(10, (bw - 24) * 0.6), 8);
+      g.beginPath();
+      g.roundRect(x + 12, y + ih + 22, Math.max(10, (bw - 24) * 0.62), 7, 3.5);
+      g.fill();
+      if (bh > 120) {
+        g.fillStyle = "#e8e9ed";
+        g.beginPath();
+        g.roundRect(x + 12, y + ih + 36, Math.max(8, (bw - 24) * 0.38), 6, 3);
+        g.fill();
+      }
 
       if (show) {
         g.lineWidth = 1.5;
@@ -115,8 +133,8 @@ export default function Work3Slice({ alt }) {
       <canvas
         ref={ref}
         aria-hidden="true"
-        className="block w-full rounded-md bg-[#e9e6df]"
-        style={{ aspectRatio: "4/3" }}
+        className="block w-full rounded-md bg-[#eef0f3]"
+        style={{ aspectRatio: "4/3", backgroundImage: "radial-gradient(rgba(27,34,48,0.14) 1.2px, transparent 1.4px)", backgroundSize: "22px 22px" }}
       />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-xs">
         <label className="flex flex-col gap-1">

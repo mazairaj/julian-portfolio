@@ -109,7 +109,7 @@ export const images = [
     status: "done",
     note: "Built in code (SVG): sections, dirty sections, viewport, culled area.",
     legacy: "IMG-12",
-    alt: "Concept illustration: a huge board of tiny product cards split into an 8 by 5 grid of cached sections; a mint viewport outlines the drawn area, everything outside it is dimmed as culled, and two sections near a collaborator's cursor are highlighted as re-rendered after an edit.",
+    alt: "Concept illustration: a huge board of small frames full of product cards, split into an 8 by 5 grid of cached sections; a mint viewport outlines the drawn area, where cards show their garment images, everything outside it is dimmed as culled, and two sections near a collaborator's cursor are highlighted as re-rendered after an edit.",
   },
   {
     id: "work-4",

@@ -174,3 +174,18 @@
   .w1c-prompt { animation: none; border-color: rgba(0,255,153,.6); }
   .w1c-type { animation: none; clip-path: none; }
 }
+
+/* Canvas covers: a board loading in (components/Visuals/BuildIn.jsx). Only individual transform properties
+   are animated, so the SVG transform attributes that place each element are left alone. */
+.build-in .bi, .build-in .bi-fill, .build-in .bi-fan, .build-in .bi-cur { transform-box: fill-box; }
+.build-in .bi-fill { transform-origin: 50% 50%; }
+.build-in .bi-fan { transform-origin: 0% 100%; }
+.build-in[data-build="armed"] :is(.bi, .bi-fill, .bi-fan, .bi-cur) { opacity: 0; }
+.build-in[data-build="play"] .bi { animation: bi-card 520ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i, 0) * 90ms) both; }
+.build-in[data-build="play"] .bi-fill { animation: bi-fill 380ms cubic-bezier(0.23, 1, 0.32, 1) calc(320ms + var(--i, 0) * 45ms) both; }
+.build-in[data-build="play"] .bi-fan { animation: bi-fan 560ms cubic-bezier(0.23, 1, 0.32, 1) calc(520ms + var(--i, 0) * 60ms) both; }
+.build-in[data-build="play"] .bi-cur { animation: bi-cur 640ms cubic-bezier(0.23, 1, 0.32, 1) calc(800ms + var(--i, 0) * 160ms) both; }
+@keyframes bi-card { from { opacity: 0; translate: 0 16px; } }
+@keyframes bi-fill { from { opacity: 0; scale: 0.9; } }
+@keyframes bi-fan { from { opacity: 0; rotate: calc(var(--i, 0) * -12deg); } }
+@keyframes bi-cur { from { opacity: 0; translate: -18px 14px; } }

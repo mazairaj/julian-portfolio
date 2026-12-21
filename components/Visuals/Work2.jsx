@@ -1,23 +1,16 @@
-import { C, CARDS, StudioBg, Svg, Cursor, Chip } from "./kit";
+import { C, Svg, Chip } from "./kit";
+import { BoardBg, FloatCard, PillCursor, PRODUCTS, PRODUCT_LIST, SwatchFan, Tile } from "./board";
+import BuildIn from "./BuildIn";
 import { Panel } from "./Work1Figures";
 
-
-// A stack of overlapping cards drawn bottom → top.
-const Stack = ({ x, y, order, s = 1, highlight }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
-    {order.map((id, i) => {
-      const c = CARDS[id];
-      const cx = i * 46;
-      const cy = i * 40;
-      const hot = id === highlight;
-      return (
-        <g key={id} transform={`translate(${cx} ${cy})`}>
-          <rect width="230" height="170" rx="16" fill={C.raised} stroke={hot ? C.mint : C.lineStrong} strokeWidth={hot ? 4 : 1.5} />
-          <text x="18" y="31" fontSize="22" fill={C.text} fontWeight="700">{c.name}</text>
-          <rect x="16" y="44" width="198" height="108" rx="10" fill={c.color} />
-        </g>
-      );
-    })}
+// A stack of overlapping product tiles drawn bottom → top.
+const Stack = ({ x, y, order, highlight, hotColor }) => (
+  <g transform={`translate(${x} ${y})`}>
+    {order.map((id, i) => (
+      <g key={id} className="bi-fill" style={{ "--i": i }}>
+        <Tile x={i * 48} y={i * 44} w={230} h={190} product={PRODUCTS[id]} name={PRODUCTS[id].name} hot={id === highlight} hotColor={hotColor} />
+      </g>
+    ))}
   </g>
 );
 
@@ -32,45 +25,54 @@ const LOG = [
 export function Work2Cover({ alt }) {
   const order = ["cap", "scarf", "boot", "tote"];
   return (
-    <Svg w={1600} h={1000} alt={alt}>
-      <StudioBg id="w2c-dots" w={1600} h={1000} />
-      {[
-        { x: 90, who: "Ana", color: C.mint },
-        { x: 1030, who: "Ben", color: C.lilac },
-      ].map(({ x, who, color }) => (
-        <g key={who}>
-          <rect x={x} y="140" width="480" height="600" rx="24" fill={C.surface} stroke={C.line} strokeWidth="2" />
-          <circle cx={x + 40} cy="186" r="16" fill={color} />
-          <text x={x + 68} y="194" fontSize="24" fill={C.dim}>{who}&apos;s screen</text>
-          <Stack x={x + 60} y={250} order={order} s={0.92} highlight={who === "Ana" ? "tote" : undefined} />
-          <Chip x={x + 40} y={672} text="same order" color={C.mint} border="rgba(0,255,153,0.45)" size={20} dot={C.mint} />
-        </g>
-      ))}
-      <Cursor x={420} y={500} color={C.mint} name="Ana" />
-      <Cursor x={1330} y={600} color={C.lilac} name="Ben" />
-
-      {/* server sequence */}
-      <g transform="translate(640 170)">
-        <text x="0" y="0" fontSize="22" fill={C.faint}>Document actions</text>
-        {LOG.map((e, i) => (
-          <g key={e.n} transform={`translate(0 ${30 + i * 88})`}>
-            <rect width="320" height="68" rx="14" fill={e.hot ? "rgba(0,255,153,0.10)" : C.surface} stroke={e.hot ? C.mint : C.line} strokeWidth={e.hot ? 3 : 1.5} />
-            <text x="22" y="43" fontSize="24" fill={e.hot ? C.mint : C.faint} fontWeight="700">#{e.n}</text>
-            <text x="92" y="43" fontSize="24" fill={e.hot ? C.text : C.dim}>{e.t}</text>
+    <BuildIn>
+      <Svg w={1600} h={1000} alt={alt}>
+        <BoardBg p="w2c" w={1600} h={1000} />
+        {[
+          { x: 80, who: "Ana", color: C.mint, i: 0 },
+          { x: 1020, who: "Ben", color: C.lilac, i: 2 },
+        ].map(({ x, who, color, i }) => (
+          <g key={who} className="bi" style={{ "--i": i }}>
+            <FloatCard p="w2c" x={x} y={130} w={500} h={500} title={`${who}'s screen`} dot={color}>
+              <Stack x={63} y={66} order={order} highlight="tote" hotColor={who === "Ana" ? C.mint : C.lineStrong} />
+              <Chip x={30} y={436} text="same order" color={C.mint} border="rgba(0,255,153,0.45)" bg={C.canvas} size={20} dot={C.mint} />
+            </FloatCard>
           </g>
         ))}
-      </g>
-      {/* arrows: Ana → server → everyone */}
-      <defs>
-        <marker id="w2c-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" fill={C.mint} />
-        </marker>
-      </defs>
-      <path d="M560 420 C600 420 600 410 636 405" fill="none" stroke={C.mint} strokeWidth="3" markerEnd="url(#w2c-arrow)" />
-      <path d="M962 405 C1000 405 1000 420 1026 420" fill="none" stroke={C.mint} strokeWidth="3" markerEnd="url(#w2c-arrow)" />
-      <text x="800" y="860" fontSize="26" fill={C.dim} textAnchor="middle">One sequence on the server.</text>
-      <text x="800" y="900" fontSize="26" fill={C.text} textAnchor="middle">Every screen ends up the same.</text>
-    </Svg>
+
+        {/* server sequence */}
+        <g className="bi" style={{ "--i": 1 }}>
+          <FloatCard p="w2c" x={650} y={150} w={300} h={420} title="Document actions" dot={C.faint}>
+            {LOG.map((e, i) => (
+              <g key={e.n} transform={`translate(18 ${62 + i * 86})`}>
+                <rect width="264" height="68" rx="12" fill={e.hot ? "rgba(0,255,153,0.10)" : "#2e2e37"} stroke={e.hot ? C.mint : "none"} strokeWidth="2.5" />
+                <text x="18" y="42" fontSize="22" fill={e.hot ? C.mint : C.faint} fontWeight="700">#{e.n}</text>
+                <text x="80" y="42" fontSize="22" fill={e.hot ? C.text : C.dim}>{e.t}</text>
+              </g>
+            ))}
+          </FloatCard>
+        </g>
+
+        {/* arrows: Ana → server → everyone */}
+        <defs>
+          <marker id="w2c-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill={C.mint} />
+          </marker>
+        </defs>
+        <path d="M582 400 C610 400 616 382 646 378" fill="none" stroke={C.mint} strokeWidth="3" markerEnd="url(#w2c-arrow)" />
+        <path d="M952 378 C984 382 990 400 1016 400" fill="none" stroke={C.mint} strokeWidth="3" markerEnd="url(#w2c-arrow)" />
+
+        <SwatchFan x={735} y={620} s={0.9} />
+
+        <PillCursor x={480} y={480} color={C.mint} name="Ana" s={1.3} className="bi-cur" />
+        <g className="bi-cur" style={{ "--i": 1 }}>
+          <PillCursor x={1330} y={526} color={C.lilac} name="Ben" s={1.3} />
+        </g>
+
+        <text x="800" y="840" fontSize="26" fill={C.dim} textAnchor="middle">One sequence on the server.</text>
+        <text x="800" y="880" fontSize="26" fill={C.text} textAnchor="middle">Every screen ends up the same.</text>
+      </Svg>
+    </BuildIn>
   );
 }
 
@@ -158,61 +160,55 @@ export function Work2Sequence({ alt }) {
 }
 
 // ---------- work-2-c: one presenter, many followers ----------
-const Board = ({ x, y, w, h, children }) => (
-  <g transform={`translate(${x} ${y})`}>
-    <rect width={w} height={h} rx="14" fill={C.surface} stroke={C.line} strokeWidth="1.5" />
-    {children}
-  </g>
-);
-
-// A few fictional cards in a grid, drawn at any scale.
-const Cards = ({ ox = 0, oy = 0, s = 1, cols = 5, rows = 3 }) => {
-  const colors = Object.values(CARDS).map((c) => c.color);
+// A grid of fictional product tiles, drawn at any scale.
+const Cards = ({ ox = 0, oy = 0, s = 1, cols = 5, rows = 3, fill }) => {
   const out = [];
   for (let r = 0; r < rows; r++)
-    for (let c = 0; c < cols; c++)
+    for (let c = 0; c < cols; c++) {
+      const k = r * cols + c;
       out.push(
-        <g key={`${r}-${c}`} transform={`translate(${ox + c * 92 * s} ${oy + r * 96 * s})`}>
-          <rect width={76 * s} height={80 * s} rx={8 * s} fill={C.raised} />
-          <rect x={6 * s} y={6 * s} width={64 * s} height={44 * s} rx={5 * s} fill={colors[(r * cols + c) % colors.length]} opacity="0.9" />
-          <rect x={6 * s} y={58 * s} width={40 * s} height={8 * s} rx={4 * s} fill="#fff" fillOpacity="0.18" />
+        <g key={k} className={fill ? "bi-fill" : undefined} style={fill ? { "--i": k } : undefined}>
+          <Tile x={ox + c * 92 * s} y={oy + r * 96 * s} w={76 * s} h={80 * s} product={PRODUCT_LIST[k % PRODUCT_LIST.length]} />
         </g>
       );
+    }
   return out;
 };
 
 export function Work2Presenter({ alt }) {
   return (
-    <Svg w={960} h={560} alt={alt}>
-      <StudioBg id="w2p-dots" w={960} h={560} />
-      <defs>
-        <clipPath id="w2p-clip">
-          <rect width="280" height="196" rx="14" />
-        </clipPath>
-      </defs>
-      {/* presenter */}
-      <text x="40" y="50" fontSize="22" fill={C.dim}>Presenter</text>
-      <Board x={40} y={70} w={520} h={420}>
-        <Cards ox={30} oy={34} s={1} cols={5} rows={4} />
-        <rect x="114" y="122" width="264" height="194" rx="8" fill="rgba(0,255,153,0.06)" stroke={C.mint} strokeWidth="3" />
-        <Chip x={114} y={78} text="Ana's view" color={C.canvas} bg={C.mint} border={C.mint} size={20} />
-      </Board>
-      <Cursor x={300} y={230} color={C.mint} name="Ana" scale={0.9} />
-
-      {/* followers */}
-      {[0, 1].map((i) => (
-        <g key={i}>
-          <Board x={640} y={70 + i * 220} w={280} h={196}>
-            <g clipPath="url(#w2p-clip)">
-              <Cards ox={-89} oy={-93} s={1.06} cols={5} rows={4} />
-            </g>
-            <rect width="280" height="196" rx="14" fill="none" stroke={C.mint} strokeOpacity="0.5" strokeWidth="2" />
-          </Board>
-          <Chip x={656} y={86 + i * 220} text={`Following Ana`} color={C.mint} bg={C.canvas} border="rgba(0,255,153,0.45)" size={19} dot={C.mint} />
-          <path d={`M564 ${200 + i * 40} C600 ${200 + i * 40} 600 ${168 + i * 220} 636 ${168 + i * 220}`} fill="none" stroke={C.mint} strokeWidth="2" strokeDasharray="5 7" />
+    <BuildIn>
+      <Svg w={960} h={560} alt={alt}>
+        <BoardBg p="w2p" w={960} h={560} glow={{ cx: "35%", cy: "50%", r: "60%" }} />
+        <defs>
+          <clipPath id="w2p-clip">
+            <rect width="280" height="196" rx="16" />
+          </clipPath>
+        </defs>
+        {/* presenter */}
+        <g className="bi">
+          <FloatCard p="w2p" x={40} y={44} w={520} h={460} title="Presenter" dot={C.mint}>
+            <Cards ox={30} oy={70} s={1} cols={5} rows={4} fill />
+            <rect x="114" y="158" width="264" height="194" rx="8" fill="rgba(0,255,153,0.06)" stroke={C.mint} strokeWidth="3" />
+            <Chip x={114} y={114} text="Ana's view" color={C.canvas} bg={C.mint} border={C.mint} size={20} />
+          </FloatCard>
         </g>
-      ))}
-      <text x="580" y="540" fontSize="20" fill={C.dim}>viewport over WebSockets</text>
-    </Svg>
+        <PillCursor x={300} y={290} color={C.mint} name="Ana" s={1.1} className="bi-cur" />
+
+        {/* followers */}
+        {[0, 1].map((i) => (
+          <g key={i} className="bi" style={{ "--i": i + 1 }}>
+            <FloatCard p="w2p" x={640} y={70 + i * 220} w={280} h={196} header={false} stroke="rgba(0,255,153,0.5)" strokeWidth={2}>
+              <g clipPath="url(#w2p-clip)">
+                <Cards ox={-89} oy={-93} s={1.06} cols={5} rows={4} />
+              </g>
+            </FloatCard>
+            <Chip x={656} y={86 + i * 220} text="Following Ana" color={C.mint} bg={C.canvas} border="rgba(0,255,153,0.45)" size={19} dot={C.mint} />
+            <path d={`M564 ${236 + i * 40} C600 ${236 + i * 40} 600 ${168 + i * 220} 636 ${168 + i * 220}`} fill="none" stroke={C.mint} strokeWidth="2" strokeDasharray="5 7" />
+          </g>
+        ))}
+        <text x="580" y="540" fontSize="20" fill={C.dim}>viewport over WebSockets</text>
+      </Svg>
+    </BuildIn>
   );
 }

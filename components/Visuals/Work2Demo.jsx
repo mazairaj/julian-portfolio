@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
-import { CARDS } from "./kit";
+import { GLYPH, PRODUCTS as CARDS } from "./board";
 
 // work-2-a: two people bring a different card to the front at the same moment.
 // Without a shared sequence each side ends with a different stacking order; with the server
@@ -30,29 +30,49 @@ const STEPS = {
   ],
 };
 
+const DOTS = { backgroundImage: "radial-gradient(rgba(255,255,255,0.08) 1.2px, transparent 1.4px)", backgroundSize: "18px 18px" };
+
+// Small multiplayer cursor with a pill label, as on a shared board.
+const Pointer = ({ color, name }) => (
+  <span className="absolute pointer-events-none flex items-start" style={{ right: 0, bottom: 0, transform: "translate(55%, 55%)", zIndex: 10 }}>
+    <svg viewBox="0 0 18 27" className="w-3 md:w-3.5 h-auto" aria-hidden="true">
+      <path d="M0 0 L0 22 L6 17 L10.5 27 L15 25 L10.5 15.5 L18 15.5 Z" fill={color} stroke="#1c1c22" strokeWidth="2" strokeLinejoin="round" />
+    </svg>
+    <span className="mt-3 -ml-0.5 rounded-full px-2 py-[1px] text-[10px] md:text-[11px] font-bold text-primary" style={{ background: color }}>{name}</span>
+  </span>
+);
+
 const Stack = ({ who, color, order, moved, reduce }) => (
   <div className="flex flex-col gap-2">
-    <div className="flex items-center gap-2 text-xs text-white/70">
-      <span className="w-2.5 h-2.5 rounded-full" style={{ background: color }} />
-      {who}&apos;s screen
-    </div>
-    <div className="relative rounded-lg bg-[#232329] border border-white/10" style={{ aspectRatio: "4/3" }}>
-      {order.map((id, i) => {
-        const c = CARDS[id];
-        return (
-          <motion.div
-            key={id}
-            className="absolute rounded-md border bg-[#2b2b33] p-[4%] flex flex-col gap-1 shadow-[0_6px_16px_rgba(0,0,0,0.35)]"
-            style={{ width: "50%", height: "44%", zIndex: i, borderColor: id === moved ? "#00ff99" : "rgba(255,255,255,0.2)" }}
-            initial={false}
-            animate={{ left: `${6 + i * 13}%`, top: `${6 + i * 13}%` }}
-            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 28 }}
-          >
-            <span className="text-[11px] md:text-xs font-semibold leading-none">{c.name}</span>
-            <span className="block flex-1 rounded-sm" style={{ background: c.color }} />
-          </motion.div>
-        );
-      })}
+    <div className="relative rounded-xl bg-[#26262e] border border-white/10 shadow-[0_10px_28px_rgba(0,0,0,0.42)] p-2 md:p-3 flex flex-col gap-2">
+      <div className="flex items-center gap-2 text-xs text-white/70 px-1">
+        <span className="w-2.5 h-2.5 rounded-[3px]" style={{ background: color }} />
+        {who}&apos;s screen
+      </div>
+      <div className="relative rounded-lg bg-[#1f1f25]" style={{ aspectRatio: "4/3", ...DOTS }}>
+        {order.map((id, i) => {
+          const c = CARDS[id];
+          const hot = id === moved;
+          return (
+            <motion.div
+              key={id}
+              className="absolute rounded-lg bg-[#2e2e37] p-[3.5%] flex flex-col gap-1 shadow-[0_6px_16px_rgba(0,0,0,0.4)] border-2"
+              style={{ width: "50%", height: "53%", zIndex: i, borderColor: hot ? color : "transparent" }}
+              initial={false}
+              animate={{ left: `${6 + i * 13}%`, top: `${4 + i * 11}%` }}
+              transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 28 }}
+            >
+              <span className="relative flex-1 min-h-0 rounded-md" style={{ background: `${c.color}4d` }}>
+                <svg viewBox="0 0 24 24" className="absolute inset-0 m-auto h-[64%] w-auto" aria-hidden="true">
+                  <path d={GLYPH[c.glyph]} fill={c.color} />
+                </svg>
+              </span>
+              <span className="text-[11px] md:text-xs font-semibold leading-none pb-[2%]">{c.name}</span>
+              {hot && <Pointer color={color} name={who} />}
+            </motion.div>
+          );
+        })}
+      </div>
     </div>
     <p className="text-[11px] md:text-xs text-white/60">
       Front to back: {[...order].reverse().map((id) => CARDS[id].name).join(", ")}
