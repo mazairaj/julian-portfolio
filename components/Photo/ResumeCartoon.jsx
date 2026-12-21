@@ -6,8 +6,8 @@ import Image from "next/image";
 // Illustrated portrait (hero-2) for the resume header. A plain framed image: it balances the headline on wider
 // screens and leads the page on phones, matching where the photo sits on the home page.
 // The earlier desk illustration; the front-facing illustrated portrait (hero-2) is used on the home page.
-// A short ambient loop (same first and last frame) plays over the still; the still stays the base and is all
-// that shows under prefers-reduced-motion, before hydration and if the video can't play.
+// An 8 s ambient loop built from the still (coding on screen, drifting stars, rising steam) fades in once it plays; the still stays
+// the base and is all that shows under prefers-reduced-motion, before hydration and if the video can't play.
 const illustration = { src: "/assets/images/hero-2-interim.png" };
 const loop = {
   mp4: "/assets/videos/resume-desk-loop.mp4",
@@ -16,6 +16,7 @@ const loop = {
 
 const ResumeCartoon = () => {
   const [motionOk, setMotionOk] = useState(false);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -45,7 +46,8 @@ const ResumeCartoon = () => {
           poster={illustration.src}
           aria-hidden="true"
           tabIndex={-1}
-          className="absolute inset-0 h-full w-full object-cover scale-[1.15] motion-reduce:hidden pointer-events-none"
+          onPlaying={() => setPlaying(true)}
+          className={`absolute inset-0 h-full w-full object-cover scale-[1.15] motion-reduce:hidden pointer-events-none transition-opacity duration-500 ${playing ? "opacity-100" : "opacity-0"}`}
         >
           <source src={loop.webm} type="video/webm" />
           <source src={loop.mp4} type="video/mp4" />
