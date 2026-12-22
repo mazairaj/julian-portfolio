@@ -8,9 +8,9 @@ import Work1EditorLoop from "./Work1EditorLoop";
 import { Work1Flow, Work1Criteria } from "./Work1Figures";
 import { Work2Cover, Work2Sequence, Work2Presenter } from "./Work2";
 import { Work3Cover, Work3Zoom } from "./Work3";
-import { Work4Cover, Work5Cover } from "./Enterprise";
+import { Work5Cover } from "./Enterprise";
 import { Work4Flow, Work5Map } from "./Work45Figures";
-import { Work4Risk, Work4Kpi } from "./Work4Screens";
+import { Work4Risk, Work4Kpi, Work4Cover } from "./Work4Screens";
 import { Work4Decide, Work5Library } from "./Work45Decide";
 
 const demo = (id) => {

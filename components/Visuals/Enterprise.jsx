@@ -311,14 +311,14 @@ export function TaskBoard() {
 }
 
 // ---------- Covers ----------
-const DarkStage = ({ children }) => (
+export const DarkStage = ({ children }) => (
   <div className="absolute inset-0" style={{ background: "radial-gradient(120% 90% at 70% 10%, #2a2a33 0%, #1c1c22 60%)" }}>
     <div className="absolute inset-0" style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.06) 1.2px, transparent 1.2px)", backgroundSize: "2em 2em" }} />
     {children}
   </div>
 );
 
-const Window = ({ style, children, units = 60 }) => (
+export const Window = ({ style, children, units = 60 }) => (
   <div className="absolute overflow-hidden" style={{ borderRadius: "0.8em", boxShadow: "0 1.6em 3.2em rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.06)", ...style }}>
     <div className="absolute inset-0" style={{ containerType: "inline-size" }}>
       <div className="absolute inset-0" style={{ fontSize: `${100 / units}cqw` }}>{children}</div>

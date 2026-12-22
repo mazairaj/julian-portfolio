@@ -1,7 +1,7 @@
-import { CheckCircle2, XCircle, MinusCircle, AlertTriangle, CircleDot, CalendarClock, Mail, FileBarChart, ArrowUpRight, ArrowDownRight, Target } from "lucide-react";
+import { Check, Pencil, Sparkles, FileText, Tag, Wrench, CheckCircle2, XCircle, MinusCircle, AlertTriangle, CircleDot, CalendarClock, Mail, FileBarChart, ArrowUpRight, ArrowDownRight, Target } from "lucide-react";
 
 import { E, Stage } from "./kit";
-import { AppFrame, Avatar } from "./Enterprise";
+import { AppFrame, Avatar, DarkStage, Window } from "./Enterprise";
 
 // Static SmarterD-chapter screens in the fictional light-theme app (see Enterprise.jsx). Every company, vendor,
 // person, question, risk, KPI and date is invented. Server-rendered, no client JS.
@@ -255,6 +255,88 @@ export function Work4Kpi({ alt }) {
   return (
     <Stage ratio="16/10" alt={alt} units={46} className="border border-white/10">
       <KpiReports />
+    </Stage>
+  );
+}
+
+// ---------- work-4 cover: five workflows, one pattern ----------
+// Two of the workflow screens behind, and in front the moment the case is about: the software has drafted
+// something and a person confirms or edits it. Mint marks the person's decision, as on the rest of the site.
+const MINT = "#00ff99";
+
+const Btn = ({ primary, Icon, children }) => (
+  <span
+    className="inline-flex items-center"
+    style={{ gap: "0.3em", fontSize: "0.62em", fontWeight: 600, borderRadius: "0.4em", padding: "0.4em 0.75em", ...(primary ? { background: E.okSoft, color: E.ok, boxShadow: `0 0 0 0.14em ${MINT}` } : { background: "#eef0f4", color: E.muted }) }}
+  >
+    <Icon style={{ width: "1.1em", height: "1.1em" }} strokeWidth={2.6} /> {children}
+  </span>
+);
+
+const Float = ({ style, children }) => (
+  <div
+    className="absolute flex flex-col"
+    style={{ background: E.panel, color: E.text, fontFamily: E.sans, borderRadius: "0.6em", padding: "0.85em 0.95em", gap: "0.55em", boxShadow: "0 1.4em 3em rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08)", ...style }}
+  >
+    {children}
+  </div>
+);
+
+const Label = ({ Icon, children, ink = E.brand }) => (
+  <span className="inline-flex items-center" style={{ gap: "0.35em", fontSize: "0.56em", fontWeight: 600, color: ink }}>
+    <Icon style={{ width: "1.15em", height: "1.15em" }} /> {children}
+  </span>
+);
+
+export function Work4Cover({ alt }) {
+  return (
+    <Stage ratio="16/10" alt={alt}>
+      <DarkStage>
+        <Window style={{ left: "4%", top: "7%", width: "58%", height: "60%", opacity: 0.75 }} units={46}>
+          <RiskAssessment />
+        </Window>
+        <Window style={{ left: "38%", top: "34%", width: "58%", height: "60%" }} units={46}>
+          <KpiReports />
+        </Window>
+
+        {/* compliance answer */}
+        <Float style={{ left: "6%", top: "62%", width: "34%" }}>
+          <span className="flex items-center justify-between">
+            <Label Icon={Sparkles}>AI draft · control 3 of 6</Label>
+            <span style={{ fontSize: "0.5em", color: E.faint }}>Compliance</span>
+          </span>
+          <span style={{ fontSize: "0.7em", fontWeight: 600, lineHeight: 1.3 }}>Is there a documented incident response process?</span>
+          <span style={{ fontSize: "0.6em", lineHeight: 1.45, color: E.muted }}>Yes. Incidents are triaged within one hour, and the team reviews each one within ten days of closing it.</span>
+          <span className="inline-flex items-center" style={{ gap: "0.35em", fontSize: "0.52em", color: E.faint }}>
+            <FileText style={{ width: "1.1em", height: "1.1em" }} /> Drafted from Incident Response Plan
+          </span>
+          <span className="flex" style={{ gap: "0.4em" }}>
+            <Btn primary Icon={Check}>Confirm</Btn>
+            <Btn Icon={Pencil}>Edit</Btn>
+          </span>
+        </Float>
+
+        {/* ticket suggestion */}
+        <Float style={{ right: "3.5%", top: "6%", width: "31%" }}>
+          <span className="flex items-center justify-between">
+            <Label Icon={Sparkles}>Suggested by AI</Label>
+            <span style={{ fontSize: "0.5em", color: E.faint }}>INC-2207 · Service desk</span>
+          </span>
+          <span style={{ fontSize: "0.7em", fontWeight: 600, lineHeight: 1.3 }}>VPN won't connect after a password reset</span>
+          <span className="flex flex-col" style={{ gap: "0.3em" }}>
+            <span className="inline-flex items-center" style={{ gap: "0.35em", fontSize: "0.58em" }}>
+              <Tag style={{ width: "1.1em", height: "1.1em", color: E.muted }} /> Network access › VPN
+            </span>
+            <span className="inline-flex items-start" style={{ gap: "0.35em", fontSize: "0.58em", lineHeight: 1.4, color: E.muted }}>
+              <Wrench style={{ width: "1.1em", height: "1.1em", flexShrink: 0, marginTop: "0.1em" }} /> Clear the saved VPN password, then sign in with the new one.
+            </span>
+          </span>
+          <span className="flex" style={{ gap: "0.4em" }}>
+            <Btn primary Icon={Check}>Confirm</Btn>
+            <Btn Icon={Pencil}>Change</Btn>
+          </span>
+        </Float>
+      </DarkStage>
     </Stage>
   );
 }
