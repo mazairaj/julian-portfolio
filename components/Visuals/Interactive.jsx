@@ -10,6 +10,8 @@ const DEMOS = {
   "work-3-a": dynamic(() => import("./Work3Board")),
   "work-3-c": dynamic(() => import("./Work3Slice")),
   "work-4-b": dynamic(() => import("./DocToForm")),
+  "work-4-d": dynamic(() => import("./ComplianceReview")),
+  "work-4-e": dynamic(() => import("./TicketSuggest")),
 };
 
 export default function Interactive({ id, alt }) {
