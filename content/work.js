@@ -25,7 +25,7 @@ export const caseStudies = [
     tldr: [
       "An AI editing tool for brand designers has to fit how they already work and change only what they ask for.",
       "I worked with the PM to understand how brand designers edit their images, then led the technical implementation. I built the client app and the image analysis, wrote the prompts for each editing workflow and optimized the image processing.",
-      "It reached a customer beta.",
+      "Shipped to beta an elegant user interface for editing images and helping designers create the products they love.",
     ],
     sections: [
       {
@@ -85,21 +85,21 @@ export const caseStudies = [
     stage: "Production",
     stack: ["Angular", "TypeScript", "RxJS / NgRx", "WebSockets", "Node.js"],
     tldr: [
-      "On a canvas many people edit at once, collaborators' screens could disagree about which element sits on top, and the old updates grew too large for big documents.",
+      "On a canvas many people edit at once, collaborators' screens could disagree about which element sits on top, and on big documents the old updates could exceed the database's size limit for a single item.",
       "I led the root-cause investigation, then designed and built a new approach. An order change carries only the elements that moved and where they go, and the server sequences it with every other document action.",
-      "In production. Every collaborator converges on the same order, and reorders stay small on large documents.",
+      "In production. Every collaborator converges on the same order, and reorders stay small, even on large documents.",
     ],
     sections: [
       {
         heading: "Context",
         body: [
-          "Through 2025 and 2026 I owned several feature areas of the canvas, from how content is organized and laid out to live presenting, and was epic owner for some of them.",
+          "Through 2025 and 2026 I owned several feature areas of the canvas and was epic owner for some of them. They included data grouping and sorting, layout sync and copy, and live presenting. I was also in charge of performance metrics and testing for the collaboration experience.",
         ],
       },
       {
         heading: "The ordering problem",
         body: [
-          "Stacking order is shared state. When collaborators reordered elements, their views could drift apart, and on large documents each update carried far more than the change itself.",
+          "Stacking order is shared state. When collaborators reordered elements, their views could drift apart, and each update carried more than the change itself. On large documents it could exceed the database's size limit for a single item.",
           "In the redesign, an order change says only which elements moved and where they go. The server applies it in sequence with every other document action, so every client converges on the same order. Because each update is small, it works on large documents too.",
           "It doesn't need a CRDT, because the server already sequences document actions and ordering uses that sequence.",
         ],
@@ -137,7 +137,7 @@ export const caseStudies = [
     oneLine:
       "On boards of about 100,000 elements, each frame does only the work that changed, using cached sections, viewport culling, zoom-based detail and batched updates.",
     company: "VibeIQ",
-    role: "Engineer, shared canvas library",
+    role: "Engineer, canvas rendering and performance",
     years: "2024\u20132026",
     stage: "Production",
     stack: ["TypeScript", "Canvas", "Performance", "Real-time collaboration"],
