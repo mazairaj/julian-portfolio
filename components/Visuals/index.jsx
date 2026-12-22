@@ -8,6 +8,7 @@ import Work1EditorLoop from "./Work1EditorLoop";
 import { Work1Flow, Work1Criteria } from "./Work1Figures";
 import { Work2Cover, Work2Sequence, Work2Presenter } from "./Work2";
 import { Work3Cover, Work3Zoom } from "./Work3";
+import { Work2Connection, Work3Layers, Work3Frames } from "./Work23Extras";
 import { Work5Cover } from "./Enterprise";
 import { Work4Flow, Work5Map } from "./Work45Figures";
 import { Work4Risk, Work4Kpi, Work4Cover } from "./Work4Screens";
@@ -31,10 +32,13 @@ export const VISUALS = {
   "work-2-a": demo("work-2-a"),
   "work-2-b": Work2Sequence,
   "work-2-c": Work2Presenter,
+  "work-2-d": Work2Connection,
   "work-3": Work3Cover,
   "work-3-a": demo("work-3-a"),
   "work-3-b": Work3Zoom,
   "work-3-c": demo("work-3-c"),
+  "work-3-d": Work3Layers,
+  "work-3-e": Work3Frames,
   "work-4": Work4Cover,
   "work-4-a": Work4Flow,
   "work-4-b": demo("work-4-b"),

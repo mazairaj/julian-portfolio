@@ -3,72 +3,87 @@ import { BoardBg, FloatCard, PillCursor, PRODUCTS, PRODUCT_LIST, Tile } from "./
 import BuildIn from "./BuildIn";
 import { Panel } from "./Work1Figures";
 
-// A stack of overlapping product tiles drawn bottom → top.
-const Stack = ({ x, y, order, highlight, hotColor }) => (
+// A stack of overlapping product tiles drawn bottom → top. Only the front tile is named (the others are
+// mostly covered); `hot` maps an element to the colour of the person who moved it.
+const Stack = ({ x, y, order, hot = {} }) => (
   <g transform={`translate(${x} ${y})`}>
     {order.map((id, i) => (
       <g key={id} className="bi-fill" style={{ "--i": i }}>
-        <Tile x={i * 48} y={i * 44} w={230} h={190} product={PRODUCTS[id]} name={PRODUCTS[id].name} hot={id === highlight} hotColor={hotColor} />
+        <Tile x={i * 48} y={i * 44} w={230} h={190} product={PRODUCTS[id]} name={i === order.length - 1 ? PRODUCTS[id].name : undefined} hot={!!hot[id]} hotColor={hot[id]} />
       </g>
     ))}
   </g>
 );
 
 const LOG = [
-  { n: 40, t: "edit text" },
   { n: 41, t: "resize" },
-  { n: 42, t: "Photo → front", hot: true },
-  { n: 43, t: "add image" },
+  { n: 42, who: "Ana", t: "Photo → front", color: C.mint },
+  { n: 43, who: "Ben", t: "Chart → front", color: C.lilac },
+  { n: 44, t: "add image" },
 ];
 
-// ---------- work-2 cover ----------
+// ---------- work-2 cover: two people reorder at the same moment ----------
 export function Work2Cover({ alt }) {
-  const order = ["chart", "note", "shape", "photo"];
+  // After #42 and #43 are applied in sequence: Chart in front, Photo just behind it, on every screen.
+  const order = ["note", "shape", "photo", "chart"];
+  const hot = { photo: C.mint, chart: C.lilac };
   return (
     <BuildIn>
       <Svg w={1600} h={1000} alt={alt}>
         <BoardBg p="w2c" w={1600} h={1000} />
+        <defs>
+          {[["mint", C.mint], ["lilac", C.lilac], ["dim", C.dim]].map(([k, c]) => (
+            <marker key={k} id={`w2c-${k}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill={c} />
+            </marker>
+          ))}
+        </defs>
+
         {[
-          { x: 80, who: "Ana", color: C.mint, i: 0 },
-          { x: 1020, who: "Ben", color: C.lilac, i: 2 },
+          { x: 50, who: "Ana", color: C.mint, i: 0 },
+          { x: 1050, who: "Ben", color: C.lilac, i: 2 },
         ].map(({ x, who, color, i }) => (
           <g key={who} className="bi" style={{ "--i": i }}>
-            <FloatCard p="w2c" x={x} y={130} w={500} h={500} title={`${who}'s screen`} dot={color}>
-              <Stack x={63} y={66} order={order} highlight="photo" hotColor={who === "Ana" ? C.mint : C.lineStrong} />
-              <Chip x={30} y={436} text="same order" color={C.mint} border="rgba(0,255,153,0.45)" bg={C.canvas} size={20} dot={C.mint} />
+            <FloatCard p="w2c" x={x} y={120} w={500} h={520} title={`${who}'s screen`} dot={color}>
+              <Stack x={63} y={66} order={order} hot={hot} />
+              <Chip x={30} y={456} text="same order" color={C.mint} border="rgba(0,255,153,0.45)" bg={C.canvas} size={20} dot={C.mint} />
             </FloatCard>
           </g>
         ))}
 
-        {/* server sequence */}
+        {/* the server's one sequence */}
         <g className="bi" style={{ "--i": 1 }}>
-          <FloatCard p="w2c" x={650} y={150} w={300} h={420} title="Document actions" dot={C.faint}>
+          <FloatCard p="w2c" x={595} y={150} w={410} h={420} title="Document actions, in order" dot={C.faint}>
             {LOG.map((e, i) => (
               <g key={e.n} transform={`translate(18 ${62 + i * 86})`}>
-                <rect width="264" height="68" rx="12" fill={e.hot ? "rgba(0,255,153,0.10)" : "#2e2e37"} stroke={e.hot ? C.mint : "none"} strokeWidth="2.5" />
-                <text x="18" y="42" fontSize="22" fill={e.hot ? C.mint : C.faint} fontWeight="700">#{e.n}</text>
-                <text x="80" y="42" fontSize="22" fill={e.hot ? C.text : C.dim}>{e.t}</text>
+                <rect width="374" height="68" rx="12" fill={e.color ? "rgba(255,255,255,0.05)" : "#2e2e37"} stroke={e.color ?? "none"} strokeWidth="2.5" />
+                <text x="18" y="42" fontSize="22" fill={e.color ?? C.faint} fontWeight="700">#{e.n}</text>
+                {e.who && (
+                  <g transform="translate(78 19)">
+                    <rect width={e.who.length * 13 + 20} height="30" rx="15" fill={e.color} />
+                    <text x="10" y="21" fontSize="17" fontWeight="700" fill={C.canvas}>{e.who}</text>
+                  </g>
+                )}
+                <text x={e.who ? 152 : 80} y="42" fontSize="22" fill={e.color ? C.text : C.dim}>{e.t}</text>
               </g>
             ))}
           </FloatCard>
         </g>
 
-        {/* arrows: Ana → server → everyone */}
-        <defs>
-          <marker id="w2c-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0 0 L10 5 L0 10 z" fill={C.mint} />
-          </marker>
-        </defs>
-        <path d="M582 400 C610 400 616 382 646 378" fill="none" stroke={C.mint} strokeWidth="3" markerEnd="url(#w2c-arrow)" />
-        <path d="M952 378 C984 382 990 400 1016 400" fill="none" stroke={C.mint} strokeWidth="3" markerEnd="url(#w2c-arrow)" />
+        {/* both send at once … */}
+        <path d="M552 300 C572 300 576 290 590 290" fill="none" stroke={C.mint} strokeWidth="3" markerEnd="url(#w2c-mint)" />
+        <path d="M1048 300 C1028 300 1024 290 1010 290" fill="none" stroke={C.lilac} strokeWidth="3" markerEnd="url(#w2c-lilac)" />
+        {/* … and both receive the same sequence */}
+        <path d="M590 470 C576 470 572 480 556 480" fill="none" stroke={C.dim} strokeWidth="2.5" strokeDasharray="6 6" markerEnd="url(#w2c-dim)" />
+        <path d="M1010 470 C1024 470 1028 480 1044 480" fill="none" stroke={C.dim} strokeWidth="2.5" strokeDasharray="6 6" markerEnd="url(#w2c-dim)" />
 
-        <PillCursor x={480} y={480} color={C.mint} name="Ana" s={1.3} className="bi-cur" />
+        <PillCursor x={222} y={292} color={C.mint} name="Ana" s={1.3} className="bi-cur" />
         <g className="bi-cur" style={{ "--i": 1 }}>
-          <PillCursor x={1330} y={526} color={C.lilac} name="Ben" s={1.3} />
+          <PillCursor x={1340} y={400} color={C.lilac} name="Ben" s={1.3} />
         </g>
 
-        <text x="800" y="840" fontSize="26" fill={C.dim} textAnchor="middle">One sequence on the server.</text>
-        <text x="800" y="880" fontSize="26" fill={C.text} textAnchor="middle">Every screen ends up the same.</text>
+        <text x="800" y="790" fontSize="26" fill={C.dim} textAnchor="middle">Ana and Ben reorder at the same moment.</text>
+        <text x="800" y="830" fontSize="26" fill={C.text} textAnchor="middle">The server puts both in one sequence, so both screens end up the same.</text>
       </Svg>
     </BuildIn>
   );

@@ -93,13 +93,13 @@ export const caseStudies = [
       {
         heading: "Context",
         body: [
-          "Through 2025 and 2026 I owned several feature areas of the canvas and was epic owner for some of them. They included data grouping and sorting, layout sync and copy, and live presenting. I was also in charge of performance metrics and testing for the collaboration experience.",
+          "Through 2025 and 2026 I owned several feature areas of the canvas and was epic owner for some of them. They included data grouping and sorting, layout sync and copy, and live presenting. On this canvas many people select, drag, reorder and present at the same time, and each action has to land the same way on every screen. I was also in charge of performance metrics and testing for the collaboration experience.",
         ],
       },
       {
         heading: "The ordering problem",
         body: [
-          "Stacking order is shared state. When collaborators reordered elements, their views could drift apart, and each update carried more than the change itself. On large documents it could exceed the database's size limit for a single item.",
+          "Stacking order is shared state. Collaborators' views could drift apart through a mix of dropped messages, complicated operations and data that had fallen out of sync. Each update also carried more than the change itself, and on large documents it could exceed the database's size limit for a single item.",
           "In the redesign, an order change says only which elements moved and where they go. The server applies it in sequence with every other document action, so every client converges on the same order. Because each update is small, it works on large documents too.",
           "It doesn't need a CRDT, because the server already sequences document actions and ordering uses that sequence.",
         ],
@@ -112,6 +112,9 @@ export const caseStudies = [
       },
       {
         heading: "Keeping connections healthy",
+        body: [
+          "A dropped connection means missed updates, so connection handling is part of keeping every screen consistent.",
+        ],
         list: [
           "Classified WebSocket errors and added exponential backoff, so tokens refresh only on real auth failures.",
           "Unified the separate message-handling paths into one.",
@@ -162,7 +165,7 @@ export const caseStudies = [
       {
         heading: "Draw only what's visible",
         body: [
-          "Elements outside the viewport are culled before drawing, so the cost of a frame follows what's on screen rather than the size of the board.",
+          "Elements outside the viewport are culled before drawing.",
         ],
       },
       {
@@ -189,11 +192,8 @@ export const caseStudies = [
       },
       {
         heading: "Making every draw cheaper",
-        body: [
-          "Drawing less is half the work. The other half is making each draw cheaper.",
-        ],
         list: [
-          "The canvas element is only as big as the viewport, scaled for the screen's pixel density. The board is a virtual coordinate space behind it, so a bigger board doesn't mean a bigger canvas or more memory.",
+          "The canvas element is only as big as the viewport, scaled for the screen's pixel density. The board is a virtual coordinate space behind it, so a bigger board doesn't mean a bigger canvas element.",
           "Pan and zoom are one transform set once per frame. Elements keep their board coordinates and the canvas maps them to the screen, so nothing is repositioned element by element.",
           "Zoom is anchored at the cursor, so the point under it stays put, and it snaps to set steps, so cached sections can be reused instead of re-rendered at every in-between scale.",
           "Expensive pieces are rendered once and reused. Shadows used to be a blur per element, one of the costliest things a canvas can draw. Now one pre-rendered shadow is cut into nine pieces and stretched to fit any element. That is nine image draws and no blur.",
