@@ -22,7 +22,7 @@ const experience = [
     position: "Senior Software Engineer",
     duration: "2024–now",
     summary:
-      "Owned live-canvas features end to end, from technical design to data migration, including consistent ordering between collaborators, live presenting and how large boards redraw. Now first engineer and tech lead on a new team building AI image editing.",
+      "Owned live-canvas features end to end, from technical design to data migration, including consistent ordering between collaborators, live presenting and how large boards redraw. Now lead engineer on a new AI image-editing module, partnering with the PM on direction.",
     tags: ["TypeScript", "Angular", "RxJS / NgRx", "Canvas", "WebSockets", "Node.js", "Serverless", "LLM integration"],
     caseStudies: ["ai-image-editing", "canvas-sync", "canvas-rendering"],
   },
@@ -31,7 +31,7 @@ const experience = [
     position: "Lead Frontend Engineer",
     duration: "2020–2024",
     summary:
-      "Led frontend architecture and the frontend engineers for a seven-module B2B cybersecurity platform, on a team of about ten. Worked directly with customers to turn manual security work into product features, and built reusable design systems across the modules.",
+      "Led the core product direction and frontend architecture of a seven-module B2B cybersecurity platform, and its frontend engineers, on a team of about ten. Worked directly with customers to turn manual security work into product features, and redesigned the component library for consistency.",
     tags: ["Angular", "TypeScript", "Design systems", "Enterprise SaaS"],
     caseStudies: ["task-automation", "security-platform"],
   },
@@ -48,7 +48,7 @@ const experience = [
 const capabilities = [
   {
     name: "Product & interface design",
-    text: "Deciding what a feature should be and how it should feel, then designing the interface and the handoff to engineering.",
+    text: "Working out what a feature should do and how it should feel, then designing the interface and the handoff to engineering.",
     items: ["Figma", "Design systems", "Workflow & form design", "Prototyping in code"],
   },
   {
@@ -99,11 +99,12 @@ export default function Resume() {
         <div className="order-2 md:order-1 md:col-span-7 flex flex-col items-center md:items-start gap-4 text-center md:text-left">
           <p className="eyebrow">Resume</p>
           <h1 className="text-[28px] leading-[1.2] xl:text-[44px] xl:leading-[1.12] font-semibold max-w-[24ch]">
-            From mechanical engineering to <span className="text-accent">interactive software</span>.
+            From mechanical engineering to <span className="text-accent">product engineering</span>.
           </h1>
           <p className="text-white/80 leading-relaxed max-w-[62ch]">
-            Nine years building complex products, with more ownership at each step, from junior developer to frontend
-            lead on a security platform, then owner of live-canvas features and tech lead of a new AI product team.
+            Nine years building complex products, with more ownership at each step. I started as a junior developer on
+            a security platform and became its frontend lead. Then I owned live-canvas features, and now I lead the
+            engineering on a new AI image-editing module.
           </p>
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-3 mt-2">
             <a
@@ -208,8 +209,8 @@ export default function Resume() {
 
       <Chapter num="04" id="about" title="About me">
         <p className="text-white/80 leading-relaxed max-w-[68ch]">
-          I&apos;m happiest owning a whole feature. I decide what it should be, design how it feels to use and
-          build it through to production.
+          I&apos;m happiest working on both what we build and how we build it. I argue for what I think users need,
+          then lead the technical work to ship it.
         </p>
         <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-[760px]">
           <div className="flex flex-col gap-1">

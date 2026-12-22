@@ -14,18 +14,18 @@ export const caseStudies = [
     num: "01",
     group: "ai",
     category: "AI tools",
-    title: "AI image editing for design teams",
+    title: "AI image editing for brand designers",
     oneLine:
-      "From an open question to a customer beta in about three months. As first engineer and tech lead, I built the app, an image-analysis service and multi-step editing workflows.",
+      "Brand designers are particular about their images. I partnered with the PM on what to build, led the technical implementation and optimized the image processing behind every edit.",
     company: "VibeIQ",
     role: "First engineer & tech lead",
     years: null, // beta: no dates
     stage: "Beta",
     stack: ["TypeScript", "Node.js", "Serverless", "LLM integration", "Prompt & tool-schema design"],
     tldr: [
-      "A new designer-tools team needed to turn an open question into an AI image-editing tool that customers could use.",
-      "I built the client app, a new image-analysis service and the multi-step editing workflows, and ran the model comparison the team used to choose its models.",
-      "It reached a customer beta, and the team adopted my plan for which models to use.",
+      "An AI editing tool for brand designers has to fit how they already work and change only what they ask for.",
+      "I worked with the PM to understand how brand designers edit their images, then led the technical implementation. I built the client app and the image analysis, wrote the prompts for each editing workflow and optimized the image processing.",
+      "Shipped to beta an elegant user interface for editing images and helping designers create the products they love.",
     ],
     sections: [
       {
@@ -53,9 +53,9 @@ export const caseStudies = [
         ],
       },
       {
-        heading: "Leading the team",
+        heading: "Working with the team",
         list: [
-          "Set the technical direction with product and the engineers who joined after me.",
+          "Partnered with the PM on product direction, and set the technical direction with the engineers who joined after me.",
           "Onboarded the team's first hire and reviewed their code.",
           "Presented the work to the frontend engineering group.",
           "Ran system-design interviews and helped shape a senior frontend exercise.",
@@ -85,21 +85,21 @@ export const caseStudies = [
     stage: "Production",
     stack: ["Angular", "TypeScript", "RxJS / NgRx", "WebSockets", "Node.js"],
     tldr: [
-      "On a canvas many people edit at once, collaborators' screens could disagree about which element sits on top, and the old updates grew too large for big documents.",
+      "On a canvas many people edit at once, collaborators' screens could disagree about which element sits on top, and on big documents the old updates could exceed the database's size limit for a single item.",
       "I led the root-cause investigation, then designed and built a new approach. An order change carries only the elements that moved and where they go, and the server sequences it with every other document action.",
-      "In production. Every collaborator converges on the same order, and reorders stay small on large documents.",
+      "In production. Every collaborator converges on the same order, and reorders stay small, even on large documents.",
     ],
     sections: [
       {
         heading: "Context",
         body: [
-          "Through 2025 and 2026 I owned several feature areas of the canvas, from how content is organized and laid out to live presenting, and was epic owner for some of them.",
+          "Through 2025 and 2026 I owned several feature areas of the canvas and was epic owner for some of them. They included data grouping and sorting, layout sync and copy, and live presenting. I was also in charge of performance metrics and testing for the collaboration experience.",
         ],
       },
       {
         heading: "The ordering problem",
         body: [
-          "Stacking order is shared state. When collaborators reordered elements, their views could drift apart, and on large documents each update carried far more than the change itself.",
+          "Stacking order is shared state. When collaborators reordered elements, their views could drift apart, and each update carried more than the change itself. On large documents it could exceed the database's size limit for a single item.",
           "In the redesign, an order change says only which elements moved and where they go. The server applies it in sequence with every other document action, so every client converges on the same order. Because each update is small, it works on large documents too.",
           "It doesn't need a CRDT, because the server already sequences document actions and ordering uses that sequence.",
         ],
@@ -137,7 +137,7 @@ export const caseStudies = [
     oneLine:
       "On boards of about 100,000 elements, each frame does only the work that changed, using cached sections, viewport culling, zoom-based detail and batched updates.",
     company: "VibeIQ",
-    role: "Engineer, shared canvas library",
+    role: "Engineer, canvas rendering and performance",
     years: "2024\u20132026",
     stage: "Production",
     stack: ["TypeScript", "Canvas", "Performance", "Real-time collaboration"],
@@ -219,7 +219,7 @@ export const caseStudies = [
     category: "Workflow automation",
     title: "Turning manual security work into workflows",
     oneLine:
-      "As frontend lead, turned hand-built project plans into templates, assignments and reminders, and designed an AI feature that drafts form values from documents for a person to confirm.",
+      "I worked with about ten customers to find the manual, repetitive parts of their security work, then led the frontend that automated them, including an AI feature that drafts forms from documents.",
     company: "SmarterD",
     role: "Lead Frontend Engineer",
     years: "2020\u20132024",
@@ -234,7 +234,7 @@ export const caseStudies = [
       {
         heading: "Starting from the customer",
         body: [
-          "As lead frontend engineer I worked directly with about ten customers. The job was to find the manual, repetitive parts of their security work and turn each one into something the platform did for them.",
+          "As lead frontend engineer I worked directly with about ten customers. The job was to find the manual, repetitive parts of their security work and turn each one into something the platform did for them. I shaped each solution around how that customer worked, and kept it part of the same product instead of a one-off build.",
         ],
       },
       {
@@ -272,10 +272,10 @@ export const caseStudies = [
     slug: "security-platform",
     num: "05",
     group: "workflow",
-    category: "Frontend leadership",
-    title: "From junior developer to frontend lead",
+    category: "Product & frontend leadership",
+    title: "From dashboards to product direction",
     oneLine:
-      "Seven years on a B2B cybersecurity platform, from dashboards to leading frontend architecture across all seven modules.",
+      "Seven years on a B2B security platform. I went from junior developer to leading its frontend and its core product direction.",
     company: "SmarterD",
     role: "JR Frontend Developer \u2192 Lead Frontend Engineer",
     years: "2017\u20132024",
@@ -294,12 +294,13 @@ export const caseStudies = [
         ],
       },
       {
-        heading: "Leading the frontend, 2020\u20132024",
+        heading: "Leading product and frontend, 2020\u20132024",
         list: [
-          "Led architecture and development of the platform's seven modules.",
-          "Led the frontend engineers on a team of about ten.",
+          "Led the platform's core product direction, mostly by simplifying complicated security and compliance workflows.",
+          "Led architecture and development of the seven modules, and the frontend engineers on a team of about ten.",
           "Worked directly with customers to turn their requirements into features.",
-          "Built reusable design systems and AI-assisted workflows into the product.",
+          "Redesigned the component library for consistency across the modules, and took the lead on building it.",
+          "Built AI-assisted workflows into the product.",
         ],
       },
     ],

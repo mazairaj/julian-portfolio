@@ -12,7 +12,7 @@ const chapters = [
     id: "ai-tools",
     group: "ai",
     title: "AI tools",
-    intro: "Models inside real product workflows, from the first question to a customer beta.",
+    intro: "Models built into product workflows, from the first question to a customer beta.",
   },
   {
     id: "live-canvases",
