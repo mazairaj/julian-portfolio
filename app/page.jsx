@@ -62,12 +62,13 @@ const Home = () => {
               <span className="text-accent">production</span>.
             </h1>
             <p className="max-w-[60ch] mx-auto md:mx-0 mb-6 xl:mb-8 text-[13px] xl:text-sm text-white/60 leading-relaxed">
-              Product engineer, nine years in. Most of my work makes a{" "}
+              Product engineer, nine years in. I&apos;ve worked with customers and product managers on what to
+              build. Most of my work makes a{" "}
               <span className="text-accent">complicated workflow simple</span>, from live canvases that many
               people edit at once to AI tools for editing and automation.
               <span className="block mt-2">
-                <span className="text-accent">Now</span> a Senior Software Engineer and tech lead of a new AI
-                product team.
+                <span className="text-accent">Now</span> a Senior Software Engineer. I lead the engineering on a
+                new AI image-editing module.
               </span>
             </p>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-3">
