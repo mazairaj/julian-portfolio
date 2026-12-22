@@ -8,8 +8,10 @@ import Work1EditorLoop from "./Work1EditorLoop";
 import { Work1Flow, Work1Criteria } from "./Work1Figures";
 import { Work2Cover, Work2Sequence, Work2Presenter } from "./Work2";
 import { Work3Cover, Work3Zoom } from "./Work3";
-import { Work4Cover, Work5Cover, Work5Dashboard } from "./Enterprise";
+import { Work4Cover, Work5Cover } from "./Enterprise";
 import { Work4Flow, Work5Map } from "./Work45Figures";
+import { Work4Risk, Work4Kpi } from "./Work4Screens";
+import { Work4Decide, Work5Library } from "./Work45Decide";
 
 const demo = (id) => {
   const Demo = ({ alt }) => <Interactive id={id} alt={alt} />;
@@ -36,7 +38,12 @@ export const VISUALS = {
   "work-4": Work4Cover,
   "work-4-a": Work4Flow,
   "work-4-b": demo("work-4-b"),
+  "work-4-c": Work4Risk,
+  "work-4-d": demo("work-4-d"),
+  "work-4-e": demo("work-4-e"),
+  "work-4-f": Work4Kpi,
+  "work-4-g": Work4Decide,
   "work-5": Work5Cover,
   "work-5-a": Work5Map,
-  "work-5-b": Work5Dashboard,
+  "work-5-b": Work5Library,
 };

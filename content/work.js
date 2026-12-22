@@ -212,57 +212,70 @@ export const caseStudies = [
     ],
   },
   {
-    // Sources: SMART-002/003, SMART-004/005/006 (candidate-confirmed 2026-12-20). No customer names, screenshots or metrics.
+    // Sources: SMART-002/003, SMART-004/005/006 (candidate-confirmed 2026-12-20); design role, risk, tickets, KPIs (Julian in chat 2026-12-22, pending experience bank). No customer names, screenshots or metrics.
     slug: "task-automation",
     num: "04",
     group: "workflow",
-    category: "Workflow automation",
-    title: "Turning manual security work into workflows",
+    category: "Workflow design",
+    title: "Designing the workflows of a security platform",
     oneLine:
-      "I worked with about ten customers to find the manual, repetitive parts of their security work, then led the frontend that automated them, including an AI feature that drafts forms from documents.",
+      "I designed the flows and led the frontend for the risk, compliance, contract, program and ticket workflows of a B2B security platform, working directly with about ten customers.",
     company: "SmarterD",
     role: "Lead Frontend Engineer",
     years: "2020\u20132024",
     stage: "Production",
-    stack: ["Angular", "Dashboards", "AI integration", "Design systems"],
+    stack: ["Angular", "Workflow design", "Dashboards", "AI integration", "Design systems"],
     tldr: [
-      "Customers of a B2B security platform ran much of their IT, security and compliance work by hand. They built project plans, assigned work, followed up and copied information out of documents into the platform.",
-      "I led the frontend for a programs module that automated the planning and follow-up, designed and led an AI feature that fills forms from uploaded documents, and built the review screen for AI-drafted compliance answers.",
-      "All three shipped in the commercial platform. Plans start from templates, reminders replace chasing, and people confirm AI suggestions instead of re-typing.",
+      "Customers of a B2B security platform ran much of their risk, compliance and IT work by hand. They built project plans, chased task owners, scored risks and copied details out of documents into the platform.",
+      "I designed the flows for five of those workflows and led the frontend that built them. They cover programs with KPI reports, risk assessments, compliance assessments, contract extraction and ticket fixes.",
+      "All five shipped in the commercial platform. In the three that use AI, the software drafts and a person confirms.",
     ],
     sections: [
       {
         heading: "Starting from the customer",
         body: [
-          "As lead frontend engineer I worked directly with about ten customers. The job was to find the manual, repetitive parts of their security work and turn each one into something the platform did for them. I shaped each solution around how that customer worked, and kept it part of the same product instead of a one-off build.",
+          "I worked directly with about ten customers to find the manual, repetitive parts of their security work. For each one I designed the flow, then led the frontend that built it. I kept each solution general enough for other customers to use, so it became part of the product instead of a one-off build.",
         ],
       },
       {
-        heading: "Programs, milestones and tasks",
+        heading: "Programs, KPIs and scheduled reports",
         body: [
-          "I built the programs module as frontend lead. A program breaks down into milestones, tasks and subtasks, with a Gantt view and dashboards that show what is to do, in progress, overdue and complete.",
+          "A program breaks down into milestones, tasks and subtasks, shown in a Gantt view and in dashboards for what is to do, in progress, overdue and complete. KPIs are tracked against each program, and reports are generated and sent on a schedule.",
         ],
         list: [
-          "Task lists are generated from templates instead of being written out for every new program.",
-          "Assignment, due dates and reminders are handled by the platform, so nobody has to chase status by hand.",
+          "Task lists come from templates, so a new program starts with its work already laid out.",
+          "The platform assigns work, sets due dates and sends reminders, so nobody chases status by hand.",
+          "Scheduled reports go out without anyone putting them together.",
+        ],
+      },
+      {
+        heading: "Risk assessments",
+        body: [
+          "A risk assessment starts as a questionnaire. The answers feed a risk register, where each risk is scored by likelihood and impact. I designed the flow from questionnaire to register and led the frontend that built it.",
+        ],
+      },
+      {
+        heading: "Compliance assessments",
+        body: [
+          "AI drafts an answer to each security control from the customer's own policy documents. I designed the review flow and built its interface, and others built the AI side. The reviewer picks which policies the AI may draw from, then goes through the controls one at a time and edits or confirms each draft.",
         ],
       },
       {
         heading: "From documents to forms",
         body: [
-          "Customers kept re-typing details from documents such as vendor contracts. I designed and led a feature where the user picks a document and what they want from it, and an AI service extracts the values into a stepped form. The person reviews the suggested values instead of typing them.",
+          "Customers kept re-typing details from documents such as vendor contracts. I designed and led a feature where the user picks a document and what they need from it, and an AI service extracts the values into a stepped form. The person checks the suggested values one step at a time instead of typing them.",
         ],
       },
       {
-        heading: "Reviewing AI-drafted answers",
+        heading: "Suggested ticket fixes",
         body: [
-          "For compliance work, AI drafts an answer to each security control from the customer's own policy documents. I built the review interface, where people choose which policies to draw from, read each draft, then edit or confirm it.",
+          "When a ticket comes in, AI suggests a category or a fix. I designed the flow and led the frontend. A person reads the suggestion, then confirms it or changes it.",
         ],
       },
       {
         heading: "The AI suggests, a person decides",
         body: [
-          "Both AI features follow this idea. The interface is built around checking, correcting and confirming what the AI suggests.",
+          "Contracts, compliance answers and tickets follow the same pattern. The software drafts the repetitive part, and the interface is built around checking, correcting and confirming that draft.",
         ],
       },
     ],
@@ -283,7 +296,7 @@ export const caseStudies = [
     stack: ["Angular", "Frontend architecture", "Design systems", "Enterprise SaaS"],
     tldr: [
       "A B2B SaaS cybersecurity platform across seven modules, covering risk, compliance, vulnerability management and operational automation.",
-      "I started on dashboards and data-heavy interfaces, then led frontend architecture and development across all seven modules, and the frontend engineers who built them.",
+      "I started on dashboards and data-heavy interfaces, then led frontend architecture across all seven modules and the frontend engineers who built them. I also designed the flows for the risk, compliance, contract, program and ticket workflows.",
       "Promoted from junior developer to Lead Frontend Engineer, responsible for the frontend of the whole platform.",
     ],
     sections: [
@@ -297,10 +310,11 @@ export const caseStudies = [
         heading: "Leading product and frontend, 2020\u20132024",
         list: [
           "Led the platform's core product direction, mostly by simplifying complicated security and compliance workflows.",
+          "Designed the flows for the risk, compliance, contract, program and ticket workflows, and led the frontend that built them.",
           "Led architecture and development of the seven modules, and the frontend engineers on a team of about ten.",
           "Worked directly with customers to turn their requirements into features.",
           "Redesigned the component library for consistency across the modules, and took the lead on building it.",
-          "Built AI-assisted workflows into the product.",
+          "Added AI to three workflows, with a person confirming each suggestion.",
         ],
       },
     ],
