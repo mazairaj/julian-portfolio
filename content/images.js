@@ -94,9 +94,9 @@ export const images = [
     route: "code",
     label: "Concept illustration",
     status: "done",
-    note: "Built in code (SVG): two screens, one server sequence. Fictional cards and names.",
+    note: "Built in code (SVG): Ana and Ben reorder at the same moment; one server sequence; both screens converge. Fictional cards and names.",
     legacy: "IMG-11",
-    alt: "Concept illustration: Ana's and Ben's screens show the same stack of four cards; between them a server list of document actions highlights '#42 Photo → front', with arrows from Ana to the server and on to Ben. Caption: one sequence on the server, every screen ends up the same.",
+    alt: "Concept illustration: Ana and Ben reorder cards at the same moment. Between their screens, the server's list of document actions puts both changes in one sequence: #42 Ana, Photo to front, then #43 Ben, Chart to front. Both screens send their change to the server and receive the same sequence back, and both show the same stack with Chart in front and Photo just behind it. Caption: the server puts both in one sequence, so both screens end up the same.",
   },
   {
     id: "work-3",
@@ -213,6 +213,13 @@ export const images = [
     alt: "Concept illustration: Ana presents a board with her viewport outlined in mint; two follower screens labeled 'Following Ana' show exactly that region.",
   },
   {
+    id: "work-2-d", title: "Keeping connections healthy", page: "/work/canvas-sync", section: "Keeping connections healthy",
+    slot: "After \u201cKeeping connections healthy\u201d", ratio: "16/9", master: "code", display: "up to 900 px wide",
+    route: "code", label: "Concept illustration, simplified", status: "done",
+    note: "From VIBE-012. Backoff delays illustrative.",
+    alt: "Diagram: a connection drops mid-session and the error is classified. An auth failure refreshes the token and then reconnects; a network or server error reconnects with exponential backoff (shown as 1, 2, 4 and 8 seconds, illustrative) without refreshing the token. Below: every message goes through one handler, and errors are reported to one tracing platform across three apps.",
+  },
+  {
     id: "work-3-a", title: "100,000-element board: sections, culling, zoom detail, batched edits (interactive)", page: "/work/canvas-rendering", section: "Draw only what changed",
     slot: "After “Draw only what changed”", ratio: "16/9", master: "interactive", display: "up to 900 px wide",
     route: "code", label: "Interactive demo built for this site, with a fictional board", status: "done",
@@ -225,6 +232,20 @@ export const images = [
     route: "code", label: "Concept illustration", status: "done",
     note: "Same cards at three zoom levels; image sizes named, not measured.", legacy: "IMG-43",
     alt: "Three panels: zoomed out the cards are simple colored shapes with a small image; at mid zoom they are cards with text drawn as bars and a medium image; close up one card shows a full-size image and readable text.",
+  },
+  {
+    id: "work-3-d", title: "Two layers: content and interaction", page: "/work/canvas-rendering", section: "Two layers",
+    slot: "After \u201cTwo layers\u201d", ratio: "16/9", master: "code", display: "up to 900 px wide",
+    route: "code", label: "Concept illustration of a fictional board", status: "done",
+    note: "Exploded view of the two canvas layers.",
+    alt: "Exploded view of two canvas layers. The bottom content layer holds every card, drawn from the cached sections, and stays untouched while someone drags. The top interaction layer holds the selection handles around a card being dragged, its previous position as a dashed outline, and Ana's and Ben's cursors; it redraws every frame.",
+  },
+  {
+    id: "work-3-e", title: "Spreading the work across frames", page: "/work/canvas-rendering", section: "Spreading the work out",
+    slot: "After \u201cSpreading the work out\u201d", ratio: "16/8", master: "code", display: "up to 900 px wide",
+    route: "code", label: "Concept illustration, timing illustrative", status: "done",
+    note: "Six animation frames; message times invented.",
+    alt: "Timeline of six animation frames. Top row: updates from three collaborators arrive at random times. Second row: they are applied once per frame, for example 4 updates and 1 redraw, instead of one redraw per message. Third row: a large redraw is split into four parts across four frames. Bottom row: while panning the canvas draws at lower quality, and when the motion stops it draws at full quality.",
   },
   {
     id: "work-3-c", title: "Nine-slice shadow (interactive)", page: "/work/canvas-rendering", section: "Making every draw cheaper",
