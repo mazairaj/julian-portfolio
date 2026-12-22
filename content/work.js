@@ -99,7 +99,7 @@ export const caseStudies = [
       {
         heading: "The ordering problem",
         body: [
-          "Stacking order is shared state. When collaborators reordered elements, their views could drift apart, and each update carried more than the change itself. On large documents it could exceed the database's size limit for a single item.",
+          "Stacking order is shared state. Collaborators' views could drift apart through a mix of dropped messages, complicated operations and data that had fallen out of sync. Each update also carried more than the change itself, and on large documents it could exceed the database's size limit for a single item.",
           "In the redesign, an order change says only which elements moved and where they go. The server applies it in sequence with every other document action, so every client converges on the same order. Because each update is small, it works on large documents too.",
           "It doesn't need a CRDT, because the server already sequences document actions and ordering uses that sequence.",
         ],
