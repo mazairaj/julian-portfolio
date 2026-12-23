@@ -124,20 +124,21 @@
   }
 }
 
-/* Hero portrait: a scan line sweeps right, holds, sweeps back. Left of the line shows the illustration.
+/* Hero portrait: a scan line sweeps right, holds, sweeps back, then rests. Left of the line shows the illustration.
+   The loop opens with the sweep (0.8s delay, no opening hold) so the reveal is seen within the first few seconds.
    .portrait-line moves by translateX (% of its own width = the frame's width); .portrait-reveal clips in step. */
 @keyframes portrait-line {
-  0%, 18% { transform: translateX(0%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  46%, 60% { transform: translateX(100%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  88%, 100% { transform: translateX(0%); }
+  0% { transform: translateX(0%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  28%, 42% { transform: translateX(100%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  70%, 100% { transform: translateX(0%); }
 }
 @keyframes portrait-reveal {
-  0%, 18% { clip-path: inset(0 100% 0 0); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  46%, 60% { clip-path: inset(0 0% 0 0); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  88%, 100% { clip-path: inset(0 100% 0 0); }
+  0% { clip-path: inset(0 100% 0 0); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  28%, 42% { clip-path: inset(0 0% 0 0); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  70%, 100% { clip-path: inset(0 100% 0 0); }
 }
-.portrait-line { animation: portrait-line 9s 1.2s infinite both; }
-.portrait-reveal { animation: portrait-reveal 9s 1.2s infinite both; }
+.portrait-line { animation: portrait-line 9s 0.8s infinite both; }
+.portrait-reveal { animation: portrait-reveal 9s 0.8s infinite both; }
 /* Hold at the start (photo only) until the illustration has loaded: see PortraitIllustration.jsx */
 .hero-portrait:not([data-ready]) :is(.portrait-line, .portrait-reveal) { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {

@@ -3,7 +3,8 @@
 import Image from "next/image";
 
 // The illustrated half of the hero portrait. The scan line and reveal (globals.css, .portrait-*) stay paused at their
-// start, which shows only the photo, until this image has loaded and decoded. On a slow or failed load the reveal never
+// start, which shows only the photo, until this image has loaded and decoded. It is preloaded at high priority, like the
+// photo, so the first sweep isn't left waiting on it. On a slow or failed load the reveal never
 // starts, so the photo stays as a stable fallback instead of the line sweeping over an empty layer.
 const markReady = (img) => {
   const figure = img.closest("figure");
@@ -18,7 +19,7 @@ export default function PortraitIllustration({ src, sizes }) {
       src={src}
       alt=""
       fill
-      loading="eager"
+      priority
       sizes={sizes}
       className="object-cover object-top"
       onLoad={(e) => markReady(e.currentTarget)}
