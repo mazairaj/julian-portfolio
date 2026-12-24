@@ -13,13 +13,13 @@ export default function Work1Compare({ alt }) {
   return (
     <div className="flex flex-col gap-3 max-w-[520px]">
       <div
-        className="relative aspect-[4/5] overflow-hidden rounded-lg select-none bg-[#232329] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
+        className="relative aspect-square overflow-hidden rounded-lg select-none bg-[#232329] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
         aria-label={alt}
         role="group"
       >
-        <Image src={`${W1}/park-autumn.jpg`} alt="" fill sizes={SIZES} className="object-cover" />
+        <Image src={`${W1}/park-dog-autumn.jpg`} alt="" fill sizes={SIZES} className="object-cover" />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-          <Image src={`${W1}/park-winter.jpg`} alt="" fill sizes={SIZES} className="object-cover" />
+          <Image src={`${W1}/park-dog-winter.jpg`} alt="" fill sizes={SIZES} className="object-cover" />
         </div>
 
         {/* divider + handle */}
