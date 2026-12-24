@@ -150,9 +150,9 @@ export const images = [
     id: "work-1-b", title: "Before / after edit slider", page: "/work/ai-image-editing", section: "What I built",
     slot: "After “What I built”, below work-1-a", ratio: "4/5", master: "1000 × 1250 (×2 images)", display: "up to 520 px wide",
     route: "higgsfield+code", label: "Concept illustration with a generated, fictional photo", status: "done",
-    note: "Interactive comparison built in code over G1′ and its bag edit G2′ (batch 4), registered pixel-for-pixel.", legacy: "IMG-31",
-    src: "/assets/images/work-1/photo-green.jpg",
-    alt: "Before and after comparison of a generated, fictional photo: a woman with short silver hair leaning on a cream vintage utility truck, with a black labrador. After the edit only the duffel bag at her feet has changed, from tan leather to deep green canvas.",
+    note: "Interactive comparison built in code over the park scene P2 (autumn) and its winter edit P2W1 (batch 8b), same woman and dog as G1′, registered pixel-for-pixel.", legacy: "IMG-31",
+    src: "/assets/images/work-1/park-winter.jpg",
+    alt: "Before and after comparison of a generated, fictional photo: a woman with short silver hair kneels on a cobbled city park path, petting a black labrador on a leash, with a food cart, brick townhouses and people walking behind her. After the edit the same scene is in winter: snow on the path and grass, winter coats and hats on everyone, and she wears a green knit beanie. Every person and the dog stay in place.",
   },
   {
     id: "work-1-home",
