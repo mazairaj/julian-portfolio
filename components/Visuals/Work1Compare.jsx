@@ -42,7 +42,7 @@ export default function Work1Compare({ alt }) {
         />
       </div>
       <p className="text-sm text-white/70">
-        The edit <span className="text-white">“Make it winter”</span> changes the season and keeps everyone in place. Drag to compare.
+        The edit <span className="text-white">“Make it winter”</span> changes the setting and some of the details, like snow, coats and hats, and keeps everything else the same. Drag to compare.
       </p>
     </div>
   );
