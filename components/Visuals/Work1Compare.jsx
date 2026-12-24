@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 
-// work-1-b: drag to compare one edit. The two photos are registered pixel-for-pixel, so only the bag changes.
+// work-1-b: drag to compare one edit. The park photos are registered pixel-for-pixel, so only the season changes.
 const W1 = "/assets/images/work-1";
 const SIZES = "(min-width: 768px) 520px, 100vw";
 
@@ -13,13 +13,13 @@ export default function Work1Compare({ alt }) {
   return (
     <div className="flex flex-col gap-3 max-w-[520px]">
       <div
-        className="relative aspect-[4/5] overflow-hidden rounded-lg select-none bg-[#232329] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
+        className="relative aspect-square overflow-hidden rounded-lg select-none bg-[#232329] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent"
         aria-label={alt}
         role="group"
       >
-        <Image src={`${W1}/photo.jpg`} alt="" fill sizes={SIZES} className="object-cover" />
+        <Image src={`${W1}/park-dog-autumn.jpg`} alt="" fill sizes={SIZES} className="object-cover" />
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
-          <Image src={`${W1}/photo-green.jpg`} alt="" fill sizes={SIZES} className="object-cover" />
+          <Image src={`${W1}/park-dog-winter.jpg`} alt="" fill sizes={SIZES} className="object-cover" />
         </div>
 
         {/* divider + handle */}
@@ -42,7 +42,7 @@ export default function Work1Compare({ alt }) {
         />
       </div>
       <p className="text-sm text-white/70">
-        The edit <span className="text-white">“Make the bag deep green canvas”</span> changes only the bag. Drag to compare.
+        The edit <span className="text-white">“Make it winter”</span> changes the setting and some of the details, like snow, coats and hats, and keeps everything else the same. Drag to compare.
       </p>
     </div>
   );
